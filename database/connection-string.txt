@@ -1,0 +1,17 @@
+-- MSSQL Connection String for Candidate Platform Migration
+-- Replace the placeholders with your actual database credentials
+
+Server=YOUR_SERVER_NAME;Database=YOUR_DATABASE_NAME;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;TrustServerCertificate=true;
+
+-- Example formats:
+-- Local SQL Server: Server=localhost;Database=AssessmentDB;Integrated Security=true;TrustServerCertificate=true;
+-- SQL Server with credentials: Server=localhost;Database=AssessmentDB;User ID=sa;Password=YourPassword123;TrustServerCertificate=true;
+-- Azure SQL: Server=yourserver.database.windows.net;Database=AssessmentDB;User ID=admin@yourserver;Password=YourPassword123;Encrypt=true;
+
+-- Instructions:
+-- 1. Replace YOUR_SERVER_NAME with your SQL Server instance name
+-- 2. Replace YOUR_DATABASE_NAME with the database containing the assessment platform tables
+-- 3. Replace YOUR_USERNAME with your SQL Server username (or use Integrated Security=true for Windows Auth)
+-- 4. Replace YOUR_PASSWORD with your SQL Server password
+-- 5. Ensure the database contains these tables: UserMaster, CandidateTest, TestInvitaion, CustTest
+-- 6. Ensure these stored procedures exist: IMMVC_LiveData_Report, IMMVC_AuthenticateUser_PasswordHash, Get_TestByUserId

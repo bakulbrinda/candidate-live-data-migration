@@ -1,0 +1,27 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+appsettings.Development.json
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+*.tgz
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reference (read-only legacy code — too large, exclude from repo)
+COPY3 copy/
