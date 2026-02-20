@@ -1,0 +1,163 @@
+﻿/*added by dinesh for LCI Schedule*/
+/*added by dinesh for LCI Schedule*/
+/*upskilling dashboard new css added by dinesh 19-03-22*/
+.reusable-table {
+  width: 100%;
+  max-width: 100%;
+  overflow: scroll;
+  font-family: PoppinsRegular;
+}
+
+.reusable-table thead tr th {
+  padding: 14px 10px;
+  border-bottom: 1px solid #ddd;
+  background-color: #DEE7F1;
+  color: #305884;
+  line-height: 1.5;
+  font-family: PoppinsSemiBold;
+  font-weight: unset;
+  position: sticky;
+  top: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.reusable-table tbody tr td {
+  padding: 17px 10px;
+  line-height: 1.5;
+  /*background: #F8F8FA;*/
+  background: #fff;
+  /*border-bottom: solid white 5px;*/
+  border-bottom: 1px solid #ddd;
+  /*border-top: solid white 5px;*/
+  color: #384C61;
+}
+
+.reusable-table tbody tr:hover td {
+  background-color: #F8F9FA;
+}
+
+.fix-column-1 {
+  position: sticky;
+  width: 50px;
+  left: 0;
+  z-index: 0;
+}
+
+.fix-column-2 {
+  position: sticky;
+  width: 50px;
+  left: 33px;
+  z-index: 9;
+}
+
+.fix-column-right {
+  position: sticky;
+  width: 50px;
+  right: 0;
+  z-index: 9;
+  box-shadow: inset 1px 0px 0px 0px #cacaca;
+}
+
+.simple-table {
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+.simple-table tr td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.simple-table tr th {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/*Secondary Table */
+.reusable-table-sec {
+  width: 100%;
+  max-width: 100%;
+  overflow: scroll;
+}
+
+.reusable-table-sec thead tr th {
+  padding: 5px 10px;
+  /* border-bottom: 1px solid #ddd;*/
+  background-color: #F0F5FC;
+  line-height: 1.5;
+  font-family: PoppinsSemiBold;
+  font-weight: unset;
+  position: sticky;
+  top: 0;
+  font-size: 12px;
+  color: #384C61;
+}
+
+.reusable-table-sec tbody tr td {
+  padding: 17px 10px;
+  line-height: 1.5;
+  background: #fff;
+  /*border-bottom: solid white 5px;*/
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+  color: #384C61;
+  font-family: PoppinsSemiBold;
+  /*border-top: solid white 5px;*/
+}
+
+/*Third Table */
+.reusable-table-third {
+  width: 100%;
+  max-width: 100%;
+  overflow: scroll;
+}
+
+.reusable-table-third thead tr th {
+  padding: 5px 10px;
+  /* border-bottom: 1px solid #ddd;*/
+  background-color: #E2EDFC;
+  line-height: 1.5;
+  font-family: PoppinsSemiBold;
+  font-weight: unset;
+  position: sticky;
+  top: 0;
+  font-size: 14px;
+  color: #424C58;
+}
+
+.reusable-table-third tbody tr td {
+  padding: 17px 10px;
+  line-height: 1.5;
+  background: #fff;
+  /*border-bottom: solid white 5px;*/
+  border-bottom: 1px solid #E6EAEF;
+  font-size: 12px;
+  color: #192F47;
+  font-family: PoppinsRegular;
+  /*border-top: solid white 5px;*/
+}
+
+.grid-candidate-name {
+  color: #355C87 !important;
+}
+
+.grid-candidate-email {
+  color: #424B56 !important;
+}
+
+.grid-date-time {
+  color: #464E59 !important;
+}
+
+.grid-score-absolute {
+  color: #424B56 !important;
+  font-family: PoppinsSemiBold;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.grid-score-per {
+  color: #687F9F !important;
+  font-family: PoppinsSemiBold;
+}

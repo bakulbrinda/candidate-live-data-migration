@@ -308,6 +308,47 @@ END
 GO
 
 -- ============================================
+-- TABLE 10: TestInvitationSettings
+-- Stores per-invitation settings: DepartmentId, JobRoleId, VideoProctoring, ImageProctoring
+-- Required for AccountType=2 Dept/JobRole filtering and flag columns
+-- ============================================
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'TestInvitationSettings')
+BEGIN
+    CREATE TABLE TestInvitationSettings (
+        TestInvitationSettingsId BIGINT PRIMARY KEY IDENTITY(1,1),
+        TestInvitationID BIGINT NOT NULL,
+        DepartmentId BIGINT NULL DEFAULT 0,
+        JobRoleId BIGINT NULL DEFAULT 0,
+        VideoProctoring INT NULL DEFAULT 0,
+        ImageProctoring INT NULL DEFAULT 1,
+        Status INT NULL DEFAULT 1,
+
+        FOREIGN KEY (TestInvitationID) REFERENCES TestInvitaion(TestInvitationID)
+    );
+
+    CREATE INDEX IX_TestInvitationSettings_TestInvitationID ON TestInvitationSettings(TestInvitationID);
+    CREATE INDEX IX_TestInvitationSettings_DepartmentId ON TestInvitationSettings(DepartmentId);
+    CREATE INDEX IX_TestInvitationSettings_JobRoleId ON TestInvitationSettings(JobRoleId);
+END
+GO
+
+-- ============================================
+-- TABLE 11: ErrorLog
+-- Referenced by SP CATCH blocks
+-- ============================================
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'ErrorLog')
+BEGIN
+    CREATE TABLE ErrorLog (
+        ErrorId BIGINT PRIMARY KEY IDENTITY(1,1),
+        SPName NVARCHAR(100) NULL,
+        ErrorDesc NVARCHAR(MAX) NULL,
+        TmeStamp DATETIME NULL DEFAULT GETUTCDATE(),  -- preserve column name typo from legacy SPs
+        OtherInfo NVARCHAR(MAX) NULL
+    );
+END
+GO
+
+-- ============================================
 -- Verification
 -- ============================================
 PRINT '============================================';
@@ -320,7 +361,8 @@ FROM sys.tables
 WHERE name IN (
     'UserMaster', 'CustTest', 'TestInvitaion', 'CandidateTest',
     'CandidateStatusMaster', 'ReportPerformanceCategory',
-    'Department', 'JobRole', 'TestAccess'
+    'Department', 'JobRole', 'TestAccess',
+    'TestInvitationSettings', 'ErrorLog'
 )
 ORDER BY name;
 GO

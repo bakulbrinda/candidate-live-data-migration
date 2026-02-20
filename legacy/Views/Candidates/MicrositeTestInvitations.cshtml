@@ -1,0 +1,773 @@
+﻿@model iMocha.Web.Models.MicrositeModel.MicrositeInvitationDetailsModel.MicrositeInvitationDetailsTabDataWrapperModel
+@{
+    ViewBag.Title = "Test Invitations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .select2-dropdown + span {
+        width: 276px !important;
+    }
+</style>
+<!--TEST INVITATION TAB HTML CODE START-->
+<div id="mainDiv"></div>
+<section class="push-body" style="padding: 0;">
+    <div class="widget pb-0">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget mb-0 breadcrumb-widget">
+                        <div class="container-fluid">
+                            <div class="row">
+
+                                <div class="col-md-12 mb-1 p-0">
+                                    <ul class="breadcrumb-list">
+                                        <li class="cursor-pointer">
+                                            <a href="/Candidates/LiveData">Candidates</a>
+                                        </li>
+                                        <li class="cursor-pointer"><a href="/Candidates/MicrositeCandidateDetails">Microsite Registrations</a></li>
+                                        <li class="content-none"><a class="active">Test Invitations</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="primary-tabs">
+                        <li><a class="editTestTabs" id="CandidateDetails" href="/Candidates/MicrositeCandidateDetails">Candidate Details</a></li>
+                        <li><a id="TestInvite" class="active editTestTabs" href="/Candidates/MicrositeTestInvitations" data-toggle="tooltip" data-placement="top">Test Invitations</a></li>
+                        <li><a id="" class="editTestTabs" href="/Candidates/MicrositeTestReports">Test Reports</a></li>
+                        <li><a id="" class="editTestTabs" href="/Candidates/MicrositeInterviews">Interviews</a></li>
+                        
+                        <li><a id="" class="editTestTabs" href="/LOI">LOI</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <section style="padding: 0;">
+        <div class="parent-wrapper">
+            <div class="container-fluid" style="padding: 0;">
+
+                <div class="col-md-12 mb-0-5 mt-0-5">
+
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="search-with-input-icon">
+                                <input id="schedule_interview_access" value="1" hidden="">
+                                <input class="select-common" id="searchValue" placeholder="Candidate name or Email address" placeholter="Candidate name or Email address">
+                                <a class="btn btn-primary-imocha" id="searchBoxBtn"><i class="icon-im-search"></i></a>
+                            </div>
+                            
+                            <button class="btn btn-secondary-imocha pull-left ml-1" id="sendCancelInviteButton" type="button" data-toggle="modal" disabled>Cancel Invitation</button>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="pull-right pagination-short xs-mt-1">
+                                <form action="" method="post" class="pull-left">
+                                    <div class="pull-left mt-5px">
+                                        <input type="hidden" value="1131971" id="TestId" name="TestId">
+                                        <input type="hidden" value="" id="Testname" name="Testname">
+                                        <div class="dropdown-content" id="download-excel-dropdown">
+                                            <a id="downloadAsExcelTestLevel" class="cursor-pointer">
+                                                <span>Test Level</span>
+                                            </a>
+                                            <a id="downloadAsExcelSectionLevel" class="cursor-pointer">
+                                                <span>Section Level</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </form>
+                                <span id="paginationData" class="mr-1 pull-left mt-5px">0-0 of 0 </span>
+                                <div class="pull-left">
+                                    <button id="movePreviousPage" disabled="disabled" class="pag-pre"><i class="icon-im-arrow-left"></i></button>
+                                    <button id="moveNextPage" disabled="disabled" class="pag-next"><i class="icon-im-arrow-right"></i></button>
+                                </div>
+                                <div class="pull-left" style="margin-left:305px;" id="filterToggle">
+                                    <a class="pt-0-5 float-left">
+                                        <i class="icon-im-filter font-size-20"></i>
+                                        <span class="listing-filter-active-aqua" style="top: -2px;right: 0px;"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-wrapper">
+                    <div class="auto-width-wrapper table-res-custom-flex">
+                        <div class="widget p-0 mb-0">
+                            <div style=" display: block; overflow: auto; max-height: calc(100vh - 213px);">
+                                <table id="micrositeGridData" class="full-width reusable-table">
+                                    <thead class="headerReport" id="myHeader">
+                                        <tr>
+                                            <th class="" style="width:5%">
+                                                <input id="selectAllGridRecordForCancelInvite" class="clickable-color select-all-reports" name="RecordSelectionForCancelInvite" onclick="SelectOrUnselectAllRecordForCancelInvite()" type="checkbox">
+                                            </th>
+
+                                            <th style="min-width: 120px;">
+                                                INVITED ON
+                                            </th>
+
+                                            <th style=" min-width: 147px;">
+                                                CANDIDATE NAME
+                                                & EMAIL
+                                            </th>
+                                            <th style="min-width: 135px;">
+                                                <span id="sort1" name="desc">
+                                                    CAMPUS NAME
+                                                </span>
+
+                                            </th>
+                                            <th style="min-width: 150px;">
+                                                
+                                                <span>
+                                                    bachelor
+                                                    
+                                                </span>
+                                                <p class="font-weight-600 font-size-12">
+                                                    COLLEGE
+
+                                                </p>
+                                                <p class="font-weight-600 font-size-12">DISCIPLINE</p>
+                                            </th>
+                                            <th style=" min-width: 130px; ">
+                                                <span>
+                                                    TEST NAME
+                                                </span>
+                                            </th>
+                                            <th style="min-width:200px;">ACCESS TIME</th>
+                                            <th>LAST FOLLOW UP</th>
+                                            <th>Proctoring</th>
+                                            <th>
+                                                Test Status
+                                            </th>                                           
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fix-width-wrapper-320 d-filter mr-10px" id="filterwidth">
+                        <div class="widget mb-0 pr-0 p-15px">
+                            <div class="filter-block mb-1 pr-1" style="height: calc(100vh - 289px);">
+                                <div style="display:none">
+                                    <select id="testFilter" class="listing-layout-block-right-select select2-hidden-accessible" data-select2-id="testFilter" tabindex="-1" aria-hidden="true">
+                                        <option value="1131335" data-select2-id="3"></option>
+                                    </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="2" style="width: auto;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-testFilter-container"><span class="select2-selection__rendered" id="select2-testFilter-container" role="textbox" aria-readonly="true" title=""></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                </div>
+                                <div class=" mb-1-5 justify-content-center">
+                                    <div class="row mb-1-5 justify-content-center">
+
+                                        <div class="col-md-12">
+                                            <select id="campusNameRightPanelFilter" class="select-common cursor-pointer">
+                                                <option value="-1" selected="">Campus Name</option>
+                                                @foreach (var campus in Model.CollegeFilterData)
+                                                {
+                                                    <option value="@campus.Item2">@campus.Item3</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                            <div class="position-relative">
+                                                <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width: 115px; display: none;">
+                                                <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-2" style="width: 115px; display: none;">
+                                                <p id="customDateFromHelperMsg" class="error-msg full-width float-left" style="display: none;">This field is required.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-1-5 justify-content-center">
+                                        <div class="col-md-12 mb-1">
+                                            <span><b>Bachelor Degree</b></span>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <select id="bachelorCampus" class="select-common cursor-pointer">
+                                                <option value="-1" selected="">Bachelor College</option>
+                                                @foreach (var campus in Model.CollegeFilterData)
+                                                {
+                                                    <option value="@campus.Item2">@campus.Item3</option>
+                                                }
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                            <div class="position-relative">
+                                                <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width:115px;">
+                                                <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-2" style="width:115px;">
+                                                <p id="" class="error-msg full-width float-left">This field is required.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                        <div class="position-relative">
+                                            <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width: 115px; display: none;">
+                                            <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-2" style="width: 115px; display: none;">
+                                            <p id="" class="error-msg full-width float-left" style="display: none;">This field is required.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+
+                                        <select id="bachelorDiscipline" class="select-common select2-dropdown" style="cursor:pointer">
+                                            <option value="-1">Bachelor Discipline</option>
+                                            @foreach (var discipline in Model.DisciplineFilterData)
+                                            {
+                                                <option value="@discipline.Item2">@discipline.Item3</option>
+                                            }
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select id="testName" class="select-common" style="cursor:pointer;">
+                                            <option value="-1">Test Name </option>
+                                            @foreach (var discipline in Model.TestsInfo)
+                                            {
+                                                <option value="@discipline.Item1">@discipline.Item2</option>
+                                            }
+
+                                        </select>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <select id="testStatus" class="select-common cursor-pointer">
+                                            <option value="-1" selected="">Test Status (All)</option>
+                                            <option value="0">Completed</option>
+                                            <option value="1">Test Left</option>
+                                            <option value="2">Terminated</option>
+                                            <option value="3">Suspended</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <button id="applyFilter" class="btn btn-primary-imocha">Apply</button>
+                                <button id="clearFilter" class="btn btn-secondary-imocha ml-1" data-toggle="modal" data-target="#resetModal">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--list start-->
+            </div>
+        </div>
+    </section>
+</section>
+<div class="modal" id="resetModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Clear All Filters</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4>Do you want to clear all filters?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="confirmResetFilters">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="cancelInvitationsPopup" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Cancel Invitations</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4 id="cancelInvitationCountWithText">Do you want to cancel 0 invitations for selected candidates?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="confirmCancelInvitations">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/app/filtertoggle.js"></script>
+<script>
+    var page = 1;
+    var start = 0;
+    var totalLength = 0;
+    var selectedRecordForInvitation_List = "";
+    var selectedTestIdForCancelInvitation = "";
+    var selectedTestNameForCancelInvitation = "";
+    $('#lnkDashboard > a').removeClass('active');
+    $('#lnkCandidates > a').addClass('active');
+    $('#lnkMyTests > a').removeClass('active');
+    $('#lnkMochaLive > a').removeClass('active');
+    $('#lnkReadyToUseTest > a').removeClass('active');
+    $('#lnkMyQuestions > a').removeClass('active');
+    $('#lnkAnalytics > a').removeClass('active');
+    $(function () {
+        $("#bachelorDiscipline").select2({
+        });
+        $("#testName").select2({
+        }); 
+        $('[data-toggle="tooltip"]').tooltip();
+        $('#movePreviousPage').on("click", function () {
+            if (page == 1) {
+                return;
+            }
+            page = page - 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 10) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadTestInvitationsData(0);
+
+        });
+        $('#moveNextPage').on("click", function () {
+
+            if ((totalLength - start) <= 50) {
+                return;
+            }
+            page = page + 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 50) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadTestInvitationsData(0);
+
+        });
+        $('#applyFilter').on("click", function () {
+            page = 1;
+            start = 0;
+            LoadTestInvitationsData(0);
+        });
+        $("#searchBoxBtn").click(function () {
+            page = 1;
+            start = 0;
+            LoadTestInvitationsData(0);
+
+        });
+        $('#searchValue').keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                page = 1;
+                start = 0;
+                LoadTestInvitationsData(0);
+                return false;
+            }
+            if (String.fromCharCode(event.keyCode).match(/^[a-zA-Z0-9@@.]/g)) return true;
+            var unicode = event.charCode ? event.charCode : event.keyCode;
+            var searchvaluelength = $('#searchValue').val().length;
+            var searchvalue = $('#searchValue').val();
+            if (searchvaluelength == 0) {
+                if ((unicode == 8) || (unicode == 9)) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+            else if (searchvaluelength > 0) {
+                if (searchvalue[searchvaluelength - 1] == ' ') {
+                    if ((unicode == 8) || (unicode == 9)) {
+                        return true;
+                    }
+                    else {
+                        return false;
+                    }
+                }
+
+
+            }
+
+        });
+        $("#confirmResetFilters").click(function () {
+
+            $("#searchValue").val('');
+            $("#bachelorCampus").val('-1');
+            $("#bachelorDiscipline").val(-1);
+            $('#bachelorDiscipline').trigger('change');
+            $("#testName").val(-1);
+            $('#testName').trigger('change');
+            $("#campusNameRightPanelFilter").val('-1');
+            //$("#testName").val('-1');
+            $("#testStatus").val('-1');
+
+            page = 1;
+            start = 0;
+            LoadTestInvitationsData(0);
+            $(this).attr("data-dismiss", "modal");
+
+        });
+        $("#sendCancelInviteButton").click(function () {
+            
+            var selectedCancelRecordsArr = selectedTestIdForCancelInvitation.split(',');
+            selectedCancelRecordsArr = selectedCancelRecordsArr.filter(function (el) {
+
+                return el != null && el != "";
+
+            });
+            var isduplicatetests = 0;
+            $.each(selectedCancelRecordsArr, function (i1, value1) {
+                $.each(selectedCancelRecordsArr, function (i2, value2) {
+                    if (i1 != i2) {
+                        if (value1 != value2) {
+                            toastr.remove();
+                            toastr.info('Different test cannot be cancelled at the same time');
+                            isduplicatetests = 1;
+                            return;
+                        }
+                    }
+                    
+                });
+
+            });
+            
+            if (isduplicatetests == 1) {
+                return;
+            }
+            $('#cancelInvitationsPopup').modal('show');
+
+
+        });
+        $("#confirmCancelInvitations").click(function () {
+
+            $(this).attr("data-dismiss", "modal");
+            CancelInvitations();
+        });
+        
+        
+        LoadTestInvitationsData(0);
+    });
+
+    function LoadTestInvitationsData(ToasterMessageFlag) {
+        if (ToasterMessageFlag == 0) {
+            toastr.remove();
+            toastr.info('Loading...');
+        }
+        
+        var campusName = $("#campusNameRightPanelFilter").val();
+        var bachelorCampus = $("#bachelorCampus").val();
+        var bachelorDiscipline = $("#bachelorDiscipline").val();
+        var testId = $("#testName").val();      
+        var testStatus = $("#testStatus option:selected").text();
+        var InvitationDetailsByFilterModel = {};
+        InvitationDetailsByFilterModel.PageSize = 50;
+        InvitationDetailsByFilterModel.OffSet = start;
+        InvitationDetailsByFilterModel.SearchValue = $("#searchValue").val();
+        var MicrositeFilterData = [{ id: 1, BachelorCampus: bachelorCampus, BachelorDiscipline: bachelorDiscipline, TestId: testId, TestStatus: testStatus, CampusName:campusName }];
+        InvitationDetailsByFilterModel.MicrositeInvitationDetails = MicrositeFilterData;
+
+        $.ajax({
+            type: "POST",
+            url: "/Candidates/GetMicrositeTestInvitationsDetails",
+            data: JSON.stringify(InvitationDetailsByFilterModel),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+
+            success: function (data) {
+                var rowcount = 0;
+                var griddata = '';
+                var isSelectAllCheckBoxEnabled = "0";
+                $('#micrositeGridData tbody').html('');
+                if (data.TotalRecords > 0) {
+                    totalLength = data.TotalRecords;
+                    data.MicrositeInvitationDetails.forEach(function (val) {
+                        rowcount = rowcount + 1;
+                        var rowdata = '<tr>';
+                        var selectSingleRowForCancelInvite = "";
+                        if (val.TestStatus == "Pending") {
+                            selectSingleRowForCancelInvite = '<td><input name="RecordSelectionForCancelInvite" data-label-emailid=' + val.CandidateEmail + ' data-label-testId=' + val.TestId + ' data-label-testName=' + val.TestName + ' data-label-testInvitationId=' + val.TestInvitationId + ' id="singleRecordSelectionForCancelInvite-' + val.TestInvitationId + '" type="checkbox" class="select-report" onclick="SelectOrUnselectRecordForCancelInvite(this)"></td>';
+                            isSelectAllCheckBoxEnabled = "1";
+                        }
+                        else {
+                            selectSingleRowForCancelInvite = '<td><input disabled name="RecordSelectionForCancelInvite" data-label-emailid=' + val.CandidateEmail + ' data-label-testId=' + val.TestId + ' data-label-testName=' + val.TestName + ' data-label-testInvitationId=' + val.TestInvitationId + ' id="singleRecordSelectionForCancelInvite-' + val.TestInvitationId + '" type="checkbox" class="select-report" onclick="SelectOrUnselectRecordForCancelInvite(this)"></td>';
+
+                        }
+                        var invitedOn = "";
+                        if (val.InvitedOnString == "-") {
+                            invitedOn = '<td></td>'
+                        }
+                        else {
+                            var invitedOnDateTimeSeparator = val.InvitedOnString.split(' ');
+                            invitedOn = '<td><h5 class="font-weight-600 mb-5px grid-candidate-name">' + invitedOnDateTimeSeparator[0] + '</h5><p><small class="grid-candidate-email word-break-break-word">' + invitedOnDateTimeSeparator[1] + ' ' + invitedOnDateTimeSeparator[2] + '</small></p></td>';//need to work on it
+                            
+                        }
+                        var candidatenameAndEmail = '<td><h5 class="font-weight-600 mb-5px grid-candidate-name">' + val.CandidateName + '</h5 ><p><small class="grid-candidate-email word-break-break-word">' + val.CandidateEmail + '</small></p></td>';
+                        var campusName = '<td><span class="ff-PoppinsRegular">' + val.CampusName +'</span></td>';
+                        var bachelorCampusAndDiscipline = '<td><p>' + val.BachelorCampus + '</p><p>' + val.BachelorDiscipline + '</p></td>';
+                        var testName = '<td class="">' + val.TestName + '</td>';
+                        var AccessTime = "";
+                        if (val.AccessTimeToString == "-" || val.AccessTimeFromString == "-") {
+                            AccessTime = "<td>-</td>";
+                        }
+                        else {
+                            var accessTimeToDateTimeSeparator = val.AccessTimeToString.split(' ');
+                            var accessTimeFromDateTimeSeparator = val.AccessTimeFromString.split(' ');
+                            AccessTime = '<td class="word-break-break-word"><h5 class="font-weight-600 mb-5px grid-candidate-name">' + accessTimeFromDateTimeSeparator[0] + ' ' + accessTimeFromDateTimeSeparator[1] + ' <span><small class="ff-PoppinsRegular grid-candidate-email word-break-break-word">' + accessTimeFromDateTimeSeparator[2] + ' ' + accessTimeFromDateTimeSeparator[3] + '</small></span> to </h5>   <h5 class="font-weight-600 mb-5px grid-candidate-name">' + accessTimeToDateTimeSeparator[0] + ' ' + accessTimeToDateTimeSeparator[1] + ' <span><small class="ff-PoppinsRegular grid-candidate-email word-break-break-word"> ' + accessTimeToDateTimeSeparator[2] + ' ' + accessTimeToDateTimeSeparator[3] + '</small></span></h5></td>';//need to work on it
+
+                        }
+                        var lastFollowUp = "";
+                        if (val.LastFollowUpString == "-") {
+                            lastFollowUp = "<td>-</td>";
+                        }
+                        else {
+                            var lastFollowUpDateTimeSeparator = val.LastFollowUpString.split(' ');
+                            lastFollowUp = '<td class="word-break-break-word"><h5 class="font-weight-600 mb-5px grid-candidate-name">' + lastFollowUpDateTimeSeparator[0] + ' ' + lastFollowUpDateTimeSeparator[1] + ' </h5> <p><small class="grid-candidate-email word-break-break-word">' + lastFollowUpDateTimeSeparator[2] + ' ' + lastFollowUpDateTimeSeparator[3] + '</small></p></td>';
+
+                        }
+                        var proctoring = '';
+                        if (val.Proctoring == 0) {
+                            proctoring = '<td><a title="No Proctoring Enabled" data-toggle="tooltip"><img src="/Content/images/Proctoring/No-proctoring.png" style="width:25px;"></a></td>';
+                        }
+                        else {
+                            proctoring = '<td><a title="Image Proctoring Enabled" data-toggle="tooltip"><img src="/Content/images/Proctoring/Image-proctor.png" style="width:25px;"></a></td>';
+                        }
+                        var testStatus = '<td>' + val.TestStatus+'</td>';//need to work on it
+                        rowdata += selectSingleRowForCancelInvite + invitedOn + candidatenameAndEmail + campusName + bachelorCampusAndDiscipline + testName + AccessTime + lastFollowUp + proctoring + testStatus ;
+                        rowdata += '</tr>';
+                        griddata = griddata + rowdata;                       
+                    });
+                    $('#micrositeGridData tbody').append(griddata);
+                    
+                }
+                $('#paginationData').html((start + 1) + '-' + (start + rowcount) + ' of ' + data.TotalRecords);
+                if (rowcount == 0) {
+                    $("#micrositeGridData tbody").append('<tr><td colspan="10" align="center">No Records</td></tr>');
+                    $('#paginationData').html(0 + '-' + 0 + ' of ' + 0 + '');
+                    $('#movePreviousPage').attr('disabled', 'disabled');
+                    $('#movePreviousPage').removeClass('active');
+                    $('#moveNextPage').attr('disabled', 'disabled');
+                    $('#moveNextPage').removeClass('active');
+
+                } else {
+                    
+                    if (page == 1) {
+                        $('#movePreviousPage').attr('disabled', 'disabled');
+                        $('#movePreviousPage').removeClass('active');
+                    } else {
+                        $('#movePreviousPage').removeAttr('disabled');
+                        $('#movePreviousPage').addClass('active');
+                    }
+                    if ((totalLength - start) <= 50) {
+
+                        $('#moveNextPage').attr('disabled', 'disabled');
+                        $('#moveNextPage').removeClass('active');
+                    } else {
+                        $('#moveNextPage').removeAttr('disabled');
+                        $('#moveNextPage').addClass('active');
+                    }
+                }
+                if (isSelectAllCheckBoxEnabled == "1") {
+                    $("#selectAllGridRecordForCancelInvite").attr("disabled", false);
+                }
+                else {
+                    $("#selectAllGridRecordForCancelInvite").attr("disabled", true);
+                }
+                if (ToasterMessageFlag == 0) {
+                    toastr.remove();
+                    toastr.info('Loaded');
+                }
+                $("#selectAllGridRecordForCancelInvite").prop('checked', false);
+                SelectOrUnselectAllRecordForCancelInvite();
+                                             
+                $('[data-toggle="tooltip"]').tooltip();
+                
+            },
+            error: function (data) {
+                toastr.remove();
+                toastr.info('Some error occured!');
+            }
+        });
+    }
+
+    function SelectOrUnselectAllRecordForCancelInvite() {
+        var isChecked = $("#selectAllGridRecordForCancelInvite").is(':checked');
+
+        if (isChecked) {
+            $($("input:checkbox[name=RecordSelectionForCancelInvite]:enabled:not(:checked)")).each(function () {
+                selectedRecordForInvitation_List = selectedRecordForInvitation_List + "'" + $(this).attr('data-label-testinvitationId') + "':'" + $(this).attr('data-label-emailid') + "',";
+                selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation + $(this).attr('data-label-testId') + ',';
+                selectedTestNameForCancelInvitation = selectedTestNameForCancelInvitation + $(this).attr('data-label-testName') + ',';
+                $(this).prop('checked', true);
+            });
+        }
+        else {
+            $("input:checkbox[name=RecordSelectionForCancelInvite]").prop('checked', false);
+            selectedRecordForInvitation_List = "";
+            selectedTestIdForCancelInvitation = "";
+            selectedTestNameForCancelInvitation = "";
+        }
+        if (selectedRecordForInvitation_List.split(',').length > 1) {
+            $("#sendCancelInviteButton").addClass('btn-primary-imocha');
+            $("#sendCancelInviteButton").removeClass('btn-secondary-imocha');
+            $("#sendCancelInviteButton").prop('disabled', false);
+            $("#cancelInvitationCountWithText").text('Do you want to cancel ' + (selectedRecordForInvitation_List.split(',').length-1)+' invitations for selected candidates?');
+        }
+        else {
+            $("#sendCancelInviteButton").removeClass('btn-primary-imocha');
+            $("#sendCancelInviteButton").addClass('btn-secondary-imocha');
+            $("#sendCancelInviteButton").prop('disabled', true);
+            $("#cancelInvitationCountWithText").text('Do you want to cancel 0 invitations for selected candidates?');
+        }
+      
+    }
+    function SelectOrUnselectRecordForCancelInvite(domElement) {
+        var testInvitationId = $(domElement).attr('data-label-testInvitationId');
+        var emaild = $(domElement).attr('data-label-emailid');
+        var testId = $(domElement).attr('data-label-testId');
+        var testName = $(domElement).attr('data-label-testName');
+        var isChecked = $('#singleRecordSelectionForCancelInvite-' + testInvitationId).is(':checked');
+        if (isChecked) {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List + "'" + testInvitationId + "':'" + emaild + "',";
+            selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation + testId + ',';
+            selectedTestNameForCancelInvitation = selectedTestNameForCancelInvitation + testName + ',';
+        }
+        else {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List.replace("'" + testInvitationId + "':'" + emaild + "',", "");
+            selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation.replace(testId + ',', "");
+            selectedTestNameForCancelInvitation = selectedTestNameForCancelInvitation.replace(testName + ',', "");
+        }
+        if (selectedRecordForInvitation_List.split(',').length > 1) {
+            $("#sendCancelInviteButton").addClass('btn-primary-imocha');
+            $("#sendCancelInviteButton").removeClass('btn-secondary-imocha');
+            $("#sendCancelInviteButton").prop('disabled', false);
+            $("#cancelInvitationCountWithText").text('Do you want to cancel ' + (selectedRecordForInvitation_List.split(',').length - 1) + ' invitations for selected candidates?');
+        }
+        else {
+            $("#sendCancelInviteButton").removeClass('btn-primary-imocha');
+            $("#sendCancelInviteButton").addClass('btn-secondary-imocha');
+            $("#sendCancelInviteButton").prop('disabled', true);
+            $("#cancelInvitationCountWithText").text('Do you want to cancel 0 invitations for selected candidates?');
+
+        }
+
+    }
+
+    function CancelInvitations() {
+        
+        $("#sendCancelInviteButton").removeClass('btn-primary-imocha');
+        $("#sendCancelInviteButton").addClass('btn-secondary-imocha');
+        $('#sendCancelInviteButton').prop('disabled', true);
+        $('#cancelInvitationsPopup').modal('hide');
+
+        toastr.remove();
+        toastr.info("Cancelling Invitations");
+
+        var _testInvitationId="";
+        var _email = "";
+        var _invitationId = "";
+        var testIdArr = selectedTestIdForCancelInvitation.split(',');
+        var testNameArr = selectedTestNameForCancelInvitation.split(',');
+
+
+        if (selectedTestIdForCancelInvitation.length > 1) {
+            var selectedCancelRecordsArr = selectedRecordForInvitation_List.split(',');
+            selectedCancelRecordsArr = selectedCancelRecordsArr.filter(function (el) {
+
+                return el != null && el != "";
+
+            });
+            $.each(selectedCancelRecordsArr, function (i, selectedcancelrecord) {
+                var testInviteIdAndEmailIdSeparatorArr = selectedcancelrecord.split(':');
+                _testInvitationId += ", " + testInviteIdAndEmailIdSeparatorArr[0];
+                _email += ", " + testInviteIdAndEmailIdSeparatorArr[1];
+                _invitationId += "|" + testInviteIdAndEmailIdSeparatorArr[0];
+            });
+         
+            var InvitationM = {};
+            InvitationM.InvitationLst = _testInvitationId.replace(/'/g, '');
+            InvitationM.InvitationIdLst = _invitationId.replace(/'/g, '');
+            InvitationM.TestId = testIdArr[0];
+            InvitationM.TestName = testNameArr[0];
+            InvitationM.Emails = _email.replace(/'/g, '');
+
+            $.ajax({
+                type: "POST",
+                url: "/Invites/CancelInvi",
+                data: JSON.stringify(InvitationM),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+
+                    if(data == true){
+                        toastr.remove();
+                        toastr.info('Invitation Cancelled');                       
+                        $("input:checkbox[name=RecordSelectionForCancelInvite]").prop('checked', false);                    
+                        $('#sendCancelInviteButton').removeClass("btn-primary-imocha");
+                        $('#sendCancelInviteButton').addClass("btn-secondary-imocha");
+                        $('#sendCancelInviteButton').prop('disabled', true);
+                        $("input:checkbox[name=RecordSelectionForCancelInvite]").prop('checked', false);
+                        selectedRecordForInvitation_List = "";
+                        selectedTestIdForCancelInvitation = "";
+                        selectedTestNameForCancelInvitation = "";
+                        LoadTestInvitationsData(1);
+                    }
+                    else{
+                        toastr.remove();
+                        toastr.info("Some error occured");
+                    }
+                },
+                error: function (data) {
+
+                    toastr.remove();
+                    toastr.info("Some error occured");
+                }
+            });
+
+
+        }
+        else{
+            toastr.remove();
+            toastr.info("Select an Invitation");
+        }
+             
+    }
+
+</script>
+<!--TEST invite TAB HTML CODE END-->

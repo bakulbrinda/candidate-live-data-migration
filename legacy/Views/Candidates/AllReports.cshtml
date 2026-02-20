@@ -1,0 +1,1047 @@
+﻿@using iMocha.Web.Models.UserPermission;
+@using iMocha.Common;
+
+@{
+    ViewBag.Title = "My Test Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@* ----- Bootstrap for Modal Pop up start--- *@
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+@* ----- Bootstrap for Modal Pop up end---- *@
+
+<style>
+
+    /*Dropdown selector with img commonly used image and window violations*/
+
+    :focus {
+        outline: none;
+    }
+
+    .dropdown-item {
+        padding: 7px 0.5rem !important;
+    }
+
+    .bootstrap-select .dropdown-toggle:focus, .bootstrap-select > select.mobile-device:focus + .dropdown-toggle {
+        outline-offset: 0px !important;
+    }
+
+    .bootstrap-select .dropdown-toggle:focus {
+        outline: none !important;
+        box-shadow: none;
+    }
+
+    .dropdown-toggle.btn-default {
+        color: #292b2c;
+        background-color: #fff;
+        border-color: #ccc;
+    }
+
+    .bootstrap-select > .dropdown-menu {
+        transform: translate3d(0px, 32px, 0px) !important;
+    }
+
+    .bootstrap-select.show > .dropdown-menu > .dropdown-menu {
+        display: block;
+    }
+
+    .bootstrap-select > .dropdown-menu > .dropdown-menu li.hidden {
+        display: none;
+    }
+
+    .bootstrap-select > .dropdown-menu > .dropdown-menu li a {
+        display: block;
+        width: 100%;
+        padding: 3px 1.5rem;
+        clear: both;
+        font-weight: 400;
+        color: #292b2c;
+        text-align: inherit;
+        white-space: nowrap;
+        background: 0 0;
+        border: 0;
+        text-decoration: none;
+    }
+
+        .bootstrap-select > .dropdown-menu > .dropdown-menu li a:hover {
+            background-color: #f4f4f4;
+        }
+
+    .bootstrap-select > .dropdown-toggle {
+        width: 100%;
+        background: #fff !important;
+        color: #08165B !important;
+    }
+
+    .dropdown-menu > li.active > a {
+        color: #fff !important;
+        background-color: #337ab7 !important;
+    }
+
+    .bootstrap-select .check-mark {
+        line-height: 14px;
+    }
+
+        .bootstrap-select .check-mark::after {
+            font-family: "FontAwesome";
+            content: "\f00c";
+        }
+
+    .bootstrap-select button {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .bootstrap-select.btn-group .dropdown-toggle .filter-option {
+        display: inline !important;
+    }
+
+    .img-flag {
+        height: 20px;
+        width: 20px;
+        margin-top: -4px;
+        margin-right: 5px;
+    }
+
+    .bootstrap-select.btn-group .dropdown-menu.open {
+        max-height: 250px !important;
+        overflow: auto !important;
+    }
+
+    .bootstrap-select.btn-group .dropdown-menu.inner {
+        display: block;
+        height: 100%;
+    }
+    /*Dropdown selector with img end*/
+
+    #ASFiltersOverlay {
+        position: absolute;
+        width: 100%;
+        background: #ececec;
+        opacity: 0.5;
+        height: 100%;
+        top: 0;
+    }
+
+    #labelfilter {
+        min-width: 19rem !important;
+        padding: .5rem !important;
+        position: absolute !important;
+        z-index: 1000 !important;
+        transform: none !important;
+    }
+
+    .label-dropdown {
+        cursor: pointer;
+        position: relative;
+    }
+
+        .label-dropdown .dropdown-menu {
+                position: absolute !important;
+                top: 100% !important;
+                left: 0 !important;
+                right: auto !important;
+                z-index: 1000 !important;
+                transform: none !important;
+                min-width: 19rem !important;
+                padding: .5rem !important;
+        }
+
+    .dropdown-toggle {
+        cursor: pointer !important;
+        display: block !important;
+        padding: 4px 10px !important;
+        height: 100% !important;
+        max-height: 200px !important;
+    }
+
+        .dropdown-toggle::after {
+            right: 5px !important;
+            top: 12px !important;
+            position: absolute !important;
+        }
+
+    #albl {
+        margin-left: -6px !important;
+    }
+</style>
+
+<section class="push-body">
+    <div class="widget mb-0 breadcrumb-widget">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="breadcrumb-list">
+                        <li>
+                            <a href="/Candidates/LiveData">@(iMocha.Common.General.TalentKeyWord)</a>
+                        </li>
+                        <li class="content-none"><a class="active" href="/Candidates/AllReports">All Reports</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="widget pb-0 ">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="primary-tabs" style="width: 75%; max-width:1000px;overflow:auto;">
+                        <li>
+                            <a class="active" href="/Candidates/AllReports">
+                                My Tests Reports
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Candidates/SharedTestsReports">
+                                Shared Test Reports
+                            </a>
+                        </li>
+                        @if (UserPermissionSessionModel.ALL_USER_REPORT)
+                        {
+                            <li>
+                                <a href="/Candidates/SubUserReports">
+                                    All Users Reports
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="parent-wrapper">
+        <div class="container-fluid p-0">
+            <div class="col-md-12 mb-0-5 mt-0-5 pl-10px">
+                <div class="row">
+                    <div class="col-md-4 col-sm-5 col-12">
+                        <div class="search-with-input-icon">
+                            <input class="select-common" id="searchBoxTxt" placeholder="@(iMocha.Common.General.TalentKeyWord) name or Email address">
+                            <span id="searchBoxMsg" style="font-size:11px"></span>
+                            <a class="btn btn-primary-imocha" id="searchBoxBtn"><i class="icon-im-search"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-8 col-sm-7 col-12">
+                        <div class="pull-right pagination-short">
+                            @if (UserPermissionSessionModel.DOWNLOAD_EXCEL)
+                            {
+                                <div class="pull-left mt-5px mr-1">
+                                    <div class="dropdown" id="draddq">
+                                        <a data-toggle="dropdown" data-hover="dropdown" class="dropbtn cursor-pointer" onclick="levelType();">
+                                            <span data-placement="top" data-toggle="tooltip" data-original-title="Download As Excel">
+                                                <i class="im-icon icon-im-download"></i>
+                                            </span>
+                                        </a>
+                                        <div class="dropdown-content" id="download-excel-dropdown" style="width:150px;">
+                                            <a id="downloadAsExcelTestLevel" class="cursor-pointer">
+                                                <span>Test Level</span>
+                                            </a>
+                                            <a id="downloadAsExcelSectionLevel" class="cursor-pointer">
+                                                <span>Section Level</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+                            <span class="mr-1 pull-left mt-5px" id="paginationTxt">0-0 of 0</span>
+                            <div class="pull-left">
+                                <button class="pag-pre active cursor-pointer" id="left"><i class="icon-im-arrow-left"></i></button>
+                                <button class="pag-next cursor-pointer" id="right"><i class="icon-im-arrow-right"></i></button>
+                            </div>
+
+                            <div class="pull-left" style="margin-left:305px;" id="filterToggle">
+                                <a class="pt-0-5 float-left">
+                                    <i class="icon-im-filter font-size-20 user-select"></i>
+                                    <span class="listing-filter-active-aqua" style="top: -2px;right: 0px;"></span>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-wrapper">
+                <div class="auto-width-wrapper">
+                    <div class="widget p-0 mb-0">
+
+
+                        @*--------------Grid View--------------*@
+
+                        <div style="max-height: calc(100vh - 196px); overflow: auto;">
+                            <table class="full-width reusable-table" id="asGrid">
+                                <thead>
+                                    <tr>
+                                        <th>@(iMocha.Common.General.TalentKeyWord) Name & Email</th>
+                                        @if (UserSession.AccountType == 2 && UserSession.CustomerId != 254954 && UserSession.CustomerId != 255128)
+                                        {
+                                            <th>Competency</th>
+                                            <th>Job Role</th>
+                                        }
+                                        <th style="width:95px;">
+                                            Score
+
+                                        </th>
+                                        <th>Test Status</th>
+                                        <th style="width:15%">
+                                            <span id="sort1" name="desc" onclick="sortScore(1)">Appeared On</span>
+                                            <span id="asc1" style="display:none; cursor:pointer;" class="fa fa-chevron-up" onclick="sortScore(1)"></span>
+                                            <span id="desc1" style="cursor:pointer;" class="fa fa-chevron-down" onclick="sortScore(1)"></span>
+                                        </th>
+                                        <th>Test</th>
+
+                                        <th class="popover-fix" style="width: 125px;">
+                                            @if (UserSession.IsCompletionTimeFlagEnabled == 1)
+                                            {
+                                                <a data-original-title="Time Flag" data-placement="bottom" data-trigger="hover"
+                                                   data-content="<div style='font-weight:normal;z-index:3 !important;min-width:150px;'><img src='/Content/images/my-test/early-flag.png' width='22px;'> <span style='color: #ED6902;'>Early Finishers</span> <br /><img src='/Content/images/my-test/late-flag.png' width='22px;'> Late Finishers</div>"
+                                                   class="popovers">
+                                                    <img src="~/Content/images/my-test/time-flag.png" width="22" />
+                                                </a>
+                                            }
+                                            @if (UserSession.IsWindowsViolationEnabled == 1)
+                                            {
+                                                <a data-original-title="Window violations" tabindex="0" style="margin-right:5px;"
+                                                   data-content="<div style='font-weight:normal;z-index:3 !important;'><img src='/Content/images/Proctoring/window-icon-red.png' height='20px;'> window violations above 1 min <br /><img src='/Content/images/Proctoring/window-icon-yellow.png' height='20px;'> window violations up to 1 min<br /><img src='/Content/images/Proctoring/window-icon-green.png' height='20px;'> window violations up to 10 sec </div>"
+                                                   data-placement="bottom"
+                                                   data-trigger="hover"
+                                                   class="popovers">
+                                                    <img src="../Content/images/Proctoring/window-icon-grey.png" style="height:20px;" />
+                                                </a>
+                                            }
+                                            <a data-original-title="Image violations" tabindex="0" style="margin-right:5px;"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;'><img src='/Content/images/Proctoring/flag-red.png' height='20px;'> 5+ consecutive image violations warnings <br /><img src='/Content/images/Proctoring/flag-yellow.png' height='20px;'> 3 to 5 consecutive image violation warnings<br /><img src='/Content/images/Proctoring/flag-green.png' height='20px;'> 0 to 2 consecutive image violation warnings</div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/flag-grey.png" style="height:20px;" />
+                                            </a>
+                                            <a data-original-title="Reattempt allowed" tabindex="0"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;'><i class='fa fa-refresh' style='color:#4e79af'></i> &nbsp;@(iMocha.Common.General.TalentKeyWord) allowed to reattempt test</div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/refresh.svg" style="height:15px;" />
+                                            </a>
+
+                                        </th>
+                                        <th>@(iMocha.Common.General.TalentKeyWord) Status</th>
+                                        <th style="width:146px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                @*--------------Filter Starts--------------*@
+                <div class="fix-width-wrapper-320 d-filter mr-10px" id="filterwidth">
+                    <div class="widget mb-0 p-15px">
+                        <div class="filter-block pr-10px" style="height: calc(100vh - 258px);">
+                            @if (UserSession.AccountType == 2 && UserSession.CustomerId != 254954 && UserSession.CustomerId != 255128)
+                            {
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select id="departmentFilter" class="select-common">
+                                            <option value="0">All Competencies</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select id="jobroleFilter" class="select-common">
+                                            <option value="0">All Job Roles</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            }
+                            <div class="row mb-1-5">
+                                <div class="col-md-12 select2-w100">
+                                    <select class="select-common" id="testFilter">
+                                        <option value="-1">All Tests</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1-6">                                     
+                                <div class="col-md-12 select2-w100 bg-white" style="margin-bottom: 9.5px !important">
+                                    <ul style="margin-left: -39px;">
+                                        <li class="label-dropdown dropdown select-common bg-white" style="padding: 1px 1px 1px 8px;">
+                                            <a class="dropdown-toggle d-block p-2" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" style="cursor: pointer; max-height: 250px; height: auto;">
+                                                <span id="albl">All Labels</span>
+                                                <span class="caret"></span>
+                                            </a>
+                                            <ul class="dropdown-menu" id="labelfilter" style="max-height: 200px; overflow: auto;">
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                            @*--------Date Range filter-------------*@
+                            <div class="row mb-1-5 justify-content-center">
+
+                                <div class="col-md-12">
+                                    <select id="appearedOnFilter" class="select-common cursor-pointer">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="30">Last 30 days</option>
+                                        <option value="90" selected="">Last 90 days</option>
+                                        <option value="-1">Select time period</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                    <div class="position-relative">
+                                        <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width:110px;">
+                                        <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-3" style="width:110px;">
+                                        <p id="customDateFromHelperMsg" class="error-msg full-width float-left">This field is required.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select class="select-common" id="testStatus">
+                                        <option value="-1">Status (All)</option>
+                                        <option value="0">Completed</option>
+                                        <option value="1">Test Left</option>
+                                        <option value="2">Terminated</option>
+                                        <option value="3">Suspended</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select id="candidateStatus" class="select-common">
+                                        <option value="0">@(iMocha.Common.General.TalentKeyWord) Status (All)</option>
+                                        <option value="-1">Not Assigned</option>
+                                        @foreach (var obj in UserSession.CandidateStatus)
+                                        {
+                                            <option value="@obj.CandidateStatusId">@obj.CandidateStatus</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            @*--------Window violation filter-------------*@
+                            @if (UserSession.IsWindowsViolationEnabled == 1)
+                            {
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+
+                                        <select class="window-voilation-select form-control" id="WV">
+                                            <option value="" class="test" data-thumbnail="">
+                                                All window violations<span style="float: right;border-color: #2f2f2f transparent transparent transparent;border-style: solid;border-width: 5px 4px 0 4px;margin-top: 6px;"></span>
+                                            </option>
+                                            <option value="61,9999" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-red.png'>window violations above 1 min">window violations above 1 min</option>
+                                            <option value="11,60" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-yellow.png'>window violations up to 1 min"> window violations up to 1 min</option>
+                                            <option value="0,10" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-green.png'>window violations up to 10 sec">window violations up to 10 sec</option>
+                                        </select>
+
+                                    </div>
+                                </div>
+                            }
+                            @*--------Image violation filter-------------*@
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select class="window-voilation-select form-control" id="IV">
+                                        <option value="" class="test" data-thumbnail="">
+                                            All Image violations
+                                            <span style="float: right;border-color: #2f2f2f transparent transparent transparent;border-style: solid;border-width: 5px 4px 0 4px;margin-top: 6px;"></span>
+                                        </option>
+                                        <option value="Red" class="test" data-thumbnail="../Content/images/Proctoring/flag-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-red.png'>5+ consecutive image violations">5+ consecutive image violations</option>
+                                        <option value="Yellow" class="test" data-thumbnail="../Content/images/Proctoring/flag-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-yellow.png'>3 to 5 consecutive image violations">3 to 5 consecutive image violations</option>
+                                        <option value="Green" class="test" data-thumbnail="../Content/images/Proctoring/flag-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-green.png'>0 to 2 consecutive image violations">0 to 2 consecutive image violations</option>
+                                        @*<option value="6,9999" class="test" data-thumbnail="../Content/images/Proctoring/flag-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-red.png'>5+ consecutive image violations">5+ consecutive image violations</option>
+                                            <option value="3,5" class="test" data-thumbnail="../Content/images/Proctoring/flag-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-yellow.png'>3 to 5 consecutive image violations">3 to 5 consecutive image violations</option>
+                                            <option value="0,2" class="test" data-thumbnail="../Content/images/Proctoring/flag-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-green.png'>0 to 2 consecutive image violations">0 to 2 consecutive image violations</option>*@
+
+                                    </select>
+
+                                </div>
+                            </div>
+
+                            <div class="position-relative">
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12 select2-w100">
+                                        <select class="select-common" id="testLinkFilter">
+                                            <option value='-1'>All Test Links</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12 select2-w100">
+                                        <select class="select-common" id="performanceCategoryFilter">
+                                            <option value='-1_0,100' data-range="0,100">Performance Categories</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                @*--------Completion Time Filter-------------*@
+                                @if (UserSession.IsCompletionTimeFlagEnabled == 1)
+                                {
+                                    <div class="row mb-1-5">
+                                        <div class="col-md-12">
+                                            <select class="window-voilation-select full-width" id="ACT">
+                                                <option value="-1" class="test" data-thumbnail="">
+                                                    Completion Time Flags (All)
+                                                    <span style="float: right;border-color: #2f2f2f transparent transparent transparent;border-style: solid;border-width: 5px 4px 0 4px;margin-top: 6px;"></span>
+                                                </option>
+
+                                                <option value="0" class="test" data-thumbnail="/Content/images/my-test/early-flag.png" data-content="<img class='img-flag' src='/Content/images/my-test/early-flag.png'>Early Finishers">Early Finishers</option>
+                                                <option value="1" class="test" data-thumbnail="/Content/images/my-test/late-flag.png" data-content="<img class='img-flag' src='/Content/images/my-test/late-flag.png'>Late Finishers">Late Finishers</option>
+
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                }
+                                @*--------Test Score Block-------------*@
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <span><b>Test Score</b><a href="#" id="resetTestScoreFilters" class="pull-right">Clear</a></span>
+                                    </div>
+
+                                    @* ---------Percentage---------- *@
+                                    <div class="col-md-12 mb-1">
+                                        <label>
+                                            <input type="radio" name="testScoreFilter" value="absPercent" id="abs-percent" checked />
+                                            <span id="secSpan_percent">Percentage</span>
+                                        </label>
+
+                                        <div id="testScoreDiv_Percent" class="col-md-12">
+                                            <div class="d-flex mt-1 justify-content-center">
+                                                <input class="range-slider percent" id='percent' type="text" onchange=sectionScoreSliderChange(this) oninput=sectionScoreSliderChange(this) />
+                                            </div>
+                                            <div class="d-flex">
+                                                <div class="p-0 mr-auto slider-range-text" id="start_percent">0%</div>
+                                                <div class="p-0 slider-range-text" id="end_percent">100%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @* ---------Absolute---------- *@
+                                    <div class="col-md-12 mb-1">
+                                        <label>
+                                            <input type="radio" name="testScoreFilter" value="absScore" id="abs-score" />
+                                            <span id='secSpan_absolute'>Absolute</span>
+                                        </label>
+
+                                        <div id="testScoreDiv_Absolute" class="col-md-12">
+                                            <div class="d-flex mt-1 justify-content-center">
+                                                <input class="range-slider absolute" id='absolute' type="text" onchange=sectionScoreSliderChange(this) oninput=sectionScoreSliderChange(this) />
+                                            </div>
+                                            <div class="d-flex">
+                                                <div class="p-0 mr-auto slider-range-text" id="start_absolute">0</div>
+                                                <div class="p-0 slider-range-text" id="end_absolute">100</div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                @*--------Section Score Block-------------*@
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12 mb-1">
+                                        <span><b>Section Score</b><a href="#" id="resetSectionScoreFilters" class="pull-right">Clear</a></span>
+                                    </div>
+
+                                    <div id="sectionScoreCheckboxGroup">
+                                        <div class="col-md-12 mb-1">
+                                            <label class="full-width">
+                                                <input type="checkbox" class="checkbox-section mt-0" id='chkbox_Section1' value='-1' />
+                                                <span id='secSpan_Section1' class="section-name-block">Sample Section</span>
+                                            </label>
+                                        </div>
+
+                                        <div id="sample_section_block" class="col-md-12">
+                                            <div class="d-flex mt-1 justify-content-center">
+                                                <input class="range-slider Section1 section_range_slider" multiple min='0' max='10' value='10' type="text" />
+                                            </div>
+                                            <div class="d-flex">
+                                                <div class="p-0 mr-auto slider-range-text" id="start_Section1">0</div>
+                                                <div class="p-0 slider-range-text" id="end_Section1">10</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ASFiltersOverlay"></div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <button class="btn btn-primary-imocha" id="asformSubmit">Apply</button>
+                            <button class="btn btn-secondary-imocha ml-1" id="asformReset">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="AllReportFilter">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Filter</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+
+                @if (UserSession.AccountType == 2 && UserSession.CustomerId != 254954 && UserSession.CustomerId != 255128)
+                {
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-sm-11">
+                            <select class="select-common" id="departmentFilter">
+                                <option value="0">All Competencies</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-sm-11">
+                            <select class="select-common" id="jobroleFilter">
+                                <option value="0">All Job Roles</option>
+                            </select>
+                        </div>
+                    </div>
+                }
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-11 select2-w100">
+                        <select class="select-common" id="testFilter">
+                            <option value="-1">All Tests</option>
+                        </select>
+                    </div>
+                </div>
+
+                @*--------Date Range filter-------------*@
+                <div class="row mb-1-5 justify-content-center">
+
+                    <div class="col-sm-11">
+                        <div id="all-reports-range" class="date-picker-parent">
+                            <div class="date-picker-wrapper">
+                                <span id="appearedOnFilter"></span>
+                                <i class="icon-im-arrow-down" style="font-size:8px; margin-left:8px;"></i>
+                            </div>
+                            <span class="date-picker-date" id="all-reports-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-11">
+                        <select class="select-common" id="testStatus">
+                            <option value="-1">Status (All)</option>
+                            <option value="0">Completed</option>
+                            <option value="1">Test Left</option>
+                            <option value="2">Terminated</option>
+                            <option value="3">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-11">
+                        <select class="select-common" id="candidateStatus">
+                            <option value="0">@(iMocha.Common.General.TalentKeyWord) Status (All)</option>
+                            <option value="-1">Not Assigned</option>
+                            @foreach (var obj in UserSession.CandidateStatus)
+                            {
+                                <option value="@obj.CandidateStatusId">@obj.CandidateStatus</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                @*--------Window violation filter-------------*@
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-md-11">
+
+                        <select class="window-voilation-select form-control" id="WV">
+                            <option value="" class="test" data-thumbnail="">
+                                All window violations<span style="float: right;border-color: #2f2f2f transparent transparent transparent;border-style: solid;border-width: 5px 4px 0 4px;margin-top: 6px;"></span>
+                            </option>
+                            <option value="61,9999" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-red.png'>window violations above 1 min">window violations above 1 min</option>
+                            <option value="11,60" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-yellow.png'>window violations up to 1 min"> window violations up to 1 min</option>
+                            <option value="0,10" class="test" data-thumbnail="../Content/images/Proctoring/window-icon-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/window-icon-green.png'>window violations up to 10 sec">window violations up to 10 sec</option>
+                        </select>
+
+                    </div>
+                </div>
+
+                @*--------Image violation filter-------------*@
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-md-11">
+                        <select class="window-voilation-select form-control" id="IV">
+                            <option value="" class="test" data-thumbnail="">
+                                All Image violations
+                                <span style="float: right;border-color: #2f2f2f transparent transparent transparent;border-style: solid;border-width: 5px 4px 0 4px;margin-top: 6px;"></span>
+                            </option>
+                            <option value="Red" class="test" data-thumbnail="../Content/images/Proctoring/flag-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-red.png'>5+ consecutive image violations">5+ consecutive image violations</option>
+                            <option value="Yellow" class="test" data-thumbnail="../Content/images/Proctoring/flag-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-yellow.png'>3 to 5 consecutive image violations">3 to 5 consecutive image violations</option>
+                            <option value="Green" class="test" data-thumbnail="../Content/images/Proctoring/flag-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-green.png'>0 to 2 consecutive image violations">0 to 2 consecutive image violations</option>
+                            @*<option value="6,9999" class="test" data-thumbnail="../Content/images/Proctoring/flag-red.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-red.png'>5+ consecutive image violations">5+ consecutive image violations</option>
+                                <option value="3,5" class="test" data-thumbnail="../Content/images/Proctoring/flag-yellow.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-yellow.png'>3 to 5 consecutive image violations">3 to 5 consecutive image violations</option>
+                                <option value="0,2" class="test" data-thumbnail="../Content/images/Proctoring/flag-green.png" data-content="<img class='img-flag' src='../Content/images/Proctoring/flag-green.png'>0 to 2 consecutive image violations">0 to 2 consecutive image violations</option>*@
+                        </select>
+
+                    </div>
+                </div>
+
+                <div class="position-relative">
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-sm-11 select2-w100">
+                            <select class="select-common" id="testLinkFilter">
+                                <option value='-1'>All Test Links</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-sm-11 select2-w100">
+                            <select class="select-common" id="performanceCategoryFilter">
+                                <option value='-1_0,100' data-range="0,100">Performance Categories</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    @*--------Test Score Block-------------*@
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-md-11">
+                            <span><b>Test Score</b><a id="resetTestScoreFilters" class="pull-right">Clear</a></span>
+                        </div>
+
+                        @* ---------Percentage---------- *@
+                        <div class="col-md-11 mb-1">
+                            <label>
+                                <input type="radio" name="testScoreFilter" value="absPercent" checked />
+                                <span id="secSpan_percent">Percentage</span>
+                            </label>
+
+                            <div id="testScoreDiv_Percent" class="col-md-11">
+                                <div class="d-flex mt-1 justify-content-center">
+                                    <input class="range-slider percent" id='percent' type="text" onchange=sectionScoreSliderChange(this) oninput=sectionScoreSliderChange(this) />
+                                </div>
+                                <div class="d-flex">
+                                    <div class="p-0 mr-auto slider-range-text" id="start_percent">0%</div>
+                                    <div class="p-0 slider-range-text" id="end_percent">100%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* ---------Absolute---------- *@
+                        <div class="col-md-11 mb-1">
+                            <label>
+                                <input type="radio" name="testScoreFilter" value="absScore" id="abs-score" />
+                                <span id='secSpan_absolute'>Absolute</span>
+                            </label>
+
+                            <div id="testScoreDiv_Absolute" class="col-md-11">
+                                <div class="d-flex mt-1 justify-content-center">
+                                    <input class="range-slider absolute" id='absolute' type="text" onchange=sectionScoreSliderChange(this) oninput=sectionScoreSliderChange(this) />
+                                </div>
+                                <div class="d-flex">
+                                    <div class="p-0 mr-auto slider-range-text" id="start_absolute">0</div>
+                                    <div class="p-0 slider-range-text" id="end_absolute">100</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    @*--------Section Score Block-------------*@
+                    <div class="row mb-1-5 justify-content-center">
+                        <div class="col-md-11 mb-1">
+                            <span><b>Section Score</b><a href="#" id="resetSectionScoreFilters" class="pull-right">Clear</a></span>
+                        </div>
+
+                        <div id="sectionScoreCheckboxGroup">
+                            <div class="col-md-11 mb-1" style="margin: 0px auto;">
+                                <label class="full-width">
+                                    <input type="checkbox" class="checkbox-section mt-0" id='chkbox_Section1' value='-1' />
+                                    <span id='secSpan_Section1' class="section-name-block">Sample Section</span>
+                                </label>
+                            </div>
+
+                            <div id="sample_section_block" class="col-md-11" style="margin: 0px auto;">
+                                <div class="d-flex mt-1 justify-content-center">
+                                    <input class="range-slider Section1 section_range_slider" multiple min='0' max='10' value='10' type="text" />
+                                </div>
+                                <div class="d-flex">
+                                    <div class="p-0 mr-auto slider-range-text" id="start_Section1">0</div>
+                                    <div class="p-0 slider-range-text" id="end_Section1">10</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="ASFiltersOverlay"></div>
+                </div>
+
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="asformSubmit">Apply</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" id="asformReset">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="resetModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Clear All Filters</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4>Do you want to clear all filters?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="resetFiltersYes">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* ---------Added by Viveka on 05/10/2021 for Offline excel download------- *@
+<div class="modal" id="send-report">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Get Download Link</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <input type="hidden" id="download-excel-level" />
+                    <p class="font-size-16">
+                        You will receive the excel download link in </br> your email
+                        (<span id="send-report-to-email"></span>)
+                        marked for receiving
+                        <a href="/MySettings" target="_blank" class="link">notifications.</a>
+                    </p>
+                    @*<label class="control-label">The report will be sent to <span id="send-report-to-email" ></span></label>
+                        <label class="control-label">Click <a href="/MySettings" target="_blank">here</a> to change the contact email address</label>
+                        <span id="email-err" class="invite-growl-msg"></span>*@
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha btnSendReport" onclick="SendReport()">Get Link</button>
+                    @*<button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">Cancel</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="hfTimeFlag" value="@UserSession.IsCompletionTimeFlagEnabled" />
+<input type="hidden" id="hfWindowViolation" value="@UserSession.IsWindowsViolationEnabled" />
+<script>
+
+    $('#lnkDashboard > a').removeClass('active');
+    $('#lnkCandidates > a').addClass('active');
+    $('#lnkAllreports > a').addClass('active');
+    $('#lnkMyTests > a').removeClass('active');
+    $('#lnkMochaLive > a').removeClass('active');
+    $('#lnkReadyToUseTest > a').removeClass('active');
+    $('#lnkMyQuestions > a').removeClass('active');
+    $('#lnkAnalytics > a').removeClass('active');
+
+</script>
+<script src="~/Scripts/app/filtertoggle.js"></script>
+<script>
+    var _viewReport = '@UserPermissionSessionModel.VIEW_REPORT';
+    var _downloadAsExcel = '@UserPermissionSessionModel.DOWNLOAD_EXCEL';
+    var _TestidReportTab = 0;
+    var _isSharedRestReportTab = 0;
+    var _Change_Candidate_Status = '@UserPermissionSessionModel.ALLOW_CHANGE_CANDIDATE_STATUS';
+    var _allTestLoaded = false;
+    var _candidateStatusArr = JSON.parse('@Html.Raw(Json.Encode(UserSession.CandidateStatus))');
+    var customerId = @UserSession.CustomerId;
+    var AccountType = @UserSession.AccountType;
+    var TestReport = true;
+    var _isAllUsersReportsTab = 0;
+    departmentList = [];
+    var _allLabelsLoaded = false;
+
+
+
+
+
+    var ContactEmailId = '@ViewBag.ContactEmail';       //Added by Viveka on 03/12/2021 for Offline Excel Dwnld
+
+
+
+    $(function () {
+
+        //------Slider code starts-----------------
+
+        //------Percentage range slider starts
+        $("#percent").slider({
+            min: 0,
+            max: 100,
+            tooltip: 'hide',
+            value: [0, 100]
+        });
+        $("#percent").slider();
+
+        //------Percentage range slider ends
+
+        //------Absolute range slider starts
+        $("#absolute").slider({
+            min: 0,
+            max: 100,
+            tooltip: 'hide',
+            value: [0, 100]
+        });
+        $("#absolute").slider();
+
+        //------Absolute range slider ends
+
+        //------Slider code ends----------------------------
+
+        $('.window-voilation-select').selectpicker();
+
+
+        if (@UserSession.AccountType == 2 && @UserSession.CustomerId != 254954 && @UserSession.CustomerId != 255128)
+        {
+            LoadAllDepartments();
+            LoadAllJobRoles();
+            $("#departmentFilter").select2({});
+            $("#jobroleFilter").select2({});
+        }
+
+        $("#testFilter").select2({});
+
+        $("#testFilter").on('select2:opening', function (e) {
+            if (!_allTestLoaded) {
+                e.preventDefault();
+                $('#testFilter').html('<option value="-1">Loading...</>');
+                LoadAllTestForDropDown();
+                _allLabelsLoaded = false;
+            }
+        });
+
+        $(".label-dropdown > a").on("click", function (e) {                       //Added By Jai on 15/09/2025
+
+            if (!_allLabelsLoaded || !$("#labelfilter").data("loaded")) {
+                $("#labelfilter").html("<li class='p-2'>Loading...</li>");
+                var testid = $('#testFilter').val();
+                loadTestLabels(testid, function (labelsData, error) {
+                        $("#labelfilter").data("loaded", true);
+                        _allLabelsLoaded = true;
+                    });
+               
+            }
+        });
+        
+    });
+
+   
+
+
+    function LoadAllTestForDropDown() {
+        $.ajax({
+            type: "POST",
+            url: "/Candidates/GetTestDropDownData",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                $('#testFilter').html('');
+                $('#testFilter').html('<option value="-1">All Tests</>');
+                $.each(data, function (key, val) {
+                    var shared = "";
+                    var _Status;
+                    if (val.Status == 3) {
+                        _Status = ' (Inactive)'
+                    } else {
+                        _Status = "";
+                    }
+                    $('#testFilter').append('<option value="' + val.TestId + '" data-testname="' + val.TestName + '">' + val.TestName + ' ' + '(' + val.ReportCount + ')' + ' ' + shared + _Status + '</option>');
+                });
+
+                _allTestLoaded = true;
+                $('#testFilter').select2('open');
+            },
+            failure: function () {
+                alert("Failed!");
+            }
+        });
+    }
+    function LoadAllDepartments() {
+        $.ajax({
+            type: "POST",
+            url: "/UpskillingEmployeeEnrollment/GetAllDepartments",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                $('#departmentFilter').html('');
+                $('#departmentFilter').html('<option value="0">All Competencies</>');
+                $.each(data, function (key, val) {
+                    departmentList.push({ 'departmentId': val.DepartmentId, 'departmentName': val.DepartmentName });
+                    $('#departmentFilter').append('<option value="' + val.DepartmentId + '">' + val.DepartmentName + '</option>');
+                });
+            },
+            failure: function () {
+                alert("Failed!");
+            }
+        });
+    }
+    function LoadAllJobRoles() {
+        $.ajax({
+            type: "POST",
+            url: "/UpskillingEmployeeEnrollment/GetAllJobRoles",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                $('#jobroleFilter').html('');
+                $('#jobroleFilter').html('<option value="0">All Job Roles</>');
+                $.each(data, function (key, val) {
+                    $('#jobroleFilter').append('<option value="' + val.JobRoleId + '">' + val.JobRoleName + '</option>');
+                });
+            },
+            failure: function () {
+                alert("Failed!");
+            }
+        });
+    }
+
+    $("#searchBoxTxt").keypress(function (e) {
+        isSelectionSaved = false;
+        if (String.fromCharCode(e.keyCode).match(/^[a-zA-Z0-9@@.]/g)) return true;
+        var unicode = e.charCode ? e.charCode : e.keyCode;
+        if ((unicode == 8) || (unicode == 9)) {
+            return true;
+        }
+        else {
+            $('#Qmsg').html('Please Enter only number');
+            $("#Qmsg").show();
+            $("#Qmsg").css('color', 'red');
+            setTimeout(function () { $("#Qmsg").hide(); }, 5000);
+            return false;
+        }
+
+    });
+
+
+</script>
+<script src="~/Scripts/app/advancedsearchmain.js?@DateTime.Now.Ticks"></script>

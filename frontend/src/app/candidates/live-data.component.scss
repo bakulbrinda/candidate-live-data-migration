@@ -1,0 +1,1006 @@
+// Colors from reference COPY3 copy/Styles/scss/color.scss
+$body-bg: #f5f6f9;
+$mocha-blue: #08165b;
+$mocha-orange: #ed6900;
+$mocha-body-text: #384c61;
+$table-header-bg: #dee7f1;
+$table-header-text: #305884;
+$table-body-text: #384c61;
+$table-body-hover: #f8f9fa;
+$primary-btn-bg: #ff6c4a;
+$secondary-btn-text-border: #6985a5;
+$link-color: #4382e0;
+$grid-candidate-name: #355c87;
+$grid-candidate-email: #424b56;
+$grid-date-time: #464e59;
+$grid-score-absolute: #424b56;
+$grid-score-per: #687f9f;
+$pagination-text: #516e93;
+$select-border: #e5e9f0;
+$select-color: #243343;
+
+// ========================================
+// APP LAYOUT — Sidebar + Main Content
+// ========================================
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $body-bg;
+}
+
+// ========================================
+// LEFT SIDEBAR
+// ========================================
+.sidebar {
+  width: 72px;
+  min-width: 72px;
+  background: $mocha-blue;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+}
+
+.sidebar-logo {
+  margin-bottom: 24px;
+
+  .logo-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  width: 100%;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 10px;
+  transition: all 0.15s;
+  position: relative;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  span {
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: $primary-btn-bg;
+      border-radius: 0 2px 2px 0;
+    }
+  }
+}
+
+// ========================================
+// MAIN CONTENT AREA
+// ========================================
+.main-content {
+  flex: 1;
+  margin-left: 72px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// ========================================
+// TOP HEADER BAR
+// ========================================
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px;
+  height: 52px;
+  background: #fff;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.top-bar-left {
+  flex: 1;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: $secondary-btn-text-border;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+
+  &:hover {
+    background: #f0f2f5;
+    color: $mocha-body-text;
+  }
+}
+
+.icon-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover .icon-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.icon-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: #1e293b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.15s ease;
+  pointer-events: none;
+  z-index: 500;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: #1e293b;
+  }
+}
+
+.avatar-wrap {
+  position: relative;
+  margin-left: 4px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $mocha-orange;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  min-width: 160px;
+  z-index: 500;
+  padding: 4px 0;
+}
+
+.profile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border: none;
+  background: none;
+  color: $mocha-body-text;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover:not(:disabled) {
+    background: #f0f2f5;
+  }
+
+  &:disabled {
+    color: #aab4c0;
+    cursor: not-allowed;
+  }
+}
+
+// ========================================
+// BREADCRUMB
+// ========================================
+.breadcrumb-bar {
+  padding: 16px 24px 0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb-link {
+  color: $link-color;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.breadcrumb-sep {
+  color: #aab4c0;
+  font-size: 12px;
+}
+
+.breadcrumb-current {
+  color: $mocha-body-text;
+  font-weight: 600;
+}
+
+.breadcrumb-meta {
+  color: $grid-score-per;
+  font-weight: 400;
+}
+
+// ========================================
+// TOOLBAR (Search + Pagination + Filter Toggle)
+// ========================================
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 12px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-wrapper {
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .search-input {
+    padding: 8px 12px 8px 34px;
+    border: 1px solid $select-border;
+    border-radius: 6px;
+    font-size: 13px;
+    color: $select-color;
+    width: 260px;
+    background: #fff;
+
+    &:focus {
+      outline: none;
+      border-color: $link-color;
+    }
+
+    &::placeholder {
+      color: #a0aab4;
+    }
+  }
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: $pagination-text;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.page-arrow {
+  width: 30px;
+  height: 30px;
+  border: 1px solid $select-border;
+  border-radius: 4px;
+  background: #fff;
+  color: $pagination-text;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: $link-color;
+    color: $link-color;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.btn-filter-toggle {
+  width: 34px;
+  height: 34px;
+  border: 1px solid $select-border;
+  border-radius: 6px;
+  background: #fff;
+  color: $secondary-btn-text-border;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: all 0.15s;
+
+  &.active {
+    background: $link-color;
+    border-color: $link-color;
+    color: #fff;
+  }
+
+  &:hover:not(.active) {
+    border-color: $link-color;
+    color: $link-color;
+  }
+}
+
+// ========================================
+// MAIN LAYOUT: Table + Filter Panel
+// ========================================
+.flex-wrapper {
+  display: flex;
+  gap: 0;
+  padding: 0 24px 24px;
+  flex: 1;
+}
+
+.auto-width-wrapper {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+
+  &.expanded {
+    width: 100%;
+  }
+}
+
+// ========================================
+// DATA TABLE
+// ========================================
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  thead {
+    tr {
+      background: $table-header-bg;
+    }
+
+    th {
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      color: $table-header-text;
+      white-space: nowrap;
+      border-bottom: 1px solid #d0dae6;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+
+      &.sortable {
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+          color: $link-color;
+        }
+      }
+
+      .sort-arrow {
+        font-size: 9px;
+        margin-left: 3px;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #eef1f5;
+      transition: background 0.12s;
+
+      &:hover {
+        background: $table-body-hover;
+      }
+
+      &.unread {
+        background: #f8fbff;
+      }
+    }
+
+    td {
+      padding: 10px 14px;
+      color: $table-body-text;
+      vertical-align: top;
+    }
+  }
+}
+
+// ========================================
+// COLUMN: Candidate Name & Email
+// ========================================
+.col-candidate {
+  min-width: 200px;
+
+  .candidate-name {
+    font-weight: 600;
+    color: $grid-candidate-name;
+    font-size: 13px;
+    margin-bottom: 1px;
+  }
+
+  .candidate-email {
+    color: $grid-candidate-email;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+}
+
+.test-status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 8px;
+  border-radius: 10px;
+
+  &.ts-completed {
+    background: #e6f7e6;
+    color: #56a208;
+  }
+
+  &.ts-test-left {
+    background: #fff3e0;
+    color: #e69500;
+  }
+
+  &.ts-terminated {
+    background: #fce4e4;
+    color: #a80000;
+  }
+
+  &.ts-suspended {
+    background: #f0f0f0;
+    color: #909090;
+  }
+
+  &.ts-in-progress {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+}
+
+// ========================================
+// COLUMN: Competency (AccountType 2 only)
+// ========================================
+.col-dept {
+  min-width: 120px;
+
+  .dept-name {
+    font-size: 13px;
+    color: $table-body-text;
+    font-weight: 500;
+  }
+}
+
+// ========================================
+// COLUMN: Job Role (AccountType 2 only)
+// ========================================
+.col-jobrole {
+  min-width: 120px;
+
+  .jobrole-name {
+    font-size: 13px;
+    color: $table-body-text;
+  }
+}
+
+// ========================================
+// COLUMN: Score
+// ========================================
+.col-score {
+  min-width: 100px;
+
+  .score-line {
+    margin-bottom: 2px;
+  }
+
+  .score-absolute {
+    font-weight: 600;
+    color: $grid-score-absolute;
+    font-size: 13px;
+  }
+
+  .score-pct {
+    font-size: 12px;
+    color: $grid-score-per;
+    margin-left: 1px;
+  }
+
+  .performance-label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+// ========================================
+// COLUMN: Appeared On
+// ========================================
+.col-date {
+  white-space: nowrap;
+  min-width: 100px;
+
+  .date-line1 {
+    font-size: 13px;
+    color: $grid-date-time;
+    font-weight: 500;
+  }
+
+  .date-line2 {
+    font-size: 12px;
+    color: $grid-score-per;
+    margin-top: 1px;
+  }
+}
+
+// ========================================
+// COLUMN: Test Name
+// ========================================
+.col-test {
+  min-width: 140px;
+
+  .test-name {
+    font-size: 13px;
+    color: $table-body-text;
+    font-weight: 500;
+  }
+}
+
+// ========================================
+// COLUMN: Flags — Header Icons with Tooltips
+// ========================================
+.col-flags {
+  min-width: 110px;
+  width: 110px;
+}
+
+.flag-header-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flag-header-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  color: $table-header-text;
+
+  > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover > .flag-tooltip {
+    display: block;
+  }
+}
+
+// Tooltip popover (CSS-only, appears on hover)
+.flag-tooltip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  background: #fff;
+  border: 1px solid #e0e4ea;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 12px 16px;
+  min-width: 220px;
+  z-index: 500;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+
+  // small arrow
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-left: 1px solid #e0e4ea;
+    border-top: 1px solid #e0e4ea;
+  }
+}
+
+.flag-tooltip-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: $mocha-body-text;
+  margin-bottom: 8px;
+}
+
+.flag-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+
+  .tt-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .tt-label {
+    font-size: 12px;
+    color: $mocha-body-text;
+    font-weight: 400;
+  }
+
+  .tt-green {
+    color: #56a208;
+  }
+
+  .tt-yellow {
+    color: #e69500;
+  }
+
+  .tt-red {
+    color: #d32f2f;
+  }
+
+  .tt-gray {
+    color: #909090;
+  }
+
+  .tt-blue {
+    color: $link-color;
+  }
+}
+
+// ========================================
+// COLUMN: Flags — Row Icons
+// ========================================
+.flag-row-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flag-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  cursor: default;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &.fri-green { color: #56a208; }
+  &.fri-yellow { color: #e69500; }
+  &.fri-red { color: #d32f2f; }
+  &.fri-gray { color: #909090; }
+  &.fri-blue { color: $link-color; }
+}
+
+// ========================================
+// COLUMN: Candidate Status (Dropdown)
+// ========================================
+.col-status {
+  min-width: 140px;
+
+  .status-dropdown {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid $select-border;
+    border-radius: 4px;
+    font-size: 12px;
+    color: $select-color;
+    background: #fff;
+    cursor: pointer;
+    appearance: auto;
+
+    &:focus {
+      outline: none;
+      border-color: $link-color;
+    }
+  }
+}
+
+// ========================================
+// COLUMN: Action
+// ========================================
+.col-action {
+  min-width: 110px;
+}
+
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-chart {
+  width: 30px;
+  height: 30px;
+  border: 1px solid $select-border;
+  border-radius: 4px;
+  background: transparent;
+  color: $secondary-btn-text-border;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: $link-color;
+    color: $link-color;
+  }
+}
+
+.view-report-link {
+  font-size: 12px;
+  color: $link-color;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ========================================
+// LOADING / EMPTY STATES
+// ========================================
+.loading-cell,
+.empty-cell {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: $grid-score-per;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid $select-border;
+  border-top-color: $link-color;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ========================================
+// FILTER PANEL (320px Right Side)
+// ========================================
+.fix-width-wrapper-320 {
+  width: 320px;
+  min-width: 320px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-left: 16px;
+  padding: 20px;
+  align-self: flex-start;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: $mocha-body-text;
+    margin: 0;
+  }
+
+  .btn-clear {
+    border: none;
+    background: none;
+    color: $link-color;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.filter-group {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: $mocha-body-text;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  select,
+  input[type='date'] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid $select-border;
+    border-radius: 6px;
+    font-size: 13px;
+    color: $select-color;
+    background: #fff;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $link-color;
+    }
+  }
+}
+
+.date-range {
+  display: flex;
+  gap: 10px;
+
+  .date-field {
+    flex: 1;
+  }
+}
+
+.filter-actions {
+  margin-top: 24px;
+
+  .btn-apply {
+    width: 100%;
+    padding: 10px;
+    background: $primary-btn-bg;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover {
+      background: darken($primary-btn-bg, 8%);
+    }
+  }
+}
+
+// ========================================
+// RESPONSIVE: Filter panel becomes overlay below 1200px
+// ========================================
+@media (max-width: 1200px) {
+  .fix-width-wrapper-320 {
+    position: fixed;
+    right: 0;
+    top: 52px;
+    bottom: 0;
+    z-index: 100;
+    border-radius: 0;
+    overflow-y: auto;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Sidebar collapses on very small screens
+@media (max-width: 768px) {
+  .sidebar {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}

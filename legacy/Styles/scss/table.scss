@@ -1,0 +1,163 @@
+﻿
+@import "color.scss";
+.reusable-table {
+    width: 100%;
+    max-width: 100%;
+    overflow: scroll;
+    font-family:PoppinsRegular;
+}
+
+.reusable-table thead tr th {
+    padding:14px 10px;
+    border-bottom: 1px solid #ddd;
+    background-color: $table-header-bg;
+    color: $table-header-text;
+    line-height: 1.5;
+    font-family: PoppinsSemiBold;
+    font-weight: unset;
+    position: sticky;
+    top: 0;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+.reusable-table tbody tr td {
+    padding: 17px 10px;
+    line-height: 1.5;
+    /*background: #F8F8FA;*/
+    background: $mocha-white;
+    /*border-bottom: solid white 5px;*/
+    border-bottom: 1px solid #ddd;
+    /*border-top: solid white 5px;*/
+    color: $table-body-text;
+}
+.reusable-table tbody tr:hover td{
+    background-color:$table-body-hover;
+}
+.fix-column-1 {
+    position: sticky;
+    width: 50px;
+    left: 0;
+    z-index: 0;
+}
+
+.fix-column-2 {
+    position: sticky;
+    width: 50px;
+    left: 33px;
+    z-index: 9;
+}
+.fix-column-right {
+    position: sticky;
+    width: 50px;
+    right: 0;
+    z-index: 9;
+    box-shadow: inset 1px 0px 0px 0px #cacaca;
+}
+
+.simple-table {
+    width: 100%;
+    border: 1px solid #ddd;
+}
+.simple-table tr td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+.simple-table tr th {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+/*Secondary Table */
+.reusable-table-sec {
+    width: 100%;
+    max-width: 100%;
+    overflow: scroll;
+}
+
+.reusable-table-sec thead tr th {
+    padding: 5px 10px;
+    /* border-bottom: 1px solid #ddd;*/
+    background-color: $reusable-table-sec-bg;
+    line-height: 1.5;
+    font-family: PoppinsSemiBold;
+    font-weight: unset;
+    position: sticky;
+    top: 0;
+    font-size: 12px;
+    color: $reusable-table-sec-text-color;
+}
+
+.reusable-table-sec tbody tr td {
+    padding: 17px 10px;
+    line-height: 1.5;
+    background: $mocha-white;
+    /*border-bottom: solid white 5px;*/
+    border-bottom: 1px solid #ddd;
+    font-size: 12px;
+    color: $reusable-table-sec-text-color;
+    font-family: PoppinsSemiBold;
+    /*border-top: solid white 5px;*/
+}
+
+
+/*Third Table */
+.reusable-table-third {
+    width: 100%;
+    max-width: 100%;
+    overflow: scroll;
+}
+
+.reusable-table-third thead tr th {
+    padding: 5px 10px;
+    /* border-bottom: 1px solid #ddd;*/
+    background-color: $table-third-bg-color;
+    line-height: 1.5;
+    font-family: PoppinsSemiBold;
+    font-weight: unset;
+    position: sticky;
+    top: 0;
+    font-size: 14px;
+    color: $table-third-th-color;
+}
+
+.reusable-table-third tbody tr td {
+    padding: 17px 10px;
+    line-height: 1.5;
+    background: $mocha-white;
+    /*border-bottom: solid white 5px;*/
+    border-bottom: 1px solid #E6EAEF;
+    font-size: 12px;
+    color: $table-third-td-color;
+    font-family: PoppinsRegular;
+    /*border-top: solid white 5px;*/
+}
+
+
+
+
+
+
+
+//color changes for common column by pooja on 24-2-2022
+.grid-candidate-name{
+    color:$grid-candidate-name !important;
+}
+.grid-candidate-email {
+    color: $grid-candidate-email !important;
+}
+.grid-date-time {
+    color: $grid-date-time !important;
+}
+
+.grid-score-absolute {
+    color: $grid-score-absolute !important;
+    font-family: PoppinsSemiBold;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+.grid-score-per {
+    color: $grid-score-per !important;
+    font-family: PoppinsSemiBold;
+}
+
+

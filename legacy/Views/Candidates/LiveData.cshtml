@@ -1,0 +1,1595 @@
+﻿@using iMocha.Common
+@using iMocha.Web.Models.UserPermission
+@using System.Configuration
+
+@model iMocha.Web.Models.DepartmentJobRoleListWrapperModel
+@{
+    ViewBag.Title = "Live Data - Last 90 days";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+<style>
+    .dropdown-item {
+        padding: 7px 0.5rem !important;
+    }
+
+    .bootstrap-select .dropdown-toggle:focus, .bootstrap-select > select.mobile-device:focus + .dropdown-toggle {
+        outline-offset: 0px !important;
+    }
+
+
+
+    .bootstrap-select .dropdown-toggle:focus {
+        outline: none !important;
+        box-shadow: none;
+    }
+
+
+
+    .dropdown-toggle.btn-default {
+        color: #292b2c;
+        background-color: #fff;
+        border-color: #ccc;
+    }
+
+
+
+    .bootstrap-select > .dropdown-menu {
+        transform: translate3d(0px, 32px, 0px) !important;
+    }
+
+
+
+    .bootstrap-select.show > .dropdown-menu > .dropdown-menu {
+        display: block;
+    }
+
+
+
+    .bootstrap-select > .dropdown-menu > .dropdown-menu li.hidden {
+        display: none;
+    }
+
+
+
+    .bootstrap-select > .dropdown-menu > .dropdown-menu li a {
+        display: block;
+        width: 100%;
+        padding: 3px 1.5rem;
+        clear: both;
+        font-weight: 400;
+        color: #292b2c;
+        text-align: inherit;
+        white-space: nowrap;
+        background: 0 0;
+        border: 0;
+        text-decoration: none;
+    }
+
+
+
+        .bootstrap-select > .dropdown-menu > .dropdown-menu li a:hover {
+            background-color: #f4f4f4;
+        }
+
+
+
+    .bootstrap-select > .dropdown-toggle {
+        width: 100%;
+    }
+
+
+
+    .dropdown-menu > li.active > a {
+        color: #fff !important;
+        background-color: #337ab7 !important;
+    }
+
+    .img-flag {
+        height: 20px;
+        width: 20px;
+        margin-top: -4px;
+        margin-right: 5px;
+    }
+
+    .bootstrap-select .check-mark {
+        line-height: 14px;
+    }
+
+
+
+        .bootstrap-select .check-mark::after {
+            font-family: "FontAwesome";
+            content: "\f00c";
+        }
+
+
+
+    .bootstrap-select button {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+
+    .bootstrap-select.btn-group .dropdown-toggle .filter-option {
+        display: inline !important;
+    }
+</style>
+<section class="push-body">
+    <div class="widget breadcrumb-widget">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-12 pl-0">
+                    <ul class="breadcrumb-list pull-left" style="width:50%">
+                        <li>
+                            <a>@(iMocha.Common.General.TalentKeyWord)</a>
+                        </li>
+                        <li class="content-none"><a class="active">Live Data - Last 90 days</a></li>
+                    </ul>
+                    <div class="pull-right" style="width:50%;">
+                        <div class="pull-right">
+                            @*<p class="font-size-12 float-left">
+                                    To switch back to previous classic look of platform,
+                                    <a class="link cursor-pointer" href="http://classicapp.imocha.io/" target="_blank''"><u>click here.</u></a>
+                                </p>*@
+                            @if (UserSession.Support_RoleId == 1)
+                            {
+                                <a id="SwitchUser" class="link font-size-12 cursor-pointer ml-1 float-left"><u>Switch User</u></a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+    <!--list start-->
+
+    <div class="parent-wrapper">
+        <div class="container-fluid p-0">
+            <div class="col-md-12 mb-0-5 mt-0-5">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4 col-12 pl-10px">
+                        <div class="search-with-input-icon">
+
+                            <input class="select-common" id="txtSearchTest" placeholder="@(iMocha.Common.General.TalentKeyWord) name or email">
+                            <a class="btn btn-primary-imocha" id="btnsearch"><i class="icon-im-search"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-0">
+
+                    </div>
+
+                    <div class="col-md-6 col-sm-6 col-12">
+                        <div class="pull-right pagination-short">
+                            <span id="showingData" class="mr-1 pull-left mt-5px">Loading...</span>
+                            <div class="pull-left">
+                                <button id="crPrevious" class="pag-pre active cursor-pointer"><i class="icon-im-arrow-left"></i></button>
+                                <button id="crNext" class="pag-next cursor-pointer"><i class="icon-im-arrow-right"></i></button>
+                            </div>
+
+                            <div class="pull-left" style="margin-left:295px;" id="filterToggle">
+                                <a class="pt-0-5 float-left cursor-pointer">
+                                    <i class="icon-im-filter font-size-20 user-select"></i>
+                                    <span class="listing-filter-active-aqua" style="top: -2px;right: 0px;"></span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="flex-wrapper">
+
+                <div class="auto-width-wrapper">
+                    <div class="widget p-0 mb-0">
+
+
+                        <div style="max-height: calc(100vh - 156px); overflow: auto;">
+                            <table id="sample" class="full-width reusable-table">
+                                <thead>
+
+                                    <tr>
+
+                                        <th>@(iMocha.Common.General.TalentKeyWord) Name & Email</th>
+                                        @if (UserSession.AccountType == 2 && UserSession.CustomerId != 254954 && UserSession.CustomerId != 255128)
+                                        {
+                                            <th style="border-top:none">Competency</th>
+                                            <th style="border-top:none">Job Role</th>
+                                        }
+
+                                        <th style="width:10%">
+                                            Score
+                                        </th>
+                                        <th style="width:15%">
+
+                                            <span id="sort0" name="desc" onclick="sortScore(0)">Appeared On</span>
+                                            <span id="asc0" style="display:none; cursor:pointer;" class="fa fa-chevron-up" onclick="sortScore(0)"></span>
+                                            <span id="desc0" style="cursor:pointer;" class="fa fa-chevron-down" onclick="sortScore(0)"></span>
+                                        </th>
+
+                                        <th>Test</th>
+                                        <th class="popover-fix" style="width:12%;">
+                                            @if (UserSession.IsCompletionTimeFlagEnabled == 1)
+                                            {
+                                                <a data-original-title="Time Flag" data-placement="bottom" data-trigger="hover"
+                                                   data-content="<div style='font-weight:normal;z-index:3 !important;min-width:150px;'><img src='/Content/images/my-test/early-flag.png' width='22px;'> <span style='color: #ED6902;'>Early Finishers</span> <br /><img src='/Content/images/my-test/late-flag.png' width='22px;'> Late Finishers</div>"
+                                                   class="popovers">
+                                                    <img src="~/Content/images/my-test/time-flag.png" width="22" />
+                                                </a>
+                                            }
+                                            @if (UserSession.IsWindowsViolationEnabled == 1)
+                                            {
+                                                <a data-original-title="Window violations" tabindex="0" style="margin-right:5px;"
+                                                   data-content="<div style='font-weight:normal;z-index:3 !important;'><img src='/Content/images/Proctoring/window-icon-red.png' height='20px;'> window violations above 1 min <br /><img src='/Content/images/Proctoring/window-icon-yellow.png' height='20px;'> window violations up to 1 min<br /><img src='/Content/images/Proctoring/window-icon-green.png' height='20px;'> window violations up to 10 sec </div>"
+                                                   data-placement="bottom"
+                                                   data-trigger="hover"
+                                                   class="popovers">
+                                                    <img src="../Content/images/Proctoring/window-icon-grey.png" style="height:20px;" />
+                                                </a>
+                                            }
+                                            <a data-original-title="Image violations" tabindex="0" style="margin-right:5px;"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;!important;min-width:350px;'><img src='/Content/images/Proctoring/flag-red.png' height='20px;'> 5+ consecutive image violations warnings <br /><img src='/Content/images/Proctoring/flag-yellow.png' height='20px;'> 3 to 5 consecutive image violation warnings<br /><img src='/Content/images/Proctoring/flag-green.png' height='20px;'> 0 to 2 consecutive image violation warnings</div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/flag-grey.png" style="height:20px;" />
+                                            </a>
+                                            <a data-original-title="Reattempt allowed" tabindex="0"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;'><i class='fa fa-refresh' style='color:#4e79af'></i> &nbsp;@(iMocha.Common.General.TalentKeyWord.ToLower()) allowed to reattempt test</div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/refresh.svg" style="height:15px;" />
+                                            </a>
+                                        </th>
+                                        <th>@(iMocha.Common.General.TalentKeyWord) Status</th>
+                                        <th style="width:150px;"> Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="fix-width-wrapper-320 d-filter mr-10px" id="filterwidth">
+                    <div class="widget mb-0 pr-0 p-20px">
+                        <div class="filter-block" style="height: calc(100vh - 240px);">
+                            @if (UserSession.AccountType == 2 && UserSession.CustomerId != 254954 && UserSession.CustomerId != 255128)
+                            {
+
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select id="departmentFilter" class="live-data-input-select select-common">
+                                            <option value="-1">All Competencies</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+
+                                        <select id="jobroleFilter" class="live-data-input-select select-common">
+                                            <option value="-1">All Job Roles</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            }
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select id="testId" class="select-common">
+                                        <option value="-1">All Tests</option>
+                                    </select>
+
+                                </div>
+
+
+                            </div>
+                            <div class="row mb-1-5 justify-content-center">
+                                <div class="col-md-12">
+                                    <select id="appearedOnFilter" class="select-common cursor-pointer">
+                                        <option value="7">Last 7 days</option>
+                                        <option value="30">Last 30 days</option>
+                                        <option value="90" selected="">Last 90 days</option>
+                                        <option value="-1">Select time period</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12 mt-2" id="CustomDate" disabled="" style="display: none;">
+                                    <div class="position-relative">
+                                        <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width:110px;">
+                                        <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-3" style="width:110px;">
+                                        <p id="customDateFromHelperMsg" class="error-msg full-width float-left">This field is required.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select id="testStatus" class="select-common" style="cursor:pointer;">
+                                        <option value="-1">Test Status (All)</option>
+                                        <option value="0">Completed</option>
+                                        <option value="1">Test Left</option>
+                                        <option value="2">Terminated</option>
+                                        <option value="3">Suspended</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-1-5">
+                                <div class="col-md-12">
+                                    <select id="candidateStatus" class="select-common">
+                                        <option value="-1" selected>@(iMocha.Common.General.TalentKeyWord) Status (All)</option>
+                                        <option value="0">Not Assigned</option>
+                                        @foreach (var obj in UserSession.CandidateStatus)
+                                        {
+                                            <option value="@obj.CandidateStatusId">@obj.CandidateStatus</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            @if (UserSession.IsCompletionTimeFlagEnabled == 1)
+                            {
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select class="w-100 time-flags-select" id="ACT" disabled>
+                                            <option class="test" value="-1" selected>
+                                                Completion Time Flags (All)
+                                            </option>
+                                            <option class="test" value="0" data-thumbnail="/Content/images/my-test/early-flag.png" data-content="<img class='img-flag' src='/Content/images/my-test/early-flag.png'>Early Finishers">Early Finishers</option>
+                                            <option class="test" value="1" data-thumbnail="/Content/images/my-test/late-flag.png" data-content="<img class='img-flag' src='/Content/images/my-test/late-flag.png'>Late Finishers">Late Finishers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            }
+                            <div class="row justify-content-center">
+                                <button id="asformSubmit" class="btn btn-primary-imocha mb-1">Apply</button>
+
+                                <a id="asformReset" class="btn btn-secondary-imocha ml-1">Clear</a>
+
+                            </div>
+
+
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="note-dark-blue">Click <a id="mytest" href="/Candidates/AllReports" class="link underline">All Reports</a> to view reports older than 90 days, section scores, and more.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+<!-- The Modal -->
+<div class="modal" id="SwitchUserModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+                <h4 class="modal-title">Switch User</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 mb-1">
+                        <label>IMAdmin User: @UserSession.Support_EmailId</label>
+                    </div>
+
+                    <div class="col-md-10 select2-w100">
+                        <select id="sltUniversal" class="select-common js-data-example-ajax">
+                            <option value="0" selected="selected">Search users</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <input type="button" class="btn btn-primary-imocha pull-right" value="Switch User" id="btnUniversal">
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="LiveDataFilter">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Filter</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-10">
+                        <select class="select-common error-select-red">
+                            <option>All Tests</option>
+                        </select>
+                        <p class="error-msg">Error</p>
+                    </div>
+                    <div class="col-sm-5 mt-0-5">
+                        <input placeholder="From" class="select-common" />
+                    </div>
+                    <div class="col-sm-5 mt-0-5">
+                        <input placeholder="From" class="select-common" />
+                    </div>
+                </div>
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div>
+                        <div id="reportrange" class="date-picker-parent">
+
+                            <div class="date-picker-wrapper">Today <i class="icon-im-arrow-down date-picker-icon"></i></div>
+                            &nbsp;
+                            <span class="font-size-12"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-10">
+                        <select class="select-common">
+                            <option>Test Status(All)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-1-5 justify-content-center">
+                    <div class="col-sm-10">
+                        <select class="select-common">
+                            <option>@(iMocha.Common.General.TalentKeyWord) Status(All)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-sm-10">
+                        <div class="note-dark-blue">Click <a href="/Candidates/AllReports" class="color-white underline">All Reports</a> to view reports older than 90 days, section scores, and more.</div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha">Apply</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1">Clear</button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal" id="resetModal">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Clear All Filters</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4>Do you want to clear all filters?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="resetFiltersYes">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (UserSession.AccountType == 2)
+{
+    @Html.Partial("~/Views/Home/_AboutToExpire.cshtml");
+}
+
+<script src="~/Scripts/app/livedatafilter-1.2.js?@DateTime.Now.Ticks"></script>
+<script src="~/Scripts/app/filtertoggle.js"></script>
+<script>
+
+    $('#lnkDashboard > a').removeClass('active');
+    $('#lnkCandidates > a').addClass('active');
+    $('#lnkLivedata > a').addClass('active');
+    $('#lnkMyTests > a').removeClass('active');
+    $('#lnkMochaLive > a').removeClass('active');
+    $('#lnkReadyToUseTest > a').removeClass('active');
+    $('#lnkMyQuestions > a').removeClass('active');
+    $('#lnkAnalytics > a').removeClass('active');
+    $('#lnkSetting > a').removeClass('active');
+
+    if (@UserSession.AccountType == 2 && @UserSession.CustomerId != 254954 && @UserSession.CustomerId != 255128) {
+        var departmentList = JSON.parse('@Html.Raw(Json.Encode(Model.DeartmentList))');
+        var jobroleList = JSON.parse('@Html.Raw(Json.Encode(Model.JobRoleList))');
+    }
+    //----Added by vijay for new grid---
+    var page =1;
+    var start = 0;
+    var totalLength=0;
+    var orderDirction = 'desc';
+    var _columnIndex = 0;
+    var selectedReports = [];
+    var _candidateTable;
+    var _statusFilter = 0;
+    var _testCutOff = 0;
+    var tableHeight = "";
+    var _TestStatus = "Status ( All )";
+    var startDate = "";
+    var endDate = "";
+
+    var reqModel = {};
+
+    var _candidateStatusArr = JSON.parse('@Html.Raw(Json.Encode(UserSession.CandidateStatus))');
+    var _Change_Candidate_Status = '@UserPermissionSessionModel.ALLOW_CHANGE_CANDIDATE_STATUS'; //------Added by vijay for permission check
+    var TestReport = true;
+    $("#asformReset").click(function () {
+        $('#resetModal').modal('show');
+        $('#resetModal').addClass('show');
+        $('#resetModal').removeClass('in');
+
+    });
+    $(function () {
+        $("#testId").on("change", function () {
+            if ($(this).val() !== "-1") {
+                $("#ACT").prop("disabled", false);
+            } else {
+                $("#ACT").prop("disabled", true);
+            } $("#ACT").val(-1);
+            $('#ACT').trigger('change');
+
+            // Refresh Bootstrap Select UI
+            $("#ACT").selectpicker("refresh");
+        });
+
+        $('.time-flags-select').selectpicker();
+        //Switch User functionality start
+        $('#SwitchUser').click(function () {
+            $('#SwitchUserModal').modal('show');
+        });
+
+        //Code for only super admin
+        if(@UserSession.Support_RoleId==1)
+        {
+            $("#btnUniversal").click(function(){
+
+                var selectedValue= $("#sltUniversal").val();
+                if(selectedValue != 0)
+                {
+                    $.ajax({
+                        type:"POST",
+                        url:"/Users/SWU",
+                        contentType:"application/json; charset=utf-8",
+                        dataType:"Json",
+                        data:'{Id:'+selectedValue+'}',
+                        success: function (data)
+
+                        {
+
+                            if(data==1)
+                            {
+                                window.location.href ="/Candidates/LiveData";
+                            }
+                            else if(data==2)
+                                window.location.href = "/ReadyToUseTest/Index/all-tests";
+
+                            else {
+                                toastr.remove();
+                                toastr.info("Error");
+                            }
+                            $("#SwitchUserModal").modal('hide');
+                        },
+                        error:function()
+                        {
+                            toastr.remove();
+                            toastr.info("Error");
+                        }
+                    })
+                }
+                else{
+                    toastr.remove();
+                    toastr.info("Please select the user properly");
+                }
+            });
+
+            //code added by gaurav for select2 Universl User
+            $(".js-data-example-ajax").click({
+                ajax: {
+                    url: "/Users/SU",
+                    type:"POST",
+                    dataType: 'json',
+                    delay: 1000,
+                    data: function (params) {
+                        return {
+                            su: params.term, // search term
+                            page: params.page
+                        };
+                    },
+                    processResults: function (data,params) {
+                        // parse the results into the format expected by Select2
+                        // since we are using custom formatting functions we do not need to
+                        // alter the remote JSON data, except to indicate that infinite
+                        // scrolling can be used
+                        return {
+                            results:JSON.parse(data)
+                        };
+                    },
+                    cache: true
+                },
+                escapeMarkup: function (markup) { return markup; }, // let our custom formatter work
+                minimumInputLength: 3
+            });
+
+        }
+        //Switch User functionality End
+        $('#testId').val(-1);
+        $("#testStatus").val(-1);
+        $("#candidateStatus").val(-1);
+        $("#departmentFilter").val(-1);
+        $("#jobroleFilter").val(-1);
+        $("#appearedOnFilter").val(90);
+        if ($("#appearedOnFilter").val() == 90) {
+
+            endDate = formatDateTimeString(new Date(new Date().getFullYear(), new Date().getMonth(), (new Date().getDate() + 1), 23, 59, 59, 0));
+            startDate = getDateRange(90);
+
+        }
+        if (@UserSession.AccountType == 2 && @UserSession.CustomerId != 254954 && @UserSession.CustomerId != 255128)
+        {
+
+                LoadAllDepartments();
+                LoadAllJobRoles();
+            }
+        tblCandidateReportInitialise(1);
+
+        $("#txtSearchTest").keypress(function (e) {
+            isSelectionSaved = false;
+            if (String.fromCharCode(e.keyCode).match(/^[a-zA-Z0-9@@.]/g)) return true;
+            var unicode = e.charCode ? e.charCode : e.keyCode;
+            if ((unicode == 8) || (unicode == 9)) {
+                return true;
+            }
+            else {
+                $('#Qmsg').html('Please Enter only number');
+                $("#Qmsg").show();
+                $("#Qmsg").css('color', 'red');
+                setTimeout(function () { $("#Qmsg").hide(); }, 5000);
+                return false;
+            }
+
+        });
+
+        var input = document.getElementById("txtSearchTest");
+
+        input.addEventListener("keyup", function (event) {
+
+            event.preventDefault();
+            if (event.keyCode === 13) {
+                document.getElementById("btnsearch").click();
+            }
+        });
+
+        $('#txtSearchTest').keypress(function (e) {
+
+            var key = e.which;
+            if (key == 13)  // the enter key code
+            {
+                page = 1;
+                start = 0;
+               tblCandidateReportInitialise(1);
+            }
+        });
+
+        $('#crPrevious').on("click", function () {
+
+            if (page == 1) {
+                return;
+            }
+
+            page = page - 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 50) {
+                $('#crNext').attr('disabled', 'disabled');
+                $('#crNext').removeClass('active');
+            } else {
+                $('#crNext').removeAttr('disabled');
+                $('#crNext').addClass('active');
+            }
+            if (page == 1) {
+                $('#crPrevious').attr('disabled', 'disabled');
+                $('#crPrevious').removeClass('active');
+            } else {
+                $('#crPrevious').removeAttr('disabled');
+                $('#crPrevious').addClass('active');
+            }
+
+            if (TestStatusPage != 0) {
+                _TestStatus = TestStatusPage;
+
+            }
+
+
+            $('#crNext').attr('disabled', 'disabled');
+            $('#crNext').removeClass('active');
+            $('#crPrevious').attr('disabled', 'disabled');
+            $('#crPrevious').removeClass('active');
+            tblCandidateReportInitialise(0);
+
+            if (TestStatusPage != 0) {
+                _TestStatus = TestStatusPage;
+
+            }
+
+
+            $('#crNext').attr('disabled', 'disabled');
+            $('#crPrevious').attr('disabled', 'disabled');
+            $('#crNext').removeClass('active');
+            $('#crPrevious').removeClass('active');
+            tblCandidateReportInitialise(0);
+
+        });
+
+        $('#crNext').on("click", function () {
+
+            if ((totalLength - start) <= 50) {
+                return;
+            }
+            page = page + 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 50) {
+                $('#crNext').attr('disabled', 'disabled');
+                $('#crNext').removeClass('active');
+            } else {
+                $('#crNext').removeAttr('disabled');
+                $('#crNext').addClass('active');
+            }
+            if (page == 1) {
+                $('#crPrevious').attr('disabled', 'disabled');
+                $('#crPrevious').removeClass('active');
+            } else {
+                $('#crPrevious').removeAttr('disabled');
+                $('#crPrevious').addClass('active');
+            }
+
+            if (TestStatusPage != 0) {
+                _TestStatus = TestStatusPage;
+            }
+
+            $('#crNext').attr('disabled', 'disabled');
+            $('#crNext').removeClass('active');
+            $('#crPrevious').attr('disabled', 'disabled');
+            $('#crPrevious').removeClass('active');
+            tblCandidateReportInitialise(0);
+
+            if (TestStatusPage != 0) {
+                _TestStatus = TestStatusPage;
+            }
+
+        });
+
+
+
+        //Code for only super admin
+        if(@UserSession.Support_RoleId==1)
+        {
+            $("#btnUniversal").click(function(){
+
+                var selectedValue= $("#sltUniversal").val();
+                if(selectedValue != 0)
+                {
+                    $.ajax({
+                        type:"POST",
+                        url:"/Users/SWU",
+                        contentType:"application/json; charset=utf-8",
+                        dataType:"Json",
+                        data:'{Id:'+selectedValue+'}',
+                        success:function(data)
+                        {
+                            ;
+                            if(data==1)
+                            {
+                                window.location.href ="/Candidates/LiveData";
+                            }
+                            else if(data==2)
+                                window.location.href = "/ReadyToUseTest/Index/all-tests";
+
+                            else{
+                                toastr.remove();
+                                toastr.info("Error");
+                            }
+                            $("#SwitchUserModal").modal('hide');
+                        },
+                        error:function()
+                        {
+                            toastr.remove();
+                            toastr.info("Error");
+                        }
+                    })
+                }
+                else{
+                    toastr.remove();
+                    toastr.info("Please select the user properly");
+                }
+            });
+
+            //code added by gaurav for select2 Universl User
+            $(".js-data-example-ajax").select2({
+                ajax: {
+                    url: "/Users/SU",
+                    type:"POST",
+                    dataType: 'json',
+                    delay: 1000,
+                    data: function (params) {
+                        return {
+                            su: params.term, // search term
+                            page: params.page
+                        };
+                    },
+                    processResults: function (data,params) {
+                        // parse the results into the format expected by Select2
+                        // since we are using custom formatting functions we do not need to
+                        // alter the remote JSON data, except to indicate that infinite
+                        // scrolling can be used
+                        return {
+                            results:JSON.parse(data)
+                        };
+                    },
+                    cache: true
+                },
+                escapeMarkup: function (markup) { return markup; }, // let our custom formatter work
+                minimumInputLength: 3
+            });
+            //End
+        }
+
+
+         @{
+            Session["IsShowExpiryPopUp"] = false;
+         }
+
+        var msg = '';
+
+        if ($('#testId').val() === '0') {
+            msg = 'Please <a class="link" href="/MyTests">create test</a> or add test from <a class="link" href="/ReadyToUseTest/Index/all-tests">Skill Library</a> !!';
+        }
+        else
+        {
+            msg = 'Start testing candidates to see the statistics !!';
+        }
+
+
+        $('#sample tbody').on('click', 'td', function () {
+
+            var col = $(this).parent().children().index($(this));
+            var row = $(this).parent().parent().children().index($(this).parent());
+            if (col === 7) {
+
+                $(this).parent().css('font-weight', '');
+                //$(this).parent().addClass('read');
+            }
+        });
+
+        $('#btnOk').on('click',function(e){
+            $('#nonVerifyUser').modal('hide');
+        });
+
+        //hide processing messege
+        $('#sample_processing').hide();
+
+
+
+        $(document).on('change', '.sltCandidateStatus', function (e) {
+
+            toastr.remove();
+            toastr.info("Saving...");
+            var data = {};
+            data.CandidateStatusId = $(this).val();
+            data.CandidateStatus = $("option:selected", this).html();
+            data.TestInvitationId = $("option:selected", this).attr('data-testinvitationid');
+            var testId = $(this).attr('data-testid');
+            $.ajax({
+                url: '/Report/SaveCandidateStatusForTestInvitationId',
+                contentType: "application/json;charset=utf-8",
+                type: "POST",
+                data: JSON.stringify({ data: data, TestId: testId } ),
+                dataType: 'json',
+                success: function (result) {
+
+                    if (result == 1) {
+                        toastr.remove();
+                        toastr.info("Saved");
+                    }
+                },
+                error: function (xhr) {
+
+                    toastr.remove();
+                    toastr.info("Error");
+                }
+            })
+        });
+
+        $("#departmentFilter").select2({
+            });
+
+        $("#jobroleFilter").select2({
+            });
+        $("#testId").select2({
+            });
+
+        });
+    function LoadAllDepartments() {
+
+        $.ajax({
+            type: "POST",
+            url: "/UpskillingEmployeeEnrollment/GetAllDepartments",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                $('#departmentFilter').html('');
+                $('#departmentFilter').html('<option value="-1">All Competencies</>');
+                $.each(data, function (key, val) {
+                    $('#departmentFilter').append('<option value="' + val.DepartmentId + '">' + val.DepartmentName + '</option>');
+                });
+            },
+            failure: function () {
+                alert("Failed!");
+            }
+        });
+    }
+
+    function LoadAllJobRoles() {
+
+        $.ajax({
+            type: "POST",
+            url: "/UpskillingEmployeeEnrollment/GetAllJobRoles",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+
+                $('#jobroleFilter').html('');
+                $('#jobroleFilter').html('<option value="-1">All Job Roles</>');
+                $.each(data, function (key, val) {
+                    $('#jobroleFilter').append('<option value="' + val.JobRoleId + '">' + val.JobRoleName + '</option>');
+                });
+
+            },
+            failure: function () {
+                alert("Failed!");
+            }
+        });
+    }
+
+    function tblCandidateReportInitialise(isFromApply) {
+
+        $('#showingData').text("Loading...");
+        toastr.remove();
+        toastr.info("Loading...");
+
+        if (isFromApply) {
+
+            reqModel.TestId = $('#testId').val() || -1;
+            reqModel.search = $('#txtSearchTest').val();
+            reqModel.TestStatus = $("#testStatus option:selected").text();
+            reqModel.StartDate = startDate;
+            reqModel.EndDate = endDate;
+            reqModel.CandidateStatus = $("#candidateStatus option:selected").val();
+        }
+        if ($('#testId').val() != -1) {
+            $("#mytest").text("MY TESTS > Reports")
+            $("#mytest").attr("href", "/MyTests/Test/" + $('#testId').val() + "#Reports")
+        } else {
+            $("#mytest").attr("href", "/Candidates/AllReports")
+        }
+
+        var d = {
+            draw: 1,
+            start: start,
+            length: 50,
+            TestId: $('#testId').val() || -1,
+            search: $('#txtSearchTest').val(),
+            TestStatus: $("#testStatus option:selected").text(),
+            StartDate: startDate ? new Date(startDate).toISOString() : null,
+            EndDate: endDate ? new Date(endDate).toISOString() : null,
+            order: _columnIndex,
+            orderDirction: orderDirction,
+            CandidateStatus: $("#candidateStatus option:selected").val(),
+            DepartmentId: $('#departmentFilter').val() || -1,
+            JobRoleId: $('#jobroleFilter').val() || -1,
+            TimeFlag: $("#ACT").val() || -1,
+        }
+
+        $.ajax({
+            type:"POST",
+            url:"/Candidates/dt",
+            contentType:"application/json; charset=utf-8",
+            data:JSON.stringify(d),
+            dataType:"json",
+            success: function (data) {
+
+                totalLength = data.recordsTotal;
+                var rowcount=0;
+                $('#sample tbody').html('');
+                data.data.forEach(function (val) {
+
+                    rowcount=rowcount+1;
+                    var rowStyle='';
+                    if (val.IsRead === 0) { rowStyle = 'font-weight:bolder'; }
+                    var appeard =  val.AppearedOnString;
+
+                    var arr = appeard.split(' ');
+
+                    var appeardon = '<td class="grid-date-time"><p class="mb-0-5 ff-PoppinsMedium">' + arr[0] + '</p><p class="font-size-12">' + arr[1] + ' ' + arr[2]+'</p></td>';
+
+                    var fullname= '';
+
+                    if (val.FullName && val.FullName.length > 25) {
+                        fullname = '<td class="hideContents"><span class="grid-candidate-name" data-toggle="tooltip" data-placement="top"  title="' + val.FullName + '">' + val.FullName.slice(0, 25) + '...</span></td><p><small class="grid-candidate-email">' + val.EmailId + '</small></p><p><small class="ts-gray">' + val.TestStatus + '</small></p>';
+                    } else {
+                        fullname = '<td class="grid-candidate-name"><h5 class="font-weight-600 mb-5px grid-candidate-name" >' + val.FullName + '</h5 ><p><small class="grid-candidate-email">' + val.EmailId + '</small></p><p><small class="ts-gray">' + val.TestStatus + '</small></p>' + '</td>';
+                    }
+                        var testname= '';
+
+                        if (val.TestName && val.TestName.length > 25) {
+                            testname = '<td class="hideContents"><span data-toggle="tooltip" data-placement="top"  title="' + val.TestName + '">' + val.TestName.slice(0, 25) + '...</span></td>';
+                        $("#TestName").val(val.TestName);
+                        }else{
+                            testname = '<td>' + val.TestName + '</td>';
+                        $("#TestName").val(val.TestName);
+                    }
+                     if (@UserSession.AccountType == 2 && @UserSession.CustomerId != 254954 && @UserSession.CustomerId != 255128) {
+                        var Department = '';
+
+
+                        if (val.DepartmentId == 0 || val.DepartmentId == null) {
+                            Department = '<td>-</td>';
+                        }
+                        else {
+                            $.each(departmentList, function (i, v) {
+                                if (val.DepartmentId == v.DepartmentId) {
+                                    Department = '<td>' + v.DepartmentName + '</td>';
+                                }
+                            });
+                        }
+                        var JobRole = '';
+                        if (val.JobRoleId == 0 || val.JobRoleId == null) {
+                            JobRole = '<td>-</td>';
+                        }
+                        else {
+                            $.each(jobroleList, function (i, v) {
+
+                                if (val.JobRoleId == v.JobRoleId) {
+
+                                    JobRole = '<td>' + v.JobRoleName + '</td>';
+                                }
+                            });
+                        }
+                    }
+
+
+                    if (((val.EvaluateReportManually == 1 && val.ReportReviewStatus == 3) || val.EvaluateReportManually != 1) && val.ReportStatus == '8') {
+
+                        if (_Change_Candidate_Status == 'True') {
+                            //----use this when we have to allow candidate status from grid added by vijay on 5/7/2019
+                            var selectStr = '<td><select class="h-status-report sltCandidateStatus select-common" style="width:140px;" data-testid="' + val.TestId + '">';
+                            selectStr += '<option data-testinvitationid="' + val.TestInvitationId + '" value="0">Not Assigned</option>';
+                            $.each(_candidateStatusArr, function (i, valCS) {
+
+                                var sltStr = '';
+                                if (valCS.CandidateStatusId == val.CandidateStatusId) {
+                                    sltStr = 'selected'
+                                }
+                                selectStr += '<option ' + sltStr + ' data-testinvitationid="' + val.TestInvitationId + '" value="' + valCS.CandidateStatusId + '">' + valCS.CandidateStatus + '</option>';
+                            });
+                            selectStr += '</select></td>';
+                        } else {
+                            //----use this when you just have to show candidate status in grid added by vijay on 5/7/2019
+
+                            var selectStr = '<td>-</td>';
+                            if (val.ReportStatus == '8') {
+                                $.each(_candidateStatusArr, function (i, valCS) {
+                                    if (valCS.CandidateStatusId == val.CandidateStatusId) {
+                                        selectStr = '<td>' + valCS.CandidateStatus + '</td>';
+                                        return;
+                                    }
+                                });
+                            }
+                        }
+
+                    } else {
+                        var selectStr = '<td>-</td>';
+                    }
+
+
+                    if (val.ReportStatus == '8') {
+                        if (val.TestScore != 0) {
+                            var Score = '<td><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TestScore + '</span><span class="grid-score-per">'+ '(' + val.Percentage.toFixed(0) + '%) </span></br><span data-toggle="tooltip" data-placement="top"  title="' + val.PerformanceCategories.name + ' (' + val.PerformanceCategories.minpercentage + '% - ' + val.PerformanceCategories.maxpercentage + '%)" style="color:#' + val.PerformanceCategories.color + ';font-weight:600;">' + val.PerformanceCategories.name + '</span></td>';
+                        }
+
+                        else if (val.TestStatus == 'Suspended') {
+                            var Score = '<td><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TestScore + '</span><span class="grid-score-per">' + ' (' + val.Percentage.toFixed(0) + '%) </span></br><span data-toggle="tooltip" data-placement="top"  title="' + val.PerformanceCategories.name + ' (' + val.PerformanceCategories.minpercentage + '% - ' + val.PerformanceCategories.maxpercentage + '%)" style="color:#' + val.PerformanceCategories.color + ';font-weight:600;">' + val.PerformanceCategories.name + '</span></td>';
+                        }
+                        else {
+                            var Score = '<td> <span  class="grid-score-absolute  d-revert" style="font-weight:600;">' +"Unscored" +'</span></td>';
+                        }
+                    } else {
+                        if (val.TestScore != 0) {
+                            var Score = '<td><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TestScore + '</span><span class="grid-score-per">' + ' (' + val.Percentage.toFixed(0) + '%)</span></td>';
+                        }
+
+                        else if (val.TestStatus == 'Suspended') {
+                            var Score = '<td><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TestScore + '</span><span class="grid-score-per">'+ ' (' + val.Percentage.toFixed(0) + '%)</span></td>';
+                        }
+                        else {
+                            var Score = '<td> <span  class="grid-score-absolute  d-revert" style="font-weight:600;">' + "Unscored" + '</span></td>';
+                        }
+                    }
+
+                    var flag = '';
+
+                    if (val.ReportStatus == '8') {
+                        var status = ''
+                        var timeFlag = '';
+                        if (val.TestStatus != "Test Left") {
+                            // Adding Late Finisher Flag
+                            const earlyFlagImg = "/Content/images/my-test/early-flag.png";
+                            const lateFlagImg = "/Content/images/my-test/late-flag.png";
+                            const earlyMessage = "Candidate completed the test significantly faster than the average time";
+                            const lateMessage = "Candidate completed the test significantly slower than the average time";
+                            if ($('#testId').val() !== "-1") {
+                                if (val.FinisherFlag ==0) {
+                                    timeFlag += createFinisherFlag("Early", earlyFlagImg, earlyMessage);
+                                }
+                                else if (val.FinisherFlag == 1) {
+                                    timeFlag += createFinisherFlag("Late", lateFlagImg, lateMessage);
+                                }
+                            }
+                            else {
+                                if (val.EarlyFinishTime != null && val.TimeTaken <= val.EarlyFinishTime) {
+                                    timeFlag += createFinisherFlag("Early", earlyFlagImg, earlyMessage);
+                                }
+                                else if (val.LateFinishTime !== null && val.TimeTaken > val.LateFinishTime) {
+                                    timeFlag += createFinisherFlag("Late", lateFlagImg, lateMessage);
+                                }
+                            }
+                        }
+                        var violation = '';
+                        if (val.WV > 0 && val.WV <= 2) {
+                            if (val.TV > 0 && val.TV <= 10) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 10 sec, within tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></i> </span>';
+                            }
+                            if (val.TV >= 11 && val.TV <= 60) {
+
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 1 min, within tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (val.TV > 60) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation above 1 min, beyond tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                        }
+
+                        if (val.WV >= 3 && val.WV <= 5) {
+                            if (val.TV >= 0 && val.TV <= 10) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 10 sec, within tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (val.TV >= 11 && val.TV <= 60) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 1 min, within tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (val.TV > 60) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation above 1 min, beyond tolerable limit" ';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                        }
+
+                        if (val.WV >= 6) {
+                            if (val.TV >= 0 && val.TV <= 10) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 10 sec, within tolerable limit" ';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (val.TV >= 11 && val.TV <= 60) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation up to 1 min, within tolerable limit" ';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (val.TV > 60) {
+                                violation += '<span ';
+                                violation += 'data-original-title="Compliance" ';
+                                violation += 'data-content="<b>' + val.WV + '</b>  Window violation above 1 min, beyond tolerable limit"';
+                                violation += 'data-placement="top" ';
+                                violation += 'data-trigger="hover" ';
+                                violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                        }
+
+                        var proctoring = '';
+
+
+                        var IPFlagColor = !val.ImageProctoringColorFlag ? "Green" : val.ImageProctoringColorFlag;
+
+
+                        if ((val.VideoProctoring == 1 || val.ImageProctoring == 1) && (IPFlagColor.toLowerCase() == "green")) {
+                            proctoring = '<span '
+                            proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                            proctoring += 'data-placement="top" ';
+                            proctoring += 'data-trigger="hover" ';
+                            proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        }
+                        if (IPFlagColor.toLowerCase() == "yellow") {
+                            proctoring = '<span '
+                            proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                            proctoring += 'data-placement="top" ';
+                            proctoring += 'data-trigger="hover" ';
+                            proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        }
+                        if (IPFlagColor.toLowerCase() == "red") {
+                            proctoring = '<span '
+                            proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, beyond tolerable limit"';
+                            proctoring += 'data-placement="top" ';
+                            proctoring += 'data-trigger="hover" ';
+                            proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        }
+                        //}
+                        //else {
+
+                        //    if ((val.VideoProctoring == 1 || val.ImageProctoring == 1) && (val.ImageProctoringFlag >= 0 && val.ImageProctoringFlag <= 2)) {
+                        //        proctoring = '<span '
+                        //        proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                        //        proctoring += 'data-placement="top" ';
+                        //        proctoring += 'data-trigger="hover" ';
+                        //        proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        //    }
+                        //    if (val.ImageProctoringFlag >= 3 && val.ImageProctoringFlag <= 5) {
+                        //        proctoring = '<span '
+                        //        proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                        //        proctoring += 'data-placement="top" ';
+                        //        proctoring += 'data-trigger="hover" ';
+                        //        proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        //    }
+                        //    if (val.ImageProctoringFlag >= 6) {
+                        //        proctoring = '<span '
+                        //        proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, beyond tolerable limit"';
+                        //        proctoring += 'data-placement="top" ';
+                        //        proctoring += 'data-trigger="hover" ';
+                        //        proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                        //    }
+                        //}
+                        var reattempt = '';
+                        if (val.IsReattemptAllowed > 0) {
+                            reattempt = '<span '
+                            reattempt += 'data-original-title="Reattempt Test" ';
+                            reattempt += 'data-content="@(iMocha.Common.General.TalentKeyWord) informed to reattempt the test" ';
+                            reattempt += 'data-placement="top" ';
+                            reattempt += 'data-trigger="hover" ';
+                            reattempt += 'class="popovers"><i class="fa fa-refresh"></i></span>';
+                        }
+
+                        if (@UserSession.IsCompletionTimeFlagEnabled== 1 && @UserSession.IsWindowsViolationEnabled== 1) {
+                            var flag = '<td style="text-align:left">' + status + ' ' + timeFlag + ' ' + violation + ' ' + proctoring + ' ' + reattempt + '</td>';
+                        }
+                         if (@UserSession.IsCompletionTimeFlagEnabled== 1 && @UserSession.IsWindowsViolationEnabled== 0) {
+                             var flag = '<td style="text-align:left">' + status + ' ' + timeFlag + ' ' + proctoring + ' ' + reattempt + '</td>';
+                        }
+                        if (@UserSession.IsCompletionTimeFlagEnabled== 0 && @UserSession.IsWindowsViolationEnabled== 1) {
+                            var flag = '<td style="text-align:left">' + status + ' ' + violation + ' ' + proctoring + ' ' + reattempt + '</td>';
+                        }
+                        if (@UserSession.IsCompletionTimeFlagEnabled== 0 && @UserSession.IsWindowsViolationEnabled== 0) {
+                            var flag = '<td style="text-align:left">' + status + ' ' + proctoring + ' ' + reattempt + '</td>';
+                    }
+
+                    }
+                    else {
+                        var flag = '<td>&nbsp</td>';
+                    }
+
+
+
+                     var report;
+
+                        if (val.EvaluateReportManually == 1) {
+
+                            if (val.ReportReviewStatus == 3) {
+                                switch (val.ReportStatus) {
+                                    case '6':
+                                        report = '<a class=\"noRprtBtn\">In Progress</a>';
+                                        break;
+                                    case '8':
+
+                                        if ('@UserPermissionSessionModel.VIEW_REPORT' == 'True') {
+                                            report = '<a onclick=\"IsVerify(event, ' + val.TestInvitationId + ')\" href=\"/Report/Candidate/' + val.TestInvitationId + '\" target=\"_blank\" class=\"live-data-clickable-color rprtHr\"><i class=\"im-icon fa fa-bar-chart-o\"></i>View Report</a>';
+                                            //report = '<a onclick=\"IsVerify(event, ' + val.TestInvitationId + ')\" href=\"/Report/Candidate/' + val.TestInvitationId + '\" target=\"_blank\" class=\"live-data-clickable-color rprtHr\"><i class=\"fa fa-bar-chart-o\"></i> View Report</a>';
+                                        } else {
+                                            report = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><i class=\"im-icon fa fa-bar-chart-o\"></i>View Report</span>';
+                                        }
+                                        break;
+                                    default:
+                                        report = '<a class=\"noRprtBtn\">No Report</a>'
+                                }
+                            } else {
+                                report = val.ReportReviewStatus == 0 ? '<a class=\"noRprtBtn\">Reviewer Not Assigned</a>' : '<a class=\"noRprtBtn\">Pending For Review</a>';
+                            }
+
+                        } else {
+                            switch(val.ReportStatus){
+                                case '6':
+                                    report = '<a class=\"noRprtBtn\">In Progress</a>';
+                                    break;
+                                case '8':
+                                    if('@UserPermissionSessionModel.VIEW_REPORT'=='True'){
+                                        report = '<a onclick=\"IsVerify(event, ' + val.TestInvitationId + ')\" href=\"/Report/Candidate/' + val.TestInvitationId + '\" target=\"_blank\" class=\"live-data-clickable-color rprtHr\"><i class=\"im-icon fa fa-bar-chart-o\" data-toggle=\"tooltip\" data-placement=\"top\"></i>View Report</a>';
+
+                                    }else{
+                                        report = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><i class=\"im-icon fa fa-bar-chart-o\"></i>View Report</span>';
+                                    }
+                                    break;
+                                default:
+                                    report = '<a class=\"noRprtBtn\">No Report</a>'
+                            }
+                        }
+
+
+                        var ViewR = '<td>' + report + '</td>';
+
+                    var row = '<tr style=' + rowStyle + '>' + fullname + Department + JobRole + Score + appeardon + testname+flag + selectStr + ViewR+ '</tr>';
+
+                    $("#sample tbody").append(row);
+
+
+
+                    });
+                $('#showingData').html((start+1)+'-'+(start+rowcount)+' of '+ data.recordsTotal)
+
+                var testid = $('#testId').val()
+                if (rowcount == 0) {
+
+                    if (testid == -1) {
+                        $("#sample tbody").append('<tr><td colspan="8" align="center"><ul style="list-style-type:none;"><li><a href="/MyTests/Tests"><b class="link">Invite @(iMocha.Common.General.TalentKeyWord)</b></a><span> to start filling this mug.</span></li><li><p><b>OR</b></p></li><li>Click <a href="/Candidates/AllReports"><b>All Reports</b></a> to view reports older than 90 days, section scores, and more.</li></ul><td></tr>');
+                    }
+                    else {
+                        $("#sample tbody").append('<tr><td colspan="8" align="center"><ul style="list-style-type:none;"><li><a class="link" href="/MyTests/Test/' + testid + '#InviteCandidates"><b>Invite @(iMocha.Common.General.TalentKeyWord)</b></a><span> to start filling this mug.</span></li><li><p><b>OR</b></p></li><li>Click <a href="/MyTests/Test/' + testid + '#Reports"><b>MY TESTS > Reports</b></a> to view reports older than 90 days, section scores, and more.</li></ul><td></tr>');
+                    }
+
+                    $('#showingData').html(0 + '-' + 0 + ' of ' + 0 + '');
+                    $('#crPrevious').attr('disabled', 'disabled');
+                    $('#crNext').attr('disabled', 'disabled');
+                    $('#crPrevious').removeClass('active');
+                    $('#crNext').removeClass('active');
+                } else {
+
+                    if (page == 1) {
+                        $('#crPrevious').attr('disabled', 'disabled');
+                        $('#crPrevious').removeClass('active');
+                    } else {
+                        $('#crPrevious').removeAttr('disabled');
+                        $('#crPrevious').addClass('active');
+                    }
+                    if ((totalLength - start) <= 50) {
+                        $('#crNext').attr('disabled', 'disabled');
+                        $('#crNext').removeClass('active');
+                    } else {
+                        $('#crNext').removeAttr('disabled');
+                        $('#crNext').addClass('active');
+                    }
+
+
+                }
+                toastr.remove();
+                toastr.success('Loaded');
+
+                $('[data-toggle="popover"]').popover({ trigger: 'hover' });
+                $('.popovers').popover({
+                    html: true
+                });
+
+
+                $('[data-toggle="tooltip"]').tooltip({ trigger: 'hover' });
+                $('[data-toggle="tooltip"]').on('click', function () {
+                    $(this).tooltip('hide');
+                });
+                $('.tooltip').css('display', 'none');
+
+            },
+
+            error: function (data) {
+                toastr.remove();
+                toastr.info('Error')
+            }
+        })
+
+    }
+
+
+    //If user is not verified then the View Report link is disabled
+    function IsVerify(e, testInvitationId)
+    {
+        var verifiedStatus=@UserSession.VerifiedStatus;
+
+        if(verifiedStatus === 0){
+            e.preventDefault();
+            $('#nonVerifyUser').modal('show');
+        }
+    }
+
+    //Send the verification mail to user
+    function SendVerificationLnk() {
+
+        var LoginM = {};
+
+        LoginM.EmailId ='@UserSession.LoginEmailId';
+
+        if (LoginM.EmailId == undefined || LoginM.EmailId == '') {
+            return false;
+        }
+
+        $('#nonVerifyUser').modal('hide');
+        toastr.remove();
+        toastr.info("Sending verification link to your Email Address.");
+        $('#lnkSend').attr('disabled',"true");
+
+        $.ajax({
+            type: "POST",
+            url: "/Home/SendVerificationLink",
+            data: JSON.stringify(LoginM),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            async: false,
+            success: function (response) {
+
+                toastr.remove();
+                toastr.info(response);
+                $('#lnkSend').attr('disabled',"false");
+            },
+            error: function (response) {
+                toastr.remove();
+                toastr.info(response);
+                $('#lnkSend').attr('disabled',"false");
+            }
+        });
+    }
+
+
+//--------------Added by vijay -------------------
+
+
+
+
+
+
+    function sortScore(columnIndex) {
+
+        order = document.getElementById('sort'+columnIndex).parentNode.cellIndex;
+        var getCurrentSort = $('#sort'+columnIndex).attr('name')
+
+        if (columnIndex == 0) {
+            _columnIndex = 0;
+            $('#asc0').css('display', 'none')
+            $('#desc0').css('display', 'none')
+            if (getCurrentSort == 'desc') {
+                orderDirction = 'asc';
+                $('#sort0').attr('name', 'asc')
+                $('#asc0').css('display', 'inline')
+            } else {
+                orderDirction = 'desc';
+                $('#sort0').attr('name', 'desc')
+                $('#desc0').css('display', 'inline')
+            }
+        }
+
+        if (columnIndex == 5) {
+            _columnIndex = 5;
+            $('#asc5').css('display', 'none')
+            $('#desc5').css('display', 'none')
+            if (getCurrentSort == 'desc') {
+                orderDirction = 'asc';
+                $('#sort5').attr('name', 'asc')
+                $('#asc5').css('display', 'inline')
+            } else {
+                orderDirction = 'desc';
+                $('#sort5').attr('name', 'desc')
+                $('#desc5').css('display', 'inline')
+            }
+        }
+
+        page = 1;
+        start = 0;
+
+        tblCandidateReportInitialise(0);
+
+    }
+
+    function createFinisherFlag(type, imgSrc, message) {
+        return `<span data-original-title="${type} Finisher Flag"
+                 data-content="<div style='font-weight: normal; z-index: 3 !important; display: flex;'>
+                                   <img src='${imgSrc}' width='23px' height='23px'>
+                                   <span style='padding: 0px 8px'>${message}</span>
+                              </div>"
+                 data-placement="top"
+                 data-trigger="hover"
+                 class="popovers">
+                 <img src="${imgSrc}" width="20"/>
+            </span>`;
+    }
+
+
+</script>
+
+
+

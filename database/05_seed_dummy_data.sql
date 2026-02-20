@@ -11,44 +11,20 @@ GO
 -- ============================================
 
 -- BCrypt hash for password: Test@123
--- Generated using bcrypt with cost 12
--- You can verify at: https://bcrypt-generator.com/
 DECLARE @BcryptHash NVARCHAR(256) = '$2a$12$/bDcx/qJJwx89lxJOkFHi.QTqEpxgB7hWf6WatObCDCeaRJz8Bch.';
 
 SET IDENTITY_INSERT UserMaster ON;
 
--- User 1: Admin/Owner user (can create tests)
 INSERT INTO UserMaster (
     UserId, CustomerId, Email, PasswordHash, RoleId, FirstName, LastName,
     Status, CreatedOn, Verified, TimeZoneId, AccountType
 )
-VALUES (
-    999999, 999999, 'test@example.com', @BcryptHash, 1, 'Test', 'User',
-    1, GETUTCDATE(), 1, 1, 1
-);
-
--- User 2: Talent Admin user (AccountType=2, can see Department/JobRole filters)
-INSERT INTO UserMaster (
-    UserId, CustomerId, Email, PasswordHash, RoleId, FirstName, LastName,
-    Status, CreatedOn, Verified, TimeZoneId, AccountType
-)
-VALUES (
-    999998, 999999, 'admin@example.com', @BcryptHash, 1, 'Admin', 'User',
-    1, GETUTCDATE(), 1, 1, 2
-);
-
--- User 3: Regular user
-INSERT INTO UserMaster (
-    UserId, CustomerId, Email, PasswordHash, RoleId, FirstName, LastName,
-    Status, CreatedOn, Verified, TimeZoneId, AccountType
-)
-VALUES (
-    999997, 999999, 'user@example.com', @BcryptHash, 2, 'Regular', 'User',
-    1, GETUTCDATE(), 1, 1, 1
-);
+VALUES
+    (999999, 999999, 'test@example.com', @BcryptHash, 1, 'Test', 'User', 1, GETUTCDATE(), 1, 1, 1),
+    (999998, 999999, 'admin@example.com', @BcryptHash, 1, 'Admin', 'User', 1, GETUTCDATE(), 1, 1, 2),
+    (999997, 999999, 'user@example.com', @BcryptHash, 2, 'Regular', 'User', 1, GETUTCDATE(), 1, 1, 1);
 
 SET IDENTITY_INSERT UserMaster OFF;
-
 PRINT 'Users created successfully';
 GO
 
@@ -67,42 +43,28 @@ VALUES
     (5, 999999, 'Interview Scheduled', 1);
 
 SET IDENTITY_INSERT CandidateStatusMaster OFF;
-
 PRINT 'Candidate statuses created successfully';
 GO
 
 -- ============================================
--- STEP 3: Create Departments & Job Roles (for Talent Admin)
+-- STEP 3: Create Departments & Job Roles
 -- ============================================
 
 SET IDENTITY_INSERT Department ON;
-
 INSERT INTO Department (DepartmentId, DepartmentName, CustomerId, Status)
-VALUES
-    (1, 'Engineering', 999999, 1),
-    (2, 'Sales', 999999, 1),
-    (3, 'Marketing', 999999, 1),
-    (4, 'Human Resources', 999999, 1);
-
+VALUES (1, 'Engineering', 999999, 1), (2, 'Sales', 999999, 1), (3, 'Marketing', 999999, 1), (4, 'Human Resources', 999999, 1);
 SET IDENTITY_INSERT Department OFF;
 
 SET IDENTITY_INSERT JobRole ON;
-
 INSERT INTO JobRole (JobRoleId, JobRoleName, DepartmentId, CustomerId, Status)
-VALUES
-    (1, 'Software Engineer', 1, 999999, 1),
-    (2, 'Senior Software Engineer', 1, 999999, 1),
-    (3, 'Sales Executive', 2, 999999, 1),
-    (4, 'Marketing Manager', 3, 999999, 1),
-    (5, 'HR Specialist', 4, 999999, 1);
-
+VALUES (1, 'Software Engineer', 1, 999999, 1), (2, 'Senior Software Engineer', 1, 999999, 1),
+       (3, 'Sales Executive', 2, 999999, 1), (4, 'Marketing Manager', 3, 999999, 1), (5, 'HR Specialist', 4, 999999, 1);
 SET IDENTITY_INSERT JobRole OFF;
-
 PRINT 'Departments and Job Roles created successfully';
 GO
 
 -- ============================================
--- STEP 4: Create Tests
+-- STEP 4: Create Tests (matching screenshot-style names)
 -- ============================================
 
 SET IDENTITY_INSERT CustTest ON;
@@ -112,14 +74,13 @@ INSERT INTO CustTest (
     CreatedOn, ModifiedOn, CutOff, AvgTestTime, TestTypeId, NoOfQues
 )
 VALUES
-    (999999, 999999, 999999, 'JavaScript Fundamentals', 60, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 60, 45, 1, 20),
-    (999998, 999999, 999999, 'React Advanced Concepts', 90, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 70, 60, 1, 25),
-    (999997, 999999, 999999, 'SQL Database Design', 45, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 50, 35, 1, 15),
-    (999996, 999999, 999999, 'System Design', 120, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 75, 90, 1, 10),
-    (999995, 999999, 999999, 'Python Programming', 75, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 65, 55, 1, 18);
+    (999999, 999999, 999999, 'Abstract Reasoning', 60, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 40, 45, 1, 75),
+    (999998, 999999, 999999, 'Big Data Developer - Premium', 90, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 50, 60, 1, 25),
+    (999997, 999999, 999999, 'Associate Product Manager', 45, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 35, 35, 1, 3),
+    (999996, 999999, 999999, '10-Key Typing (Numbers Only)', 30, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 60, 20, 1, 100),
+    (999995, 999999, 999999, 'Java Full Stack Developer', 75, 'Published', 1, GETUTCDATE(), GETUTCDATE(), 45, 55, 1, 30);
 
 SET IDENTITY_INSERT CustTest OFF;
-
 PRINT 'Tests created successfully';
 GO
 
@@ -128,7 +89,6 @@ GO
 -- ============================================
 
 SET IDENTITY_INSERT TestAccess ON;
-
 INSERT INTO TestAccess (TestAccessId, TestId, CustomerId, UserId, Owner, Status, CreatedOn)
 VALUES
     (999999, 999999, 999999, 999999, 1, 1, GETUTCDATE()),
@@ -136,19 +96,17 @@ VALUES
     (999997, 999997, 999999, 999999, 1, 1, GETUTCDATE()),
     (999996, 999996, 999999, 999999, 1, 1, GETUTCDATE()),
     (999995, 999995, 999999, 999999, 1, 1, GETUTCDATE());
-
 SET IDENTITY_INSERT TestAccess OFF;
-
 PRINT 'Test access created successfully';
 GO
 
 -- ============================================
 -- STEP 6: Create Performance Categories
+-- Matching screenshot: "Beginner" in orange for low scores
 -- ============================================
 
 SET IDENTITY_INSERT ReportPerformanceCategory ON;
 
--- Categories for all tests
 DECLARE @TestIds TABLE (TestId BIGINT);
 INSERT INTO @TestIds VALUES (999999), (999998), (999997), (999996), (999995);
 
@@ -165,10 +123,10 @@ BEGIN
         PerformanceCategoryId, TestId, PerformanceCategory, Color, MinPercentage, MaxPercentage, Status
     )
     VALUES
-        (@Counter + 1, @CurrentTestId, 'Excellent', '33D288', 90, 100, 1),
-        (@Counter + 2, @CurrentTestId, 'Good', '4382E0', 70, 89, 1),
-        (@Counter + 3, @CurrentTestId, 'Average', 'FFA500', 50, 69, 1),
-        (@Counter + 4, @CurrentTestId, 'Below Average', 'FF5E7E', 0, 49, 1);
+        (@Counter + 1, @CurrentTestId, 'Expert', '33D288', 90, 100, 1),
+        (@Counter + 2, @CurrentTestId, 'Proficient', '4382E0', 70, 89, 1),
+        (@Counter + 3, @CurrentTestId, 'Competent', 'FFA500', 40, 69, 1),
+        (@Counter + 4, @CurrentTestId, 'Beginner', 'FF6C4A', 0, 39, 1);
 
     SET @Counter = @Counter + 10;
     FETCH NEXT FROM test_cursor INTO @CurrentTestId;
@@ -178,74 +136,91 @@ CLOSE test_cursor;
 DEALLOCATE test_cursor;
 
 SET IDENTITY_INSERT ReportPerformanceCategory OFF;
-
 PRINT 'Performance categories created successfully';
 GO
 
 -- ============================================
 -- STEP 7: Create Test Invitations & Candidate Results
+-- Using generic names, varied scores, matching screenshot data patterns
 -- ============================================
-
--- Use a temp table to store generated data, then bulk-insert
--- This avoids IDENTITY_INSERT conflicts (only one table at a time)
 
 CREATE TABLE #SeedData (
     RowNum INT, InvitationId BIGINT, CandidateTestId BIGINT,
     Email NVARCHAR(256), FullName NVARCHAR(100), TestId BIGINT,
-    DaysAgo INT, Score DECIMAL(5,2), TestStatus NVARCHAR(50), MFRTestStatus INT,
+    DaysAgo INT, Score DECIMAL(5,2), TotalScore DECIMAL(5,2),
+    TestStatus NVARCHAR(50), MFRTestStatus INT,
     TimeTaken INT, TestDuration INT, IsReattempt INT, EvalManually INT,
     IsRead INT, WV INT, TV INT, ProcImages INT, ViolatedImages INT,
     CandidateStatusId BIGINT NULL, ReportReviewStatus INT,
     ImageProcFlag INT, ImageProcColor NVARCHAR(20)
 );
 
-DECLARE @CandidateNames TABLE (RowId INT IDENTITY(1,1), FirstName NVARCHAR(50), LastName NVARCHAR(50));
-INSERT INTO @CandidateNames VALUES
-    ('John', 'Doe'), ('Jane', 'Smith'), ('Michael', 'Johnson'), ('Emily', 'Williams'),
-    ('David', 'Brown'), ('Sarah', 'Davis'), ('James', 'Miller'), ('Jennifer', 'Wilson'),
-    ('Robert', 'Moore'), ('Linda', 'Taylor'), ('William', 'Anderson'), ('Patricia', 'Thomas'),
-    ('Richard', 'Jackson'), ('Barbara', 'White'), ('Thomas', 'Harris'), ('Elizabeth', 'Martin'),
-    ('Charles', 'Thompson'), ('Susan', 'Garcia'), ('Christopher', 'Martinez'), ('Jessica', 'Robinson');
+-- 16 candidates with specific data to closely match screenshot patterns
+-- Row 1: Completed, 9/75 (12%), Abstract Reasoning
+INSERT INTO #SeedData VALUES (1, 999999, 999999, 'alex.morgan@example.com', 'Alex Morgan', 999999,
+    11, 9, 75, 'Complete', 8, 40, 60, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 'Green');
 
-DECLARE @i INT = 1;
-WHILE @i <= 50
-BEGIN
-    DECLARE @nameIdx INT = ((@i - 1) % 20) + 1;
-    DECLARE @fn NVARCHAR(50), @ln NVARCHAR(50);
-    SELECT @fn = FirstName, @ln = LastName FROM @CandidateNames WHERE RowId = @nameIdx;
+-- Row 2: Test Left, 1/75 (1%), Abstract Reasoning, has reattempt icon
+INSERT INTO #SeedData VALUES (2, 999998, 999998, 'priya.sharma@example.com', 'Priya Sharma', 999999,
+    12, 1, 75, 'Incomplete', 8, 35, 60, 0, 0, 0, 0, 0, 5, 2, NULL, 0, 3, 'Yellow');
 
-    DECLARE @tid BIGINT = 999999 - ((@i - 1) % 5);
-    DECLARE @da INT = ABS(CHECKSUM(NEWID())) % 90;
-    DECLARE @sc DECIMAL(5,2) = 30 + (ABS(CHECKSUM(NEWID())) % 71);
-    DECLARE @rnd INT = ABS(CHECKSUM(NEWID())) % 100;
-    DECLARE @ts NVARCHAR(50) = CASE WHEN @rnd < 2 THEN 'Incomplete' WHEN @rnd < 4 THEN 'Terminated' ELSE 'Complete' END;
-    DECLARE @mfr INT = CASE WHEN @ts = 'Complete' THEN 8 WHEN @ts = 'Terminated' THEN 8 WHEN @rnd < 2 THEN 8 ELSE 0 END;
-    DECLARE @dur INT, @avg INT, @tt INT;
-    SELECT @dur = Duration, @avg = ISNULL(AvgTestTime, Duration) FROM CustTest WHERE TestId = @tid;
-    SET @tt = @avg * (85 + (ABS(CHECKSUM(NEWID())) % 31)) / 100;
+-- Row 3: Suspended, 0/0 (0%), Big Data Developer, no report
+INSERT INTO #SeedData VALUES (3, 999997, 999997, 'rahul.patel@example.com', 'Rahul Patel', 999998,
+    14, 0, 0, 'Incomplete', 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 'Green');
 
-    INSERT INTO #SeedData VALUES (
-        @i, 999999 - @i + 1, 999999 - @i + 1,
-        LOWER(@fn) + '.' + LOWER(@ln) + '@candidate.com',
-        @fn + ' ' + @ln, @tid, @da, @sc, @ts, @mfr, @tt, @dur,
-        CASE WHEN @i % 5 = 0 THEN 1 ELSE 0 END,
-        CASE WHEN @i % 7 = 0 THEN 1 ELSE 0 END,
-        CASE WHEN @i % 3 = 0 THEN 1 ELSE 0 END,
-        ABS(CHECKSUM(NEWID())) % 5,
-        (ABS(CHECKSUM(NEWID())) % 60) * 10,
-        ABS(CHECKSUM(NEWID())) % 20,
-        ABS(CHECKSUM(NEWID())) % 8,
-        CASE WHEN @i % 4 = 0 THEN NULL ELSE ((ABS(CHECKSUM(NEWID())) % 5) + 1) END,
-        CASE WHEN @i % 7 = 0 THEN 1 ELSE 0 END,
-        ABS(CHECKSUM(NEWID())) % 10,
-        CASE WHEN (ABS(CHECKSUM(NEWID())) % 10) < 3 THEN 'Red'
-             WHEN (ABS(CHECKSUM(NEWID())) % 10) < 7 THEN 'Yellow'
-             ELSE 'Green' END
-    );
-    SET @i = @i + 1;
-END
+-- Row 4: Completed, 0/25 (0%), Big Data Developer, has reattempt icon
+INSERT INTO #SeedData VALUES (4, 999996, 999996, 'neha.gupta@example.com', 'Neha Gupta', 999998,
+    20, 0, 25, 'Complete', 8, 55, 90, 0, 0, 0, 0, 0, 8, 3, NULL, 0, 5, 'Red');
 
--- Insert invitations (IDENTITY_INSERT one table at a time)
+-- Row 5: Test Left, 0/3 (0%), Associate Product Manager
+INSERT INTO #SeedData VALUES (5, 999995, 999995, 'sam.wilson@example.com', 'Sam Wilson', 999997,
+    22, 0, 3, 'Incomplete', 8, 20, 45, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 'Green');
+
+-- Row 6: Completed, 0/3 (0%), Associate Product Manager, has proctoring flag
+INSERT INTO #SeedData VALUES (6, 999994, 999994, 'meera.reddy@example.com', 'Meera Reddy', 999997,
+    33, 0, 3, 'Complete', 8, 30, 45, 0, 0, 0, 0, 0, 10, 4, NULL, 0, 6, 'Red');
+
+-- Row 7: Completed, 0/100 (0%), 10-Key Typing, has proctoring flag
+INSERT INTO #SeedData VALUES (7, 999993, 999993, 'arjun.desai@example.com', 'Arjun Desai', 999996,
+    41, 0, 100, 'Complete', 8, 18, 30, 0, 0, 0, 0, 0, 12, 5, NULL, 0, 7, 'Yellow');
+
+-- Row 8: Completed, 45/75 (60%), Abstract Reasoning
+INSERT INTO #SeedData VALUES (8, 999992, 999992, 'lisa.chen@example.com', 'Lisa Chen', 999999,
+    5, 45, 75, 'Complete', 8, 42, 60, 0, 0, 1, 2, 120, 4, 1, 2, 0, 2, 'Green');
+
+-- Row 9: Completed, 18/25 (72%), Big Data Developer
+INSERT INTO #SeedData VALUES (9, 999991, 999991, 'omar.hassan@example.com', 'Omar Hassan', 999998,
+    8, 18, 25, 'Complete', 8, 58, 90, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 'Green');
+
+-- Row 10: Test Left, 2/30 (7%), Java Full Stack
+INSERT INTO #SeedData VALUES (10, 999990, 999990, 'anna.kowalski@example.com', 'Anna Kowalski', 999995,
+    3, 2, 30, 'Incomplete', 8, 25, 75, 1, 0, 0, 3, 250, 7, 2, NULL, 0, 4, 'Yellow');
+
+-- Row 11: Completed, 67/75 (89%), Abstract Reasoning
+INSERT INTO #SeedData VALUES (11, 999989, 999989, 'ravi.kumar@example.com', 'Ravi Kumar', 999999,
+    15, 67, 75, 'Complete', 8, 38, 60, 0, 0, 1, 1, 30, 3, 0, 1, 0, 1, 'Green');
+
+-- Row 12: Terminated, 5/25 (20%), Big Data Developer
+INSERT INTO #SeedData VALUES (12, 999988, 999988, 'emily.watson@example.com', 'Emily Watson', 999998,
+    25, 5, 25, 'Terminated', 8, 15, 90, 0, 0, 0, 4, 400, 9, 6, NULL, 0, 8, 'Red');
+
+-- Row 13: Completed, 28/30 (93%), Java Full Stack
+INSERT INTO #SeedData VALUES (13, 999987, 999987, 'daniel.lee@example.com', 'Daniel Lee', 999995,
+    18, 28, 30, 'Complete', 8, 50, 75, 0, 0, 1, 0, 0, 2, 0, 4, 0, 0, 'Green');
+
+-- Row 14: Completed, 22/100 (22%), 10-Key Typing
+INSERT INTO #SeedData VALUES (14, 999986, 999986, 'sofia.martinez@example.com', 'Sofia Martinez', 999996,
+    30, 22, 100, 'Complete', 8, 22, 30, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 'Green');
+
+-- Row 15: Completed, 1/3 (33%), Associate Product Manager
+INSERT INTO #SeedData VALUES (15, 999985, 999985, 'james.taylor@example.com', 'James Taylor', 999997,
+    45, 1, 3, 'Complete', 8, 28, 45, 1, 0, 0, 0, 0, 6, 1, 5, 0, 2, 'Green');
+
+-- Row 16: Completed, 55/75 (73%), Abstract Reasoning
+INSERT INTO #SeedData VALUES (16, 999984, 999984, 'aisha.khan@example.com', 'Aisha Khan', 999999,
+    50, 55, 75, 'Complete', 8, 44, 60, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 'Green');
+
+-- Insert invitations
 SET IDENTITY_INSERT TestInvitaion ON;
 
 INSERT INTO TestInvitaion (TestInvitationID, CandidateEmail, TestID, SentOn, FullName, StatusId, IsReattemptAllowed, EvaluateReportManually)
@@ -269,7 +244,7 @@ SELECT
     DATEADD(day, -DaysAgo, GETUTCDATE()),
     DATEADD(day, -DaysAgo, DATEADD(minute, TimeTaken, GETUTCDATE())),
     Score, TestStatus, MFRTestStatus,
-    100.00, Score, IsRead, WV, TV,
+    TotalScore, Score, IsRead, WV, TV,
     TestDuration, TimeTaken, ProcImages, ViolatedImages,
     CandidateStatusId, ReportReviewStatus, ImageProcFlag, ImageProcColor
 FROM #SeedData ORDER BY RowNum;
@@ -277,50 +252,47 @@ FROM #SeedData ORDER BY RowNum;
 SET IDENTITY_INSERT CandidateTest OFF;
 
 DROP TABLE #SeedData;
-
 PRINT 'Test invitations and candidate results created successfully';
 GO
 
 -- ============================================
--- VERIFICATION QUERIES
+-- STEP 8: TestInvitationSettings
+-- Link invitations to Department + JobRole for AccountType=2 filter testing
+-- DeptIds: 1=Engineering, 2=Sales, 3=Marketing, 4=Human Resources
+-- JobRoleIds: 1=Software Engineer, 2=Senior Software Engineer,
+--             3=Sales Executive, 4=Marketing Manager, 5=HR Specialist
 -- ============================================
 
-PRINT '============================================';
+SET IDENTITY_INSERT TestInvitationSettings ON;
+
+INSERT INTO TestInvitationSettings
+    (TestInvitationSettingsId, TestInvitationID, DepartmentId, JobRoleId, VideoProctoring, ImageProctoring, Status)
+VALUES
+    (999999, 999999, 1, 1, 0, 1, 1),   -- Alex Morgan:    Engineering / Software Engineer
+    (999998, 999998, 1, 2, 0, 1, 1),   -- Priya Sharma:   Engineering / Senior Software Engineer
+    (999997, 999997, 2, 3, 0, 1, 1),   -- Rahul Patel:    Sales / Sales Executive
+    (999996, 999996, 1, 1, 0, 1, 1),   -- Neha Gupta:     Engineering / Software Engineer
+    (999995, 999995, 3, 4, 0, 1, 1),   -- Sam Wilson:     Marketing / Marketing Manager
+    (999994, 999994, 4, 5, 1, 1, 1),   -- Meera Reddy:    HR / HR Specialist (VideoProctoring=1)
+    (999993, 999993, 1, 2, 1, 1, 1),   -- Arjun Desai:    Engineering / Senior SE (VideoProctoring=1)
+    (999992, 999992, 2, 3, 0, 1, 1),   -- Lisa Chen:      Sales / Sales Executive
+    (999991, 999991, 1, 1, 0, 1, 1),   -- Omar Hassan:    Engineering / Software Engineer
+    (999990, 999990, 3, 4, 0, 1, 1),   -- Anna Kowalski:  Marketing / Marketing Manager
+    (999989, 999989, 1, 2, 0, 1, 1),   -- Ravi Kumar:     Engineering / Senior Software Engineer
+    (999988, 999988, 2, 3, 0, 1, 1),   -- Emily Watson:   Sales / Sales Executive
+    (999987, 999987, 1, 1, 1, 1, 1),   -- Daniel Lee:     Engineering / Software Engineer (VideoProctoring=1)
+    (999986, 999986, 4, 5, 0, 1, 1),   -- Sofia Martinez: HR / HR Specialist
+    (999985, 999985, 3, 4, 0, 1, 1),   -- James Taylor:   Marketing / Marketing Manager
+    (999984, 999984, 1, 2, 0, 1, 1);   -- Aisha Khan:     Engineering / Senior Software Engineer
+
+SET IDENTITY_INSERT TestInvitationSettings OFF;
+PRINT 'TestInvitationSettings created successfully';
+GO
+
+-- ============================================
+-- VERIFICATION
+-- ============================================
 PRINT 'DATABASE SEEDING COMPLETE!';
-PRINT '============================================';
-PRINT '';
-
-PRINT 'Users created:';
-SELECT UserId, Email, FirstName + ' ' + LastName AS Name, AccountType
-FROM UserMaster
-WHERE UserId IN (999999, 999998, 999997);
-
-PRINT '';
-PRINT 'Tests created:';
-SELECT TestId, TestName, Duration, AvgTestTime
-FROM CustTest
-WHERE TestId BETWEEN 999995 AND 999999;
-
-PRINT '';
-PRINT 'Candidate results summary:';
-SELECT
-    COUNT(*) AS TotalResults,
-    SUM(CASE WHEN TestStatus = 'Complete' THEN 1 ELSE 0 END) AS Completed,
-    SUM(CASE WHEN TestStatus = 'Incomplete' AND MFRTestStatus = 8 THEN 1 ELSE 0 END) AS TestLeft,
-    SUM(CASE WHEN TestStatus = 'Terminated' THEN 1 ELSE 0 END) AS Terminated,
-    SUM(CASE WHEN TestStatus = 'Incomplete' AND MFRTestStatus = 0 THEN 1 ELSE 0 END) AS Suspended
-FROM CandidateTest
-WHERE CandidateTestID BETWEEN 999950 AND 999999;
-
-PRINT '';
-PRINT '============================================';
-PRINT 'LOGIN CREDENTIALS (for JWT authentication):';
-PRINT '============================================';
-PRINT 'User 1 (Owner): test@example.com / Test@123';
-PRINT 'User 2 (Talent Admin): admin@example.com / Test@123';
-PRINT 'User 3 (Regular): user@example.com / Test@123';
-PRINT '';
-PRINT 'All users have AccountType set.';
-PRINT 'Use admin@example.com to test Department/JobRole filters (AccountType=2)';
-PRINT '============================================';
+SELECT COUNT(*) AS TotalResults FROM CandidateTest WHERE CandidateTestID BETWEEN 999984 AND 999999;
+SELECT UserId, Email, AccountType FROM UserMaster WHERE UserId IN (999999, 999998, 999997);
 GO

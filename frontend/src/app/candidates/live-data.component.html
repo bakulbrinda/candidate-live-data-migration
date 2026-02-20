@@ -1,0 +1,474 @@
+<div class="app-layout">
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-text">iMocha</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10l7-7 7 7M5 8v8a1 1 0 001 1h3v-4h2v4h3a1 1 0 001-1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Tests</span>
+      </a>
+      <a class="nav-item active">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 15V7M8 15V5M12 15V9M16 15V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Reports</span>
+      </a>
+      <a class="nav-item" href="http://localhost:4201/dashboard">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="10" width="4" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="6" width="4" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="3" width="4" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>AI Interview</span>
+      </a>
+      <a class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.3L10 14.5 5.1 17l.9-5.3-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>AI Skills Match</span>
+      </a>
+      <a class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="5" cy="10" r="1.5" fill="currentColor"/><circle cx="15" cy="10" r="1.5" fill="currentColor"/></svg>
+        <span>More</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <!-- spacer -->
+      </div>
+      <div class="top-bar-right">
+        <!-- Gear / Settings icon -->
+        <span class="icon-btn-wrap">
+          <button class="icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <span class="icon-tooltip">Settings</span>
+        </span>
+        <!-- Light bulb / Academy icon -->
+        <span class="icon-btn-wrap">
+          <button class="icon-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2a5 5 0 00-3 9v1.5a1 1 0 001 1h4a1 1 0 001-1V11a5 5 0 00-3-9z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M8 15.5h4M8.5 17h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M10 6v2.5M10 8.5l1.5 1.5M10 8.5l-1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="icon-tooltip">iMocha Skills Assessment Academy</span>
+        </span>
+        <!-- User avatar dropdown -->
+        <div class="avatar-wrap">
+          <div class="user-avatar" (click)="showProfileMenu = !showProfileMenu">
+            {{ userInitials }}
+          </div>
+          <div class="profile-dropdown" *ngIf="showProfileMenu">
+            <button class="profile-dropdown-item" (click)="logout()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 14H3a1 1 0 01-1-1V3a1 1 0 011-1h3M11 11l3-3-3-3M5.5 8H14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Logout
+            </button>
+            <button class="profile-dropdown-item" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM3 14c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8l2 2 2-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Switch User
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+      <span class="breadcrumb-link">Candidate</span>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">Live Data</span>
+      <span class="breadcrumb-meta">- {{ getAppearedOnLabel() }}</span>
+    </div>
+
+    <!-- Toolbar: Search + Pagination -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M7 12A5 5 0 107 2a5 5 0 000 10zM14 14l-3.5-3.5" stroke="#6985A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search by name or email"
+            [(ngModel)]="search"
+            (ngModelChange)="onSearchChange()"
+            (keydown)="onSearchKeydown($event)"
+          />
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <span class="pagination-info" *ngIf="totalRecords > 0">
+          {{ displayRangeStart }}-{{ displayRangeEnd }} of {{ totalRecords }}
+        </span>
+        <button class="page-arrow" [disabled]="isFirstPage" (click)="onPageChange(-1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="page-arrow" [disabled]="isLastPage" (click)="onPageChange(1)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="btn-filter-toggle" [class.active]="showFilters" (click)="toggleFilters()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M2 3h14M5 9h8M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Layout: Table + Filter Panel -->
+    <div class="flex-wrapper">
+      <!-- Data Table Area -->
+      <div class="auto-width-wrapper" [class.expanded]="!showFilters">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-candidate">Candidate Name &amp; Email</th>
+                <th class="col-dept" *ngIf="accountType === 2">Competency</th>
+                <th class="col-jobrole" *ngIf="accountType === 2">Job Role</th>
+                <th class="col-score">Score</th>
+                <th class="col-date sortable" (click)="onSort('0')">
+                  Appeared On
+                  <span class="sort-arrow" *ngIf="sortColumn === '0'">
+                    {{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}
+                  </span>
+                </th>
+                <th class="col-test">Test</th>
+                <th class="col-flags">
+                  <div class="flag-header-icons">
+                    <!-- Time Flag icon with tooltip -->
+                    <span class="flag-header-icon">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M9 5v4.5l3 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                      <div class="flag-tooltip">
+                        <div class="flag-tooltip-title">Time Flag</div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-green" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                          <span class="tt-label tt-green">Early Finishers</span>
+                        </div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-gray" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                          <span class="tt-label">Late Finishers</span>
+                        </div>
+                      </div>
+                    </span>
+                    <!-- Window Violations icon with tooltip -->
+                    <span class="flag-header-icon">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="3" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M2 6h14" stroke="currentColor" stroke-width="1.3"/>
+                      </svg>
+                      <div class="flag-tooltip">
+                        <div class="flag-tooltip-title">Window violations</div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-red" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2h8l-1 9H4L3 2z" fill="currentColor"/><path d="M3 2h8" stroke="currentColor" stroke-width="1.2"/></svg>
+                          <span class="tt-label">window violations above 1 min</span>
+                        </div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-yellow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2h8l-1 9H4L3 2z" fill="currentColor"/><path d="M3 2h8" stroke="currentColor" stroke-width="1.2"/></svg>
+                          <span class="tt-label">window violations up to 1 min</span>
+                        </div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-green" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2h8l-1 9H4L3 2z" fill="currentColor"/><path d="M3 2h8" stroke="currentColor" stroke-width="1.2"/></svg>
+                          <span class="tt-label">window violations up to 10 sec</span>
+                        </div>
+                      </div>
+                    </span>
+                    <!-- Image Violations icon with tooltip -->
+                    <span class="flag-header-icon">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M2 4h3l1-2h6l1 2h3v10H2V4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        <circle cx="9" cy="9.5" r="3" stroke="currentColor" stroke-width="1.3"/>
+                      </svg>
+                      <div class="flag-tooltip">
+                        <div class="flag-tooltip-title">Image violations</div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-red" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h2l1-1.5h4l1 1.5h2v8H2V3z" fill="currentColor"/></svg>
+                          <span class="tt-label">5+ consecutive image violations warnings</span>
+                        </div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-yellow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h2l1-1.5h4l1 1.5h2v8H2V3z" fill="currentColor"/></svg>
+                          <span class="tt-label">3 to 5 consecutive image violation warnings</span>
+                        </div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-green" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h2l1-1.5h4l1 1.5h2v8H2V3z" fill="currentColor"/></svg>
+                          <span class="tt-label">0 to 2 consecutive image violation warnings</span>
+                        </div>
+                      </div>
+                    </span>
+                    <!-- Reattempt icon with tooltip -->
+                    <span class="flag-header-icon">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 9a6 6 0 0111-3.2M15 9a6 6 0 01-11 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M13.5 3v3h-3M4.5 15v-3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <div class="flag-tooltip">
+                        <div class="flag-tooltip-title">Reattempt allowed</div>
+                        <div class="flag-tooltip-row">
+                          <svg class="tt-icon tt-blue" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7a4.5 4.5 0 018.5-2M11.5 7a4.5 4.5 0 01-8.5 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M10.5 2.5v2.5h-2.5M3.5 11.5V9H6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          <span class="tt-label">candidate allowed to reattempt test</span>
+                        </div>
+                      </div>
+                    </span>
+                  </div>
+                </th>
+                <th class="col-status">Candidate Status</th>
+                <th class="col-action">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="loading">
+                <td [attr.colspan]="accountType === 2 ? 9 : 7" class="loading-cell">
+                  <div class="loading-spinner"></div>
+                  Loading...
+                </td>
+              </tr>
+              <tr *ngIf="!loading && reports.length === 0">
+                <td [attr.colspan]="accountType === 2 ? 9 : 7" class="empty-cell">
+                  No records found
+                </td>
+              </tr>
+              <tr *ngFor="let r of reports" [class.unread]="r.isRead === 0">
+                <!-- Candidate Name & Email + Test Status Badge -->
+                <td class="col-candidate">
+                  <div class="candidate-name">{{ r.fullName }}</div>
+                  <div class="candidate-email">{{ r.emailId }}</div>
+                  <span class="test-status-badge" [ngClass]="getTestStatusClass(r.testStatus)">
+                    {{ r.testStatus }}
+                  </span>
+                </td>
+
+                <!-- Competency (AccountType 2 only) -->
+                <td class="col-dept" *ngIf="accountType === 2">
+                  <div class="dept-name">{{ getDeptName(r.departmentId) }}</div>
+                </td>
+
+                <!-- Job Role (AccountType 2 only) -->
+                <td class="col-jobrole" *ngIf="accountType === 2">
+                  <div class="jobrole-name">{{ getJobRoleName(r.jobRoleId) }}</div>
+                </td>
+
+                <!-- Score: 9/75(12%) + Performance Category -->
+                <td class="col-score">
+                  <div class="score-line">
+                    <span class="score-absolute">{{ r.candidateScore }}/{{ r.testScore }}</span><span class="score-pct">({{ r.percentage }}%)</span>
+                  </div>
+                  <div
+                    class="performance-label"
+                    *ngIf="r.performanceCategories"
+                    [style.color]="'#' + r.performanceCategories.color"
+                  >
+                    {{ r.performanceCategories.name }}
+                  </div>
+                </td>
+
+                <!-- Appeared On: 06-Feb-2026 / 01:31 PM -->
+                <td class="col-date">
+                  <div class="date-line1">{{ formatDateLine1(r.appearedOn) }}</div>
+                  <div class="date-line2">{{ formatDateLine2(r.appearedOn) }}</div>
+                </td>
+
+                <!-- Test Name -->
+                <td class="col-test">
+                  <div class="test-name">{{ r.testName }}</div>
+                </td>
+
+                <!-- Flag Icons -->
+                <td class="col-flags">
+                  <div class="flag-row-icons">
+                    <!-- Time Flag (clock) -->
+                    <span
+                      *ngIf="isCompletionTimeFlagEnabled && (r.finisherFlag === 0 || r.finisherFlag === 1)"
+                      class="flag-row-icon"
+                      [class.fri-green]="r.finisherFlag === 0"
+                      [class.fri-gray]="r.finisherFlag === 1"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M9 5v4.5l3 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+
+                    <!-- Window Violation (monitor) -->
+                    <span
+                      *ngIf="isWindowsViolationEnabled && r.wv > 0"
+                      class="flag-row-icon"
+                      [class.fri-red]="r.tv > 60"
+                      [class.fri-yellow]="r.tv > 10 && r.tv <= 60"
+                      [class.fri-green]="r.tv <= 10"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="3" width="14" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M2 6h14" stroke="currentColor" stroke-width="1.3"/>
+                      </svg>
+                    </span>
+
+                    <!-- Image Proctoring (camera) -->
+                    <span
+                      *ngIf="r.imageProctoring === 1 && r.violatedProctoringImages > 0"
+                      class="flag-row-icon"
+                      [class.fri-red]="r.imageProctoringColorFlag === 'Red'"
+                      [class.fri-yellow]="r.imageProctoringColorFlag === 'Yellow'"
+                      [class.fri-green]="r.imageProctoringColorFlag === 'Green'"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M2 4h3l1-2h6l1 2h3v10H2V4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        <circle cx="9" cy="9.5" r="3" stroke="currentColor" stroke-width="1.3"/>
+                      </svg>
+                    </span>
+
+                    <!-- Reattempt (refresh arrows) -->
+                    <span
+                      *ngIf="r.isReattemptAllowed > 0"
+                      class="flag-row-icon fri-blue"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 9a6 6 0 0111-3.2M15 9a6 6 0 01-11 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M13.5 3v3h-3M4.5 15v-3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </div>
+                </td>
+
+                <!-- Candidate Status (Dropdown) -->
+                <td class="col-status">
+                  <select class="status-dropdown" [(ngModel)]="r.candidateStatusId">
+                    <option [ngValue]="0">Not Assigned</option>
+                    <option *ngFor="let s of statuses" [ngValue]="s.candidateStatusId">{{ s.candidateStatus }}</option>
+                  </select>
+                </td>
+
+                <!-- Action: Chart Icon + View Report -->
+                <td class="col-action">
+                  <div class="action-cell">
+                    <button class="btn-chart" *ngIf="hasReport(r)" title="View Report">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="10" width="3" height="6" rx="0.5" fill="currentColor"/>
+                        <rect x="7.5" y="6" width="3" height="10" rx="0.5" fill="currentColor"/>
+                        <rect x="13" y="2" width="3" height="14" rx="0.5" fill="currentColor"/>
+                      </svg>
+                    </button>
+                    <a class="view-report-link" *ngIf="hasReport(r)">View Report</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filter Panel (Right Side) -->
+      <div class="fix-width-wrapper-320" *ngIf="showFilters">
+        <div class="filter-header">
+          <h3>Filters</h3>
+          <button class="btn-clear" (click)="clearFilters()">Clear All</button>
+        </div>
+
+        <!-- Test Dropdown -->
+        <div class="filter-group">
+          <label>Test</label>
+          <select [(ngModel)]="testId">
+            <option [ngValue]="-1">All Tests</option>
+            <option *ngFor="let test of tests" [ngValue]="test.testId">{{ test.testName }}</option>
+          </select>
+        </div>
+
+        <!-- Appeared On -->
+        <div class="filter-group">
+          <label>Appeared On</label>
+          <select [(ngModel)]="appearedOn" (ngModelChange)="onAppearedOnChange()">
+            <option [ngValue]="7">Last 7 days</option>
+            <option [ngValue]="30">Last 30 days</option>
+            <option [ngValue]="90">Last 90 days</option>
+            <option [ngValue]="-1">Custom</option>
+          </select>
+        </div>
+
+        <!-- Custom Date Range -->
+        <div class="filter-group date-range" *ngIf="appearedOn === -1">
+          <div class="date-field">
+            <label>Start Date</label>
+            <input type="date" [(ngModel)]="startDate" />
+          </div>
+          <div class="date-field">
+            <label>End Date</label>
+            <input type="date" [(ngModel)]="endDate" />
+          </div>
+        </div>
+
+        <!-- Test Status -->
+        <div class="filter-group">
+          <label>Test Status</label>
+          <select [(ngModel)]="testStatus">
+            <option value="Test Status (All)">All</option>
+            <option value="Completed">Completed</option>
+            <option value="Test Left">Test Left</option>
+            <option value="Terminated">Terminated</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+
+        <!-- Candidate Status -->
+        <div class="filter-group">
+          <label>Candidate Status</label>
+          <select [(ngModel)]="candidateStatus">
+            <option [ngValue]="-1">All</option>
+            <option [ngValue]="0">Not Assigned</option>
+            <option *ngFor="let s of statuses" [ngValue]="s.candidateStatusId">{{ s.candidateStatus }}</option>
+          </select>
+        </div>
+
+        <!-- Completion Time Flags -->
+        <div class="filter-group" *ngIf="testId !== -1 && isCompletionTimeFlagEnabled">
+          <label>Completion Time Flags</label>
+          <select [(ngModel)]="timeFlag">
+            <option [ngValue]="-1">All</option>
+            <option [ngValue]="0">Early Finishers</option>
+            <option [ngValue]="1">Late Finishers</option>
+          </select>
+        </div>
+
+        <!-- Department (AccountType 2 only) -->
+        <div class="filter-group" *ngIf="accountType === 2">
+          <label>Competency</label>
+          <select [(ngModel)]="departmentId">
+            <option [ngValue]="-1">All Competencies</option>
+            <option *ngFor="let dept of departments" [ngValue]="dept.departmentId">{{ dept.departmentName }}</option>
+          </select>
+        </div>
+
+        <!-- Job Role (AccountType 2 only) -->
+        <div class="filter-group" *ngIf="accountType === 2">
+          <label>Job Role</label>
+          <select [(ngModel)]="jobRoleId">
+            <option [ngValue]="-1">All Job Roles</option>
+            <option *ngFor="let role of jobRoles" [ngValue]="role.jobRoleId">{{ role.jobRoleName }}</option>
+          </select>
+        </div>
+
+        <!-- Apply / Clear Buttons -->
+        <div class="filter-actions">
+          <button class="btn-apply" (click)="applyFilters()">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

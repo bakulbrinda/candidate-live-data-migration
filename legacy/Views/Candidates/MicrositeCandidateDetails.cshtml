@@ -1,0 +1,1414 @@
+﻿@model iMocha.Web.Models.MicrositeModel.MicrositeCandidateDetailsModel.MicrositeCandidateDetailsTabDataWrapperModel
+@using iMocha.Common
+@using iMocha.Web.Models.UserPermission
+@{
+    ViewBag.Title = iMocha.Common.General.TalentKeyWord + " Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .select2-dropdown + span {
+        width: 263px !important;
+    }
+
+    ul.InviteAccessTime li {
+        display: inline;
+        margin-right: 50px;
+    }
+    /*added by dinesh for datetimepicker*/
+    .bootstrap-datetimepicker-widget a[data-action] {
+        min-width: 70px !important;
+    }
+
+    .bootstrap-datetimepicker-widget button[data-action] {
+        min-width: 35px !important;
+    }
+
+    .bootstrap-datetimepicker-widget table td span {
+        line-height: 10px !important;
+        height: auto !important;
+    }
+
+    .tooltip {
+        pointer-events: none;
+    }
+
+    .dropdown-toggle::after {
+        border: 0px !important;
+    }
+    /*added by dinesh for datetimepicker*/
+</style>
+<div id="mainDiv"></div>
+<section class="push-body" style="padding: 0;">
+    <div class="widget pb-0">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget mb-0 breadcrumb-widget">
+                        <div class="container-fluid">
+                            <div class="row">
+
+                                <div class="col-md-12 mb-1 p-0">
+                                    <ul class="breadcrumb-list">
+                                        <li class="cursor-pointer">
+                                            <a href="/Candidates/LiveData">@(iMocha.Common.General.TalentKeyWord)</a>
+                                        </li>
+                                        <li class="cursor-pointer"><a href="/Candidates/MicrositeCandidateDetails">Microsite Registrations</a></li>
+                                        <li class="content-none"><a class="active">@(iMocha.Common.General.TalentKeyWord) Details</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="primary-tabs">
+                        <li><a class="active editTestTabs" id="CandidateDetails" href="/Candidates/MicrositeCandidateDetails">@(iMocha.Common.General.TalentKeyWord) Details</a></li>
+                        <li><a id="TestInvite" class="editTestTabs" href="/Candidates/MicrositeTestInvitations" data-toggle="tooltip" data-placement="top">Test Invitations</a></li>
+                        <li><a id="" class="editTestTabs" href="/Candidates/MicrositeTestReports">Test Reports</a></li>
+                        <li><a id="" class="editTestTabs" href="/Candidates/MicrositeInterviews">Interviews</a></li>
+                        <li><a id="" class="editTestTabs" href="/LOI">LOI</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <section class="" style="padding: 0;">
+        <div class="parent-wrapper">
+            <div class="container-fluid" style="padding: 0;">
+
+                <div class="col-md-12 mb-0-5 mt-0-5">
+
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="search-with-input-icon">
+                                <input id="schedule_interview_access" value="1" hidden="">
+                                <input class="select-common" id="searchValue" placeholder="@(iMocha.Common.General.TalentKeyWord) name or Email address" placeholter="@(iMocha.Common.General.TalentKeyWord) name or Email address">
+                                <a class="btn btn-primary-imocha" id="searchBoxBtn"><i class="icon-im-search"></i></a>
+                            </div>
+                            <button class="btn btn-secondary-imocha pull-left ml-1" disabled id="sendInviteButton" type="button" data-toggle="modal" data-target="#sendInviteModal" onclick="SendInvitationsInfoPopup()">Send Invite</button>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="pull-right pagination-short xs-mt-1">
+                                <form action="" method="post" class="pull-left">
+                                    <div class="pull-left mt-5px">
+                                        <input type="hidden" value="1131971" id="TestId" name="TestId">
+                                        <input type="hidden" value="" id="Testname" name="Testname">
+
+                                        <div class="dropdown-content" id="download-excel-dropdown">
+                                            <a id="downloadAsExcelTestLevel" class="cursor-pointer">
+                                                <span>Test Level</span>
+                                            </a>
+                                            <a id="downloadAsExcelSectionLevel" class="cursor-pointer">
+                                                <span>Section Level</span>
+                                            </a>
+                                        </div>
+
+
+                                    </div>
+                                </form>
+
+                                <span id="paginationData" class="mr-1 pull-left mt-5px">0-0 of 0 </span>
+
+                                <div class="pull-left">
+                                    <button id="movePreviousPage" disabled="disabled" class="pag-pre"><i class="icon-im-arrow-left"></i></button>
+                                    <button id="moveNextPage" disabled="disabled" class="pag-next"><i class="icon-im-arrow-right"></i></button>
+                                </div>
+                                <div class="pull-left" style="margin-left:305px;" id="filterToggle">
+                                    <a class="pt-0-5 float-left">
+                                        <i class="icon-im-filter font-size-20"></i>
+                                        <span class="listing-filter-active-aqua" style="top: -2px;right: 0px;"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-wrapper">
+                    <div class="auto-width-wrapper table-res-custom-flex">
+                        <div class="widget p-0 mb-0">
+                            <div style="display:block;max-height: calc(100vh - 213px); overflow: auto;">
+                                <table id="micrositeGridData" class="full-width reusable-table">
+                                    <thead class="headerReport" id="myHeader">
+
+                                        <tr>
+                                            <th class="" style="width:5%">
+                                                <input id="selectAllGridRecordForInvite" class="clickable-color select-all-reports" onclick="SelectOrUnselectAllRecordForInvite()" type="checkbox">
+                                            </th>
+
+                                            <th style=" min-width: 147px;">@(iMocha.Common.General.TalentKeyWord) Name &amp; Email</th>
+                                            <th style="width:10%">
+                                                <span>10TH%</span>
+
+                                            </th>
+                                            <th style="width:10%">12TH%</th>
+                                            <th>
+
+                                                <span>
+                                                    DIPLOMA
+                                                    AGGREGATE
+                                                </span>
+
+                                            </th>
+
+                                            <th style="min-width:140px;">
+                                                <span>
+                                                    bachelor
+
+                                                </span>
+                                                <p class="font-weight-600 font-size-12">
+                                                    COLLEGE
+
+                                                </p>
+                                                <p class="font-weight-600 font-size-12">DISCIPLINE</p>
+                                            </th>
+                                            <th style="min-width: 150px;">
+                                                <span>
+                                                    bachelor
+                                                </span>
+                                                <p class="font-weight-600 font-size-12">
+                                                    PERCENTAGE
+                                                </p>
+                                                <p class="font-weight-600 font-size-12">Active Backlogs</p>
+                                            </th>
+                                            <th style="min-width:160px;">@(iMocha.Common.General.TalentKeyWord) Status</th>
+                                            <th style="min-width:136px;">Actions</th>
+
+                                        </tr>
+
+
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fix-width-wrapper-320 d-filter mr-10px" id="filterwidth">
+                        <div class="widget mb-0 pr-0 p-15px">
+                            <div class="filter-block mb-1 pr-1" style="height: calc(100vh - 289px);">
+                                <div style="display:none">
+                                    <select id="testFilter" class="listing-layout-block-right-select select2-hidden-accessible" data-select2-id="testFilter" tabindex="-1" aria-hidden="true">
+                                        <option value="1131335" data-select2-id="3"></option>
+                                    </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="2" style="width: auto;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-testFilter-container"><span class="select2-selection__rendered" id="select2-testFilter-container" role="textbox" aria-readonly="true" title=""></span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                </div>
+
+
+                                <div class=" mb-1-5 justify-content-center">
+                                    <div class="row ">
+
+                                        <div class="col-md-12 mb-1-5">
+                                            <label>
+
+                                                <span id="secSpan_percent">10TH %</span>
+                                            </label>
+                                            <span><a style="cursor:pointer" onclick="resetSlider('tenth')" class="pull-right">Clear</a></span>
+                                            <div id="testScoreDiv_Percent" class="col-md-12 p-0">
+                                                <div class="d-flex mt-0 justify-content-center">
+                                                    <input id="tenthpercent" type="text" onchange="sliderTextChange('tenth')" onclick="sliderTextChange('tenth')" /><br />
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div>
+                                                    <div class="p-0 slider-range-text" id="tenth_end_percent" style="color: rgb(60, 60, 60);">0%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12 mb-1-5">
+                                            <label>
+                                                <span id="secSpan_percent">12TH %</span>
+                                            </label>
+                                            <span><a style="cursor:pointer" onclick="resetSlider('twelfth')" class="pull-right">Clear</a></span>
+                                            <div id="testScoreDiv_Percent" class="col-md-12 p-0">
+                                                <div class="d-flex mt-0 justify-content-center">
+                                                    <input id="twelfthpercent" type="text" onchange="sliderTextChange('twelfth')" onclick="sliderTextChange('twelfth')" /><br />
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div>
+                                                    <div class="p-0 slider-range-text" id="twelfth_end_percent" style="color: rgb(60, 60, 60);">0%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ">
+                                        <div class="col-md-12 mb-1-5">
+                                            <label>
+                                                <span id="">Diploma Percentage</span>
+                                            </label>
+                                            <span><a style="cursor:pointer" onclick="resetSlider('diploma')" class="pull-right">Clear</a></span>
+                                            <div id="" class="col-md-12 p-0">
+                                                <div class="d-flex mt-0 justify-content-center">
+                                                    <input id="diplomapercent" type="text" onchange="sliderTextChange('diploma')" onclick="sliderTextChange('diploma')" /><br />
+                                                </div>
+                                                <div class="d-flex">
+                                                    <div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div>
+                                                    <div class="p-0 slider-range-text" id="diploma_end_percent" style="color: rgb(60, 60, 60);">0%</div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                    <div class="row mb-1-5 justify-content-center">
+                                        <div class="col-md-12 mb-1">
+                                            <span><b>Bachelor Degree</b></span>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <select id="bachelorCampus" class="select-common cursor-pointer">
+                                                <option value="-1" selected="">Bachelor College</option>
+                                                @foreach (var campus in Model.CollegeFilterData)
+                                                {
+                                                    <option value="@campus.Item3">@campus.Item2</option>
+                                                }
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                            <div class="position-relative">
+                                                <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width:115px;">
+                                                <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-2" style="width:115px;">
+                                                <p id="" class="error-msg full-width float-left">This field is required.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-2" id="customDateRangeSelectionGroup" disabled="" style="display: none;">
+                                        <div class="position-relative">
+                                            <input placeholder="From" id="startDateSelection" autocomplete="off" class="float-left select-common" style="width: 115px; display: none;">
+                                            <input placeholder="To" id="endDateSelection" autocomplete="off" class="float-left select-common ml-2" style="width: 115px; display: none;">
+                                            <p id="" class="error-msg full-width float-left" style="display: none;">This field is required.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+
+                                        <select id="bachelorDiscipline" class="select-common select2-dropdown" style="cursor:pointer">
+                                            <option value="-1">Bachelor Discipline</option>
+                                            @foreach (var discipline in Model.DisciplineFilterData)
+                                            {
+                                                <option value="@discipline.Item3">@discipline.Item2</option>
+                                            }
+
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-1-5">
+                                    <div class="col-md-12">
+                                        <select id="bachelorsActiveBacklogs" class="select-common" style="cursor:pointer;">
+                                            <option value="-1">Bachelors- Active Backlogs</option>
+                                            @foreach (var backlog in Model.BackLogFilterData)
+                                            {
+                                                <option value="@backlog.Item3">@backlog.Item2</option>
+                                            }
+
+                                        </select>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="row ">
+                                    <div class="col-md-12 mb-1-5">
+                                        <label>
+                                            <span id="">Bachelor Percentage</span>
+                                        </label>
+                                        <span><a style="cursor:pointer" onclick="resetSlider('bachelor')" class="pull-right">Clear</a></span>
+                                        <div id="" class="col-md-12 p-0">
+                                            <div class="d-flex mt-0 justify-content-center">
+                                                <input id="bachelorpercent" type="text" onchange="sliderTextChange('bachelor')" onclick="sliderTextChange('bachelor')" /><br />
+                                            </div>
+                                            <div class="d-flex">
+                                                <div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div>
+                                                <div class="p-0 slider-range-text" id="bachelor_end_percent" style="color: rgb(60, 60, 60);">0%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-1">
+                                        <span><b>@(iMocha.Common.General.TalentKeyWord) Status</b></span>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <select id="candidateStatus" class="select-common cursor-pointer">
+                                            <option value="-1">Select @(iMocha.Common.General.TalentKeyWord) Status</option>
+                                            @foreach (var candidatestatus in Model.CandidateStatusData)
+                                            {
+                                                <option value="@candidatestatus.Key">@candidatestatus.Value</option>
+                                            }
+
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center">
+                                <button id="applyFilter" class="btn btn-primary-imocha">Apply</button>
+                                <button id="clearFilter" class="btn btn-secondary-imocha ml-1" data-toggle="modal" data-target="#resetModal">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--list start-->
+            </div>
+        </div>
+    </section>
+</section>
+
+<div class="modal" id="resetModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Clear All Filters</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4>Do you want to clear all filters?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="confirmResetFilters">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="sendInviteModal" role="dialog">
+    <div class="modal-dialog" style="max-width:865px;">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title w-100">
+                    Invite @(iMocha.Common.General.TalentKeyWord)<label id="lblSendInvitation" class="flying-message-invite"></label>
+                    <span id="MultipleMessageLabel" class="ml-4 invite-growl-msg error-msg pull-right"></span>
+                </h4>
+
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="row justify-content-center" id="invdiv">
+                    <div class="col-md-10">
+                        <label>
+                            <b> Selected Filters</b>
+                        </label>
+                    </div>
+                    <div class="col-md-10 mb-2 text-left" id="filterInfo">
+
+                    </div>
+
+                    <div class="col-md-10 mb-2">
+                        <label>
+                            <b> Select Campus Name</b>
+                        </label>
+                        <select id="campusListForInvitation" class=" select-common max-width-100">
+                            <option value="-1">Select Campus Name</option>
+                            @foreach (var campus in Model.CollegeFilterData)
+                            {
+                                <option value="@campus.Item3">@campus.Item2</option>
+                            }
+
+                        </select>
+                    </div>
+                    <div class="col-md-10 mb-2">
+                        <label>
+                            <b> Select Test</b>
+                        </label>
+                        <select id="testListForInvitation" class=" select-common max-width-100">
+                            <option value="-1">Select Test</option>
+                            @foreach (var testinfo in Model.TestsInfo)
+                            {
+                                <option data-duration="@testinfo.Item3" value="@testinfo.Item1">@testinfo.Item2</option>
+                            }
+
+                        </select>
+                    </div>
+                    <input type="file" id="ExcelFile" name="ExcelFile" style="display:none" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
+                    <div class="col-md-10 testTaken mb-2" style="display: none;">
+                        <div class="col-md-12 error-select-red" style="padding: 5px; box-shadow: 0 0 5px #ff8484;">
+                            <div class="appeared-already-for-test-block">
+                                <i class="fa fa-warning"></i>
+                                <h5 style="font-family:'PoppinsSemiBold';display:inline-block;">Invitation not sent to below @(iMocha.Common.General.TalentKeyWord)</h5>
+                                <div class="testTakenOuter" id="err-emails" style="display:none; word-break:break-all">
+                                    <h5>as they have invalid email addresses</h5>
+                                    <div class="errEmailsInner"></div>
+                                </div>
+                                <div class="testTakenOuter" id="taken-emails" style="display:none;">
+                                    <h5>as they have already appeared for the test</h5>
+                                    <div class="testTakenInner email-not-sent"></div>
+                                </div>
+                                <div class="testTakenOuter" id="already-invited-emails" style="display:none;">
+                                    <h5>as they have already invited using another link</h5>
+                                    <div class="AlreadyInvitedEmail"></div>
+                                </div>
+                                <div class="testTakenOuter" id="already-invited-candidates" style="display:none;">
+                                    <h5>
+                                        As they have been already invited using this link.<br><br>
+                                        Please select the check box if you wish to cancel the previous invitation and invite them again with the updated time and settings
+                                    </h5>
+                                    <div class="AlreadyInvitedCandidate">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-10 mb-2">
+                        <div class="col-md-12 p-0">
+                            <label><b class="tooltips" data-placement="top" data-toggle="tooltip" data-original-title="You can select the access time for the test link">Access Time</b></label>
+                            <div class="col-md-10 col-md-offset-1 margin-top-10" id="ristrictAccessTimeNote" style="display:none">
+                                <div class="setting-note">
+                                    Note: For invite via API, access time - Time Bound &amp; Slot wise will not be available <a href="https://help.imocha.io/why-time-bound-and-slot-wise-access-time-are-disabled-in-api-links " target="_blank">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="InviteAccessTime p-0">
+                                    <li>
+                                        <label class="tooltips cursorpoint daySelection" data-placement="top" data-toggle="tooltip" data-original-title="Test link can be accessed 7 days from date of invitation">
+                                            <input type="radio" accesstime-type="days" name="InvitationAccessTime" id="invitationAccessTimeDaysChk" checked>
+
+                                            <select id="invitationAccessTimeInDaysDropdown" class="reminders cursorpoint select-common d-inline mr-0-5 ml-0-5" style="width:60px;">
+
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                                <option value="6">6</option>
+                                                <option selected="" value="7">7</option>
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10</option>
+                                                <option value="11">11</option>
+                                                <option value="12">12</option>
+                                                <option value="13">13</option>
+                                                <option value="14">14</option>
+                                                <option value="15">15</option>
+                                                <option value="16">16</option>
+                                                <option value="17">17</option>
+                                                <option value="18">18</option>
+                                                <option value="19">19</option>
+                                                <option value="20">20</option>
+                                                <option value="21">21</option>
+                                                <option value="22">22</option>
+                                                <option value="23">23</option>
+                                                <option value="24">24</option>
+                                                <option value="25">25</option>
+                                                <option value="26">26</option>
+                                                <option value="27">27</option>
+                                                <option value="28">28</option>
+                                                <option value="29">29</option>
+                                                <option value="30">30</option>
+                                            </select>
+                                            <span>days</span>
+
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label id="timeboundlbl" class="tooltips cursorpoint" data-placement="top" data-toggle="tooltip" data-original-title="Test link can be accessed on the specified date and time only">
+                                            <input type="radio" accesstime-type="time" name="InvitationAccessTime" value="1">
+                                            Time Bound
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label id="timeslotlbl" class="tooltips cursorpoint" data-placement="top" data-toggle="tooltip" data-original-title="Test link can be accessed only during the specified time slot between the selected dates">
+                                            <input type="radio" accesstime-type="slot" name="InvitationAccessTime" value="2">
+                                            Slot Wise
+                                        </label>
+                                    </li>
+                                </ul>
+
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <select id="invitationTimeZone" class="time-zone select-common max-width-100">
+                                    <option value="0">Select Time Zone</option>
+                                    @{
+                                        foreach (TimeZoneInfo timeZone in iMocha.Common.IMTimeZone.GetTimeZone())
+                                        {
+                                            if (timeZone.Id == "India Standard Time")
+                                            {
+                                                <option value="@timeZone.Id" selected=""> @timeZone.DisplayName</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@timeZone.Id"> @timeZone.DisplayName</option>
+                                            }
+
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div id="timeBoundForInvitation" class="pl-0 pr-0" style="display:none">
+                            <div class="col-md-12 mb-1-5 mt-1 pl-0 pr-0">
+                                <input id="invitationTimeBoundDateFrom" style="max-width:130px;" autocomplete="off" class="access-date select-common float-left" type="text" placeholder="Date">
+                                <input id="invitationTimeBoundTimeFrom" autocomplete="off" style="max-width:90px;" class="invite-access-time select-common float-left ml-1" type="text" placeholder="Time">
+                                <span class="float-left ml-0-5 mr-0-5 mt-0-5">to</span>
+                                <input id="invitationTimeBoundDateTo" autocomplete="off" style="max-width:130px;" class="access-date select-common float-left" type="text" placeholder="Date">
+                                <input id="invitationTimeBoundTimeTo" autocomplete="off" style="max-width:90px;" class="invite-access-time select-common float-left ml-1" type="text" placeholder="Time">
+                            </div>
+                        </div>
+                        <div class="col-md-12 pl-0 pr-0 float-left mt-1" id="slotWiseForInvitation" style="display:none">
+                            <div class="col-md-6 float-left">
+                                <label class="col-md-12 pl-0">Date Slot</label>
+                                <input id="invitationSlotWiseDateFrom" autocomplete="off" style="max-width:130px;" class="access-date-slotwise select-common float-left" placeholder="Date" type="text" value="">
+                                <span class="float-left ml-0-5 mr-0-5 mt-0-5">to</span>
+                                <input id="invitationSlotWiseDateTo" autocomplete="off" style="max-width:130px;" class=" access-date-slotwise select-common float-left" placeholder="Date" type="text" value="">
+                            </div>
+                            <div class="col-md-5 float-left">
+                                <label class="col-md-12 pl-0">Time Slot</label>
+                                <input id="invitationSlotWiseTimeFrom" autocomplete="off" style="max-width:90px;" class="access-time-slotwise select-common float-left" placeholder="Time" type="text" value="">
+                                <span class="float-left ml-0-5 mr-0-5 mt-0-5">to</span>
+                                <input id="invitationSlotWiseTimeTo" autocomplete="off" style="max-width:90px;" class=" access-time-slotwise select-common float-left" placeholder="Time" type="text" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-10 mb-2">
+                        <div class="col-md-12 p-0">
+                            <label class="mr-1"><b>Auto follow-up with @(iMocha.Common.General.TalentKeyWord)</b></label>
+                            <select id="invitationFollowupDays" class="reminders select-common d-inline mr-0-5" style="width:70px;">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option selected="" value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                            Auto reminders within an interval of
+                            <select id="invitationReminderDays" class="reminders select-common d-inline mr-0-5 ml-0-5" style="width:70px;">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option selected="" value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                            </select>
+                            <span>days</span>
+                        </div>
+                    </div>
+                    <div class="col-md-10 mb-0-5">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label> <b class="tooltips" data-placement="top" data-toggle="tooltip" data-original-title="Our AI based intelligence captures random images of the candidate during the test to detect any suspicious activities">Proctoring&nbsp;&nbsp;</b></label>
+                                <label class="chkImageProctoring cursorpoint" style="font-size:12px">Runs on</label>
+                                <img src="/Content/images/Browser_Logo/chrome_logo.png" style="height:25px;" class="browsers">
+                                <img src="/Content/images/Browser_Logo/firefox_logo.png" style="height:25px;" class="browsers">
+                                <span><small>(webcam is mandatory)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-10 mb-2">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <input class="chkProctoring cursorpoint" name="InvitationProctoringType" type="radio" checked data-proctoring-type="0"> <label class="font-size-13">No Proctoring</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input class="chkProctoring cursorpoint" name="InvitationProctoringType" type="radio" data-proctoring-type="1"> <label class="font-size-13" data-proctoring-type="image" data-placement="top" data-toggle="" data-original-title="Contact support@imocha.io to enable this feature">Image Proctoring</label>
+                            </div>
+
+                        </div>
+                        <div class="row mt-0-5">
+                            <div class="col-md-12">
+                                <div class="note-dark-blue" id="ImageProctoringMessage" style="display:none"><b>Image Proctoring:</b> Our AI based intelligence captures random images during the test within an interval of 20 to 40 seconds to detect any suspicious activities. Image proctoring detects violations such as multiple faces, no face and unrecognized face.</div>
+                                <div class="note-dark-blue" id="VideoProctoringMessage" style="display:none"><i class="fa fa-warning"></i> <b>Video Proctoring:</b> Live video streaming of the @(iMocha.Common.General.TalentKeyWord) requires good internet speed. If you know the @(iMocha.Common.General.TalentKeyWord.ToLower()) may not have high internet bandwidth, please switch to image proctoring.</div>
+                                <div class="note-dark-blue" id="imageProcMessage" style="display:none"><i class="fa fa-warning" style="color:#ff7600;"></i> We recommend not to disable image proctoring as it has been configured as the master settings.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-10 mb-1-5">
+                        <label><b>On report generation, send email to stakeholders</b></label>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <textarea id="stakeholderEmailidsForReport" placeholder="Enter multiple email address(es)" class="full-width select-common max-width-100 textarea-common" style="min-height:40px !important;">@UserSession.LoginEmailId</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-10 mb-1-5">
+                        <div class="pull-right">
+                            <span id="invitationStatus" class="invite-growl-msg invite-err-msg color-red ff-PoppinsSemiBold" style="margin-right: 10px; text-align: right;"></span>
+                            <button id="btnSend" class="btn btn-primary-imocha" onclick="SendInvitationAction()">Send Invitations</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal footer -->
+        </div>
+    </div>
+</div>
+
+<div aria-hidden="true" aria-labelledby="myModalLabel" role="dialog" tabindex="-1" id="nonVerifyUser" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="create-test" class="form-horizontal" role="form" action="/MyTests/Create" method="post">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Reports</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group aligncenter">
+                        <p>
+                            Your Email Address verification is pending.
+                            <br />
+                            Please verify your Email Address to see reports.
+                            <br />
+                            Please <a class="link pointer" id="lnkSend" onclick="SendVerificationLnk();">click here</a> to receive your Email Address verification mail again.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="form-group">
+                        <input class="btn btn-primary-imocha" type="button" id="btnOk" value="Ok" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/app/filtertoggle.js"></script>
+<script>
+    var page = 1;
+    var start = 0;
+    var totalLength = 0;
+    var selectedRecordForInvitation_List = "";
+    $('#lnkDashboard > a').removeClass('active');
+    $('#lnkCandidates > a').addClass('active');
+    $('#lnkMyTests > a').removeClass('active');
+    $('#lnkMochaLive > a').removeClass('active');
+    $('#lnkReadyToUseTest > a').removeClass('active');
+    $('#lnkMyQuestions > a').removeClass('active');
+    $('#lnkAnalytics > a').removeClass('active');
+    $(function () {
+        $("#bachelorDiscipline").select2({
+        });
+
+        $("#tenthpercent").slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+        $("#twelfthpercent").slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+        $("#diplomapercent").slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+        $("#bachelorpercent").slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+
+        $("#invitationTimeBoundDateFrom").datetimepicker({
+            useCurrent: false,
+            format: 'DD-MMM-YYYY',
+            minDate: moment().millisecond(0).second(0).minute(0).hour(0)
+        });
+        $("#invitationTimeBoundDateTo").datetimepicker({
+            useCurrent: false,
+            format: 'DD-MMM-YYYY',
+            minDate: moment().millisecond(0).second(0).minute(0).hour(0)
+        });
+        $("#invitationSlotWiseDateFrom").datetimepicker({
+            useCurrent: false,
+            format: 'DD-MMM-YYYY',
+            minDate: moment().millisecond(0).second(0).minute(0).hour(0)
+        });
+        $("#invitationSlotWiseDateTo").datetimepicker({
+            useCurrent: false,
+            format: 'DD-MMM-YYYY',
+            minDate: moment().millisecond(0).second(0).minute(0).hour(0)
+        });
+        $("#invitationTimeBoundDateFrom").on("dp.change", function (e) {
+            $('#invitationTimeBoundDateTo').data("DateTimePicker").minDate(e.date);
+
+        });
+        $("#invitationTimeBoundDateTo").on("dp.change", function (e) {
+            $('#invitationTimeBoundDateFrom').data("DateTimePicker").maxDate(e.date);
+
+        });
+        $("#invitationSlotWiseDateFrom").on("dp.change", function (e) {
+            $('#invitationSlotWiseDateTo').data("DateTimePicker").minDate(e.date);
+
+        });
+        $("#invitationSlotWiseDateTo").on("dp.change", function (e) {
+            $('#invitationSlotWiseDateFrom').data("DateTimePicker").maxDate(e.date);
+
+        });
+        $("#invitationSlotWiseTimeFrom").datetimepicker({
+            useCurrent: false,
+            format: 'LT'
+        });
+
+        $("#invitationSlotWiseTimeTo").datetimepicker({
+            useCurrent: false,
+            format: 'LT'
+        });
+        $("#invitationTimeBoundTimeFrom").datetimepicker({
+            useCurrent: false,
+            format: 'LT'
+        });
+
+        $("#invitationTimeBoundTimeTo").datetimepicker({
+            useCurrent: false,
+            format: 'LT'
+        });
+        $('#movePreviousPage').on("click", function () {
+            if (page == 1) {
+                return;
+            }
+            page = page - 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 10) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadMicrositeCandidateDetails();
+
+        });
+        $('#moveNextPage').on("click", function () {
+
+            if ((totalLength - start) <= 50) {
+                return;
+            }
+            page = page + 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 50) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadMicrositeCandidateDetails();
+
+        });
+        $('#applyFilter').on("click", function () {
+            page = 1;
+            start = 0;
+            LoadMicrositeCandidateDetails();
+        });
+        $("#searchBoxBtn").click(function () {
+            page = 1;
+            start = 0;
+            LoadMicrositeCandidateDetails();
+
+        });
+        $("#confirmResetFilters").click(function () {
+            $("#searchValue").val('');
+            resetSlider('tenth');
+            resetSlider('twelfth');
+            resetSlider('diploma');
+            $("#bachelorCampus").val('-1');
+            $("#bachelorDiscipline").val(-1);
+            $('#bachelorDiscipline').trigger('change');
+            $("#bachelorsActiveBacklogs").val('-1');
+            $("#candidateStatus").val(-1);
+
+            resetSlider('bachelor');
+            page = 1;
+            start = 0;
+            LoadMicrositeCandidateDetails();
+            $(this).attr("data-dismiss", "modal");
+
+        });
+
+        $('#searchValue').keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                page = 1;
+                start = 0;
+                LoadMicrositeCandidateDetails();
+                return false;
+            }
+            if (String.fromCharCode(event.keyCode).match(/^[a-zA-Z0-9@@.]/g)) return true;
+            var unicode = event.charCode ? event.charCode : event.keyCode;
+            var searchvaluelength = $('#searchValue').val().length;
+            var searchvalue = $('#searchValue').val();
+            if (searchvaluelength == 0) {
+                if ((unicode == 8) || (unicode == 9)) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+            else if (searchvaluelength > 0) {
+                if (searchvalue[searchvaluelength - 1] == ' ') {
+                    if ((unicode == 8) || (unicode == 9)) {
+                        return true;
+                    }
+                    else {
+                        return false;
+                    }
+                }
+
+
+            }
+        });
+
+        $("input[name=InvitationAccessTime]:radio").on("change", function () {
+            var accesstimetype = $(this).attr('accesstime-type');
+            if (accesstimetype == "days") {
+
+                $('#timeBoundForInvitation').css('display', 'none');
+                $('#slotWiseForInvitation').css('display', 'none');
+            }
+            else if (accesstimetype == "time") {
+
+                $('#timeBoundForInvitation').css('display', 'block');
+                $('#slotWiseForInvitation').css('display', 'none');
+            }
+            else if (accesstimetype == "slot") {
+
+                $('#timeBoundForInvitation').css('display', 'none');
+                $('#slotWiseForInvitation').css('display', 'block');
+            }
+
+
+        });
+
+        LoadMicrositeCandidateDetails();
+
+    });
+
+    function LoadMicrositeCandidateDetails() {
+        toastr.remove();
+        toastr.info('Loading...');
+        var CandidiatesDetailsByFilterModel = {};
+        CandidiatesDetailsByFilterModel.PageSize = 50;
+        CandidiatesDetailsByFilterModel.OffSet = start;
+        CandidiatesDetailsByFilterModel.SearchValue = $("#searchValue").val();
+        var MicrositeFilterData = [{ id: 1, TenthPercentage: $("#tenthpercent").val(), TwelfthPercentage: $("#twelfthpercent").val(), DiplomaPercentage: $("#diplomapercent").val(), BachelorCampus: $("#bachelorCampus").val(), BachelorDiscipline: $("#bachelorDiscipline").val(), BachelorActiveBacklog: $("#bachelorsActiveBacklogs").val(), BachelorPercentage: $("#bachelorpercent").val(), CandidateStatus: $("#candidateStatus").val() }];
+        CandidiatesDetailsByFilterModel.MicrositeCandidateDetails = MicrositeFilterData;
+        $.ajax({
+            type: "POST",
+            url: "/Candidates/GetMicrositeCandidateDetails",
+            data: JSON.stringify(CandidiatesDetailsByFilterModel),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+
+            success: function (data) {
+                var rowcount = 0;
+                var griddata = '';
+                var isSelectAllCheckBoxEnabled = "0";
+                $('#micrositeGridData tbody').html('');
+                if (data.TotalRecords > 0) {
+                    totalLength = data.TotalRecords;
+                    data.MicrositeCandidateDetails.forEach(function (val) {
+                        rowcount = rowcount + 1;
+                        var rowdata = '<tr>';
+                        var selectSingleRowForInvite = '';
+                        if (val.CandidateStatus == "Registration Completed") {
+                            selectSingleRowForInvite = '<td><input name="RecordSelectionForInvite" data-label-emailid=' + val.CandidateEmail + ' data-label-micrositeId=' + val.MicrositeListId + ' id="singleRecordSelectionForInvite-' + val.MicrositeListId + '" type="checkbox" class="select-report" onclick="SelectOrUnselectRecordForInvite(this)"></td>';
+                            isSelectAllCheckBoxEnabled = "1";
+                        }
+                        else {
+                            selectSingleRowForInvite = '<td><input disabled name="RecordSelectionForInvite" data-label-emailid=' + val.CandidateEmail + ' data-label-micrositeId=' + val.MicrositeListId + ' id="singleRecordSelectionForInvite-' + val.MicrositeListId + '" type="checkbox" class="select-report" onclick="SelectOrUnselectRecordForInvite(this)"></td>';
+
+                        }
+                        var candidatenameAndEmail = '<td><h5 class="font-weight-600 mb-5px grid-candidate-name">' + val.CandidateName + '</h5 ><p><small class="grid-candidate-email word-break-break-word">' + val.CandidateEmail + '</small></p></td>';
+                        var tenthpercentage = '';
+                        if (val.TenthPercentage == -1) {
+                            tenthpercentage = '<td>-</td>';
+                        }
+                        else {
+                            tenthpercentage = '<td><span>' + val.TenthPercentage + '%</span></td>';
+                        }
+                        var twelfthpercentage = '';
+                        if (val.TwelfthPercentage == -1) {
+                            twelfthpercentage = '<td>-</td>';
+                        }
+                        else {
+                            twelfthpercentage = '<td><span class="ff-PoppinsRegular">' + val.TwelfthPercentage + '%</span></td>';
+                        }
+                        var diplomapercentage = '';
+                        if (val.DiplomaPercentage == -1) {
+                            diplomapercentage = '<td>-</td>';
+                        }
+                        else {
+                            diplomapercentage = '<td class="grid-date-time"><span class="ff-PoppinsRegular">' + val.DiplomaPercentage + '%</span></td>';
+                        }
+
+                        var bachelorCampusAndDiscipline = '<td class="word-break-break-word">' + val.BachelorCampus + '<br/>' + val.BachelorDiscipline + '</td>';
+                        var bachelorPercentageAndBacklog = '';
+                        if (val.BachelorPercentage == -1) {
+                            bachelorPercentageAndBacklog = '<td class="word-break-break-word">-<br/>' + val.BachelorActiveBacklog + '</td>';
+                        }
+                        else {
+                            bachelorPercentageAndBacklog = '<td class="word-break-break-word">' + val.BachelorPercentage + '%<br/>' + val.BachelorActiveBacklog + '</td>';
+                        }
+
+                        var candidateStatus = '<td class="word-break-break-word">' + val.CandidateStatus + '</td>';
+                                            
+                        var testReport="";
+
+                        if (val.EvaluateReportManually == 1) {
+
+                            if (val.ReportReviewStatus == 3) {
+                                switch (val.ReportStatus) {
+                                    case 6:
+                                        testReport = '<a class=\"noRprtBtn\">In Progress</a>';
+                                        break;
+                                    case 8:
+
+                                        if ('@UserPermissionSessionModel.VIEW_REPORT' == 'True') {
+                                            testReport = '<a data-toggle="tooltip" data-placement="top"  data-original-title="View Test Report" onclick="IsVerify(event, ' + val.TestInvitationId + ')" href="/Report/Candidate/' + val.TestInvitationId + '" target="_blank" class="live-data-clickable-color rprtHr"><i class="im-icon fa fa-bar-chart-o"></i></a>';
+
+
+                                        } else {
+                                            testReport = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><i class=\"im-icon fa fa-bar-chart-o\"></i></span>';
+                                        }
+                                        break;
+                                    default:
+                                        testReport = '<a class=\"noRprtBtn\">No Report</a>'
+                                }
+                            } else {
+                                testReport = val.ReportReviewStatus == 0 ? '<a class=\"noRprtBtn\">Reviewer Not Assigned</a>' : '<a class=\"noRprtBtn\">Pending For Review</a>';
+                            }
+
+                        } else {
+
+                            switch (val.ReportStatus){
+                                case 6:
+                                    testReport = '<a class=\"noRprtBtn\">In Progress</a>';
+                                    break;
+                                case 8:
+                                    if('@UserPermissionSessionModel.VIEW_REPORT'=='True'){
+                                        testReport = '<a data-toggle="tooltip" data-placement="top"  data-original-title="View Test Report" onclick="IsVerify(event, ' + val.TestInvitationId + ')" href="/Report/Candidate/' + val.TestInvitationId + '" target="_blank" class="live-data-clickable-color rprtHr"><i class="im-icon fa fa-bar-chart-o"></i></a>';
+
+
+                                    }else{
+                                        testReport = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><i class=\"im-icon fa fa-bar-chart-o\"></i></span>';
+                                    }
+                                    break;
+                                default:
+                                    testReport = '<a class=\"noRprtBtn\">No Report</a>'
+                            }
+                        }
+
+                         var interviewReport;
+                        var interviewStatus = val.InterviewStatus;
+                        var interviewReportAction = '';
+                        switch (interviewStatus) {
+
+                                case "In progress":
+                                interviewReport = '<a class=\"noRprtBtn\">In Progress</a>';
+                                    break;
+                                case "Completed":
+
+                                if ('@UserPermissionSessionModel.VIEW_REPORT' == 'True') {
+
+                                    interviewReport = '<a class=\"tooltips\" data-placement=\"top\" data-original-title=\"View Interview Report\" data-toggle=\"tooltip\"  onclick=\"IsVerify(event, ' + val.RemoteInterviewId + ')\" href=\"/InterviewsReport/Index/' + val.RemoteInterviewId + '\" target=\"_blank\" class=\"live-data-clickable-color rprtHr\"><img src="/Content/images/microsite/Interview_report_icon.svg"/></a>';
+                                    } else {
+                                    interviewReport = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><img src="/Content/images/microsite/Interview_report_icon.svg"/></span>';
+                                    }
+                                    break;
+                                default:
+                                /*report = '<a class=\"noRprtBtn\">No Report</a>'*/
+                                interviewReport = ''
+                            }
+                        if (interviewStatus == "In progress" || interviewStatus == "Completed") {
+
+                            interviewReportAction = interviewReport;
+                        }
+                        else if (interviewStatus == "Cancelled") {
+
+                            interviewReportAction = '';
+                        }
+                        else {
+
+                            interviewReportAction = '';
+                        }
+                        var actions = '<td>' + testReport + interviewReportAction +'</td>';
+                        
+                        rowdata += selectSingleRowForInvite + candidatenameAndEmail + tenthpercentage + twelfthpercentage + diplomapercentage + bachelorCampusAndDiscipline + bachelorPercentageAndBacklog + candidateStatus + actions;
+                        rowdata += '</tr>';
+                        griddata = griddata + rowdata;
+                    });
+                    $('#micrositeGridData tbody').append(griddata);
+                }
+                $('#paginationData').html((start + 1) + '-' + (start + rowcount) + ' of ' + data.TotalRecords);
+                if (rowcount == 0) {
+                    $("#micrositeGridData tbody").append('<tr><td colspan="9" align="center">No Records</td></tr>');
+                    $('#paginationData').html(0 + '-' + 0 + ' of ' + 0 + '');
+                    $('#movePreviousPage').attr('disabled', 'disabled');
+                    $('#movePreviousPage').removeClass('active');
+                    $('#moveNextPage').attr('disabled', 'disabled');
+                    $('#moveNextPage').removeClass('active');
+
+                } else {
+
+                    if (page == 1) {
+                        $('#movePreviousPage').attr('disabled', 'disabled');
+                        $('#movePreviousPage').removeClass('active');
+                    } else {
+                        $('#movePreviousPage').removeAttr('disabled');
+                        $('#movePreviousPage').addClass('active');
+                    }
+                    if ((totalLength - start) <= 50) {
+
+                        $('#moveNextPage').attr('disabled', 'disabled');
+                        $('#moveNextPage').removeClass('active');
+                    } else {
+                        $('#moveNextPage').removeAttr('disabled');
+                        $('#moveNextPage').addClass('active');
+                    }
+                }
+                if (isSelectAllCheckBoxEnabled == "1") {
+                    $("#selectAllGridRecordForInvite").attr("disabled", false);
+                }
+                else {
+                    $("#selectAllGridRecordForInvite").attr("disabled", true);
+                }
+                toastr.remove();
+                toastr.info('Loaded');
+                $("#selectAllGridRecordForInvite").prop('checked', false);
+                $('[data-toggle="tooltip"]').tooltip({ trigger: 'hover' });
+                SelectOrUnselectAllRecordForInvite();
+
+            },
+            error: function (data) {
+                toastr.remove();
+                toastr.info('Some error occured!');
+            }
+        });
+    }
+
+    function sliderTextChange(gradeTextVal) {
+        $("#" + gradeTextVal + "_end_percent").text($("#" + gradeTextVal + "percent").val() + "%");
+    }
+    function resetSlider(gradeTextVal) {
+        $("#" + gradeTextVal + "_end_percent").text("0%");
+        $("#" + gradeTextVal + "percent").slider('refresh');
+    }
+
+    function SelectOrUnselectRecordForInvite(domElement) {
+        var micrositeListId = $(domElement).attr('data-label-micrositeId');
+        var emaild = $(domElement).attr('data-label-emailid');
+        var isChecked = $('#singleRecordSelectionForInvite-' + micrositeListId).is(':checked');
+        if (isChecked) {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List + "'" + micrositeListId + "':'" + emaild + "',";
+        }
+        else {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List.replace("'" + micrositeListId + "':'" + emaild + "',", "");
+        }
+        if (selectedRecordForInvitation_List.split(',').length > 1) {
+            $("#sendInviteButton").addClass('btn-primary-imocha');
+            $("#sendInviteButton").removeClass('btn-secondary-imocha');
+            $("#sendInviteButton").prop('disabled', false);
+        }
+        else {
+            $("#sendInviteButton").removeClass('btn-primary-imocha');
+            $("#sendInviteButton").addClass('btn-secondary-imocha');
+            $("#sendInviteButton").prop('disabled', true);
+        }
+
+    }
+    function SelectOrUnselectAllRecordForInvite() {
+        var isChecked = $("#selectAllGridRecordForInvite").is(':checked');
+
+        if (isChecked) {
+            $($("input:checkbox[name=RecordSelectionForInvite]:enabled:not(:checked)")).each(function () {
+                selectedRecordForInvitation_List = selectedRecordForInvitation_List + "'" + $(this).attr('data-label-micrositeId') + "':'" + $(this).attr('data-label-emailid') + "',";
+                $(this).prop('checked', true);
+            });
+        }
+        else {
+            $("input:checkbox[name=RecordSelectionForInvite]").prop('checked', false);
+            selectedRecordForInvitation_List = "";
+        }
+        if (selectedRecordForInvitation_List.split(',').length > 1) {
+            $("#sendInviteButton").addClass('btn-primary-imocha');
+            $("#sendInviteButton").removeClass('btn-secondary-imocha');
+            $("#sendInviteButton").prop('disabled', false);
+        }
+        else {
+            $("#sendInviteButton").removeClass('btn-primary-imocha');
+            $("#sendInviteButton").addClass('btn-secondary-imocha');
+            $("#sendInviteButton").prop('disabled', true);
+        }
+
+    }
+
+    function SendInvitationsInfoPopup() {
+        var bachelorCampus = $("#bachelorCampus").find(":selected").text();
+        if (bachelorCampus == "Bachelor College") {
+            bachelorCampus = "NA";
+        }
+        var bachelorDiscipline = $("#bachelorDiscipline").find(":selected").text();
+        if (bachelorDiscipline == "Bachelor Discipline") {
+            bachelorDiscipline = "NA";
+        }
+        var activeBacklog = $("#bachelorsActiveBacklogs").find(":selected").text();
+        if (activeBacklog == "Bachelors- Active Backlogs") {
+            activeBacklog = "NA";
+        }
+        var bachelorPercentage = $("#bachelorpercent").val();
+        if (bachelorPercentage == "0") {
+            bachelorPercentage = "NA";
+        }
+        else {
+            bachelorPercentage = "Above " + $("#bachelorpercent").val() + "%";
+        }
+        $("#filterInfo").html('');
+        $("#filterInfo").html('College: <b>' + bachelorCampus + '</b> &gt; Discipline: <b>' + bachelorDiscipline + '</b> &gt; Active Backlogs: <b>' + activeBacklog + '</b> &gt;  Percentage: <b>' + bachelorPercentage+'</b>');
+
+    }
+    function SendInvitationAction() {
+        var inviteCampusId = $("#campusListForInvitation").val();
+        var inviteTestId = $("#testListForInvitation").val();
+        var inviteTestName = $("#testListForInvitation").find(":selected").text();
+        var accessTimeDays = "0";
+        var accessTimeByTimeBoundFromDate = "";
+        var accessTimeByTimeBoundToDate = "";
+        var accessTimeByTimeBoundFromTime = "";
+        var accessTimeByTimeBoundToTime = "";
+        var accessTimeBySlotBoundFromDate = "";
+        var accessTimeBySlotBoundToDate = "";
+        var accessTimeBySlotBoundFromTime = "";
+        var accessTimeBySlotBoundToTime = "";
+        var accesstimetype = $("input[name=InvitationAccessTime]:checked").attr('accesstime-type');
+        if (inviteCampusId == "-1") {
+            setTimeout(function () {
+                $("#invitationStatus").text("Select Campus");
+                $("#invitationStatus").show();
+                $("#MultipleMessageLabel").html("Select Campus").addClass('error-msg');
+                setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+            }, 1000);
+
+            return;
+        }
+        if (inviteTestId == "-1") {
+            setTimeout(function () {
+                $("#invitationStatus").text("Select Test");
+                $("#invitationStatus").show();
+                $("#MultipleMessageLabel").html("Select Test").addClass('error-msg');
+                setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+            }, 1000);
+
+            return;
+        }
+        var InviteM = {};
+        if (accesstimetype == "days") {
+            accessTimeDays = $("#invitationAccessTimeInDaysDropdown").val();
+        }
+        else if (accesstimetype == "time") {
+            accessTimeByTimeBoundFromDate = $("#invitationTimeBoundDateFrom").val();
+            accessTimeByTimeBoundToDate = $("#invitationTimeBoundDateTo").val();
+            accessTimeByTimeBoundFromTime = $("#invitationTimeBoundTimeFrom").val();
+            accessTimeByTimeBoundToTime = $("#invitationTimeBoundTimeTo").val();
+            if (accessTimeByTimeBoundFromDate == "" || accessTimeByTimeBoundToDate == "" || accessTimeByTimeBoundFromTime == "" || accessTimeByTimeBoundToTime == "") {
+                setTimeout(function () {
+                    $("#invitationStatus").text("Select Date & Time");
+                    $("#invitationStatus").show();
+                    $("#MultipleMessageLabel").html("Select Date & Time").addClass('error-msg');
+                    setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+                }, 1000);
+
+                return;
+            }
+            InviteM.StartDateForMicrosite = accessTimeByTimeBoundFromDate;
+            InviteM.EndDateForMicrosite = accessTimeByTimeBoundToDate;
+            InviteM.StartTimeForMicrosite = accessTimeByTimeBoundFromTime;
+            InviteM.EndTimeForMicrosite = accessTimeByTimeBoundToTime;
+        }
+        else if (accesstimetype == "slot") {
+            accessTimeBySlotBoundFromDate = $("#invitationSlotWiseDateFrom").val();
+            accessTimeBySlotBoundToDate = $("#invitationSlotWiseDateTo").val();
+            accessTimeBySlotBoundFromTime = $("#invitationSlotWiseTimeFrom").val();
+            accessTimeBySlotBoundToTime = $("#invitationSlotWiseTimeTo").val();
+            if (accessTimeBySlotBoundFromDate == "" || accessTimeBySlotBoundToDate == "" || accessTimeBySlotBoundFromTime == "" || accessTimeBySlotBoundToTime == "") {
+                setTimeout(function () {
+                    $("#invitationStatus").text("Select Date & Time");
+                    $("#invitationStatus").show();
+                    $("#MultipleMessageLabel").html("Select Date & Time").addClass('error-msg');
+                    setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+                }, 1000);
+                return;
+            }
+            InviteM.StartDateForMicrosite = accessTimeBySlotBoundFromDate;
+            InviteM.EndDateForMicrosite = accessTimeBySlotBoundToDate;
+            InviteM.StartTimeForMicrosite = accessTimeBySlotBoundFromTime;
+            InviteM.EndTimeForMicrosite = accessTimeBySlotBoundToTime;
+        }
+
+        $("#MultipleMessageLabel").empty();
+        $("#MultipleMessageLabel").html("Sending...").addClass('error-msg');
+        $("#invitationStatus").text("Sending...");
+        $("#invitationStatus").show();
+        $('#btnSend').attr('disabled', 'disabled');
+        var timeZone = $("#invitationTimeZone").val();
+        var followUpInDays = $("#invitationFollowupDays").val();
+        var reminderInDays = $("#invitationReminderDays").val();
+        var proctoringType = $("input[name=InvitationProctoringType]:checked").attr('data-proctoring-type');
+        var stakeholderEmailidsForReport = $("#stakeholderEmailidsForReport").val();
+
+        InviteM.SelectedRecordForInvitationList = selectedRecordForInvitation_List;
+        InviteM.TestId = inviteTestId;
+        InviteM.TestName = inviteTestName;
+        InviteM.ReminderFrequency = reminderInDays;
+        InviteM.NoOfReminders = followUpInDays;
+        InviteM.CampusId = inviteCampusId;
+        InviteM.ProctoringType = proctoringType;
+        InviteM.TimeZone = timeZone;
+        InviteM.SendEmailToStakeHolder = stakeholderEmailidsForReport;
+        InviteM.AccessTimeInDays = accessTimeDays;
+        $.ajax({
+            type: "POST",
+            url: "/Candidates/SendInvitationsForMicrosite",
+            data: JSON.stringify(InviteM),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+
+                if (data.length == 0) {
+
+                    setTimeout(function () {
+                        $("#invitationStatus").text("Email Send Failed!");
+                        $("#invitationStatus").show();
+                        $("#MultipleMessageLabel").html("Email Send Failed!").addClass('error-msg');
+                        setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+                    }, 1000);
+
+                }
+                else if (data[2] == "Y") {
+
+                    $("#invitationStatus").hide();
+                    $("#MultipleMessageLabel").empty();
+                    $("#campusListForInvitation").val('-1');
+                    $("#testListForInvitation").val('-1');
+                    $("#invitationAccessTimeDaysChk").prop("checked", true).trigger("click");
+                    $('#timeBoundForInvitation').css('display', 'none');
+                    $('#slotWiseForInvitation').css('display', 'none');
+                    $("#invitationAccessTimeInDaysDropdown").val('7');
+                    $("#invitationFollowupDays").val('3');
+                    $("#invitationReminderDays").val('3');
+
+                    $("#sendInviteModal").modal('toggle');
+                    $("input:checkbox[name=RecordSelectionForInvite]").prop('checked', false);
+                    $("#MultipleMessageLabel").empty();
+                    selectedRecordForInvitation_List = "";
+                    $("#sendInviteButton").removeClass('btn-primary-imocha');
+                    $("#sendInviteButton").addClass('btn-secondary-imocha');
+                    $("#sendInviteButton").prop('disabled', true);
+                    LoadMicrositeCandidateDetails();
+                    toastr.remove();
+                    toastr.info('Email Sent Successfully');
+                }
+                else {
+                    setTimeout(function () {
+                        $("#invitationStatus").text("Email Send Failed!");
+                        $("#invitationStatus").show();
+                        $("#MultipleMessageLabel").html("Email Send Failed!").addClass('error-msg');
+                        setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+                    }, 1000);
+
+                }
+
+                $('#btnSend').removeAttr('disabled');
+            },
+            error: function (data) {
+                setTimeout(function () {
+                    $("#invitationStatus").text("Email Send Failed!");
+                    $("#invitationStatus").show();
+                    $("#MultipleMessageLabel").html("Email Send Failed!").addClass('error-msg');
+                    setTimeout(function () { $("#invitationStatus").hide(); $("#MultipleMessageLabel").empty(); }, 5000);
+                }, 1000);
+                $('#btnSend').removeAttr('disabled');
+            }
+        });
+
+
+    }
+
+    function IsVerify(e, testInvitationId)
+    {
+
+        var verifiedStatus=@UserSession.VerifiedStatus;
+
+        if(verifiedStatus === 0){
+            e.preventDefault();
+            $('#nonVerifyUser').modal('show');
+        }
+    }
+    function SendVerificationLnk() {
+
+        var LoginM = {};
+
+        LoginM.EmailId ='@UserSession.LoginEmailId';
+
+        if (LoginM.EmailId == undefined || LoginM.EmailId == '') {
+            return false;
+        }
+
+        $('#nonVerifyUser').modal('hide');
+        toastr.remove();
+        toastr.info("Sending verification link to your Email Address.");
+        $('#lnkSend').attr('disabled',"true");
+
+        $.ajax({
+            type: "POST",
+            url: "/Home/SendVerificationLink",
+            data: JSON.stringify(LoginM),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            async: false,
+            success: function (response) {
+
+                toastr.remove();
+                toastr.info(response);
+                $('#lnkSend').attr('disabled',"false");
+            },
+            error: function (response) {
+                toastr.remove();
+                toastr.info(response);
+                $('#lnkSend').attr('disabled',"false");
+            }
+        });
+    }
+
+</script>

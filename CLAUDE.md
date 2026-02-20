@@ -2,8 +2,8 @@
 
 ## CRITICAL RULES
 
-1. **`COPY3 copy/` IS READ-ONLY REFERENCE.** NEVER create, edit, or delete any file inside `COPY3 copy/`. It is the legacy ASP.NET 4.8 source code for reference only. All new code goes in separate project folders.
-2. **DO NOT HALLUCINATE.** Every implementation detail must be traced back to actual code in `COPY3 copy/` or the `database/` folder. If you are unsure about a field name, SP parameter, or behavior, READ the reference file first. Never guess column names, parameter types, or business logic.
+1. **`legacy/` IS READ-ONLY REFERENCE.** NEVER create, edit, or delete any file inside `legacy/`. It is the legacy ASP.NET 4.8 source code for reference only. All new code goes in separate project folders.
+2. **DO NOT HALLUCINATE.** Every implementation detail must be traced back to actual code in `legacy/` or the `database/` folder. If you are unsure about a field name, SP parameter, or behavior, READ the reference file first. Never guess column names, parameter types, or business logic.
 3. **Use single-agent approach.** Do not spawn multiple sub-agents. Work sequentially.
 
 ---
@@ -23,10 +23,13 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 ```
 /Users/bakulbrindachakravarty/Desktop/Migration/
 ├── CLAUDE.md                 ← THIS FILE (project instructions)
-├── MIGRATION_CONTEXT.md      ← Full migration spec
-├── COPY3 copy/               ← READ-ONLY legacy ASP.NET 4.8 reference
+├── README.md                 ← Project overview
+├── .gitignore
+│
+├── legacy/                   ← READ-ONLY legacy ASP.NET 4.8 reference
 │   ├── Auth/                 ← LoginModel.cs, HomeController.cs
 │   ├── Common/               ← IMEncryptDecrypt.cs, UserSession.cs
+│   ├── Config/               ← Web.config (IMConn connection string)
 │   ├── Controllers/          ← CandidatesController.cs
 │   ├── Models/               ← CandidateModel.cs
 │   ├── DAL/                  ← CandidateDCL.cs, LoginDCL.cs
@@ -34,8 +37,9 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 │   ├── Views/Candidates/     ← LiveData.cshtml
 │   ├── Scripts/              ← livedatafilter-1.2.js
 │   ├── Styles/scss/          ← color.scss, table.scss, common-structure.scss
-│   └── StoredProcedures/     ← SQL files
-├── database/                 ← DB setup scripts (run in order)
+│   └── StoredProcedures/     ← Original SQL SP files
+│
+├── database/                 ← New DB setup scripts (run in order 01→05)
 │   ├── 01_create_tables.sql
 │   ├── 02_sp_LiveData_Report.sql
 │   ├── 03_sp_AuthenticateUser.sql
@@ -43,8 +47,26 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 │   ├── 05_seed_dummy_data.sql
 │   ├── connection-string.txt
 │   └── README_DATABASE_SETUP.md
-├── CandidatePlatform/        ← .NET 8 backend (TO CREATE)
-└── candidate-portal/         ← Angular 18 frontend (TO CREATE)
+│
+├── backend/                  ← New .NET 8 Web API (Models + Controllers)
+│   ├── CandidatePlatform.sln
+│   ├── CandidatePlatform.API/
+│   ├── CandidatePlatform.Core/
+│   └── CandidatePlatform.Infrastructure/
+│
+├── frontend/                 ← New Angular 18 standalone components (Views)
+│   ├── angular.json
+│   ├── proxy.conf.json
+│   └── src/
+│
+└── docs/                     ← All project documentation
+    ├── MIGRATION_CONTEXT.md
+    ├── MIGRATION_EXECUTION.md
+    ├── PRE_MIGRATION_CHECKLIST.md
+    ├── PROGRESS.md
+    ├── PROJECT_SETUP_COMPLETE.md
+    ├── START_HERE.md
+    └── Summary_Document.md
 ```
 
 ---
@@ -52,7 +74,7 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 ## Phase 1 Analysis Summary (COMPLETED)
 
 ### Authentication Flow
-- **Reference:** `COPY3 copy/Auth/LoginModel.cs` (IM_Login method)
+- **Reference:** `legacy/Auth/LoginModel.cs` (IM_Login method)
 - Login endpoint receives email + password
 - Looks up user in `UserMaster` table by email
 - Password verified via BCrypt (`PasswordService.VerifyPassword(password, storedHash)`)
@@ -67,7 +89,7 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 | admin@example.com | Test@123 | 2 (Talent Admin) | Dept/JobRole filters |
 | user@example.com | Test@123 | 1 (Regular) | Extra user |
 
-### Live Data Controller (`COPY3 copy/Controllers/CandidatesController.cs`)
+### Live Data Controller (`legacy/Controllers/CandidatesController.cs`)
 **`dt()` action — POST — main data endpoint. Parameters:**
 
 | Parameter | Type | Description |
@@ -109,7 +131,7 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 | 15 | @TimeFlag | INT | -1 |
 | OUT | @TotalRecords | INT | 0 |
 
-### TestStatus Mapping (Model layer `COPY3 copy/Models/CandidateModel.cs`)
+### TestStatus Mapping (Model layer `legacy/Models/CandidateModel.cs`)
 | UI Value | SP TestStatus | SP MFRTestStatus |
 |----------|--------------|-----------------|
 | "Test Status (All)" | "-1" | -1 |
@@ -186,7 +208,7 @@ Migrate the **Candidate Live Data** page from ASP.NET 4.8 MVC to:
 }
 ```
 
-### SCSS Color Variables (from `COPY3 copy/Styles/scss/color.scss`)
+### SCSS Color Variables (from `legacy/Styles/scss/color.scss`)
 ```scss
 $body-bg: #F5F6F9;
 $mocha-body-text: #384C61;
@@ -209,7 +231,7 @@ $note-bg: #DBEAFE;
 $note-text: #384C61;
 ```
 
-### UI Layout (from `COPY3 copy/Views/Candidates/LiveData.cshtml`)
+### UI Layout (from `legacy/Views/Candidates/LiveData.cshtml`)
 - Filter panel: 320px fixed width on right side (`fix-width-wrapper-320`)
 - Table container: auto width, expands when filters hidden (`auto-width-wrapper`)
 - Uses `flex-wrapper` for side-by-side layout
@@ -236,8 +258,8 @@ $note-text: #384C61;
 ### Step 2.1: Create Solution Structure
 ```bash
 cd /Users/bakulbrindachakravarty/Desktop/Migration
-dotnet new sln -n CandidatePlatform -o CandidatePlatform
-cd CandidatePlatform
+dotnet new sln -n CandidatePlatform -o backend
+cd backend
 dotnet new webapi -n CandidatePlatform.API
 dotnet new classlib -n CandidatePlatform.Core
 dotnet new classlib -n CandidatePlatform.Infrastructure
@@ -288,8 +310,8 @@ Create DTOs in `CandidatePlatform.Core/DTOs/`:
 ### Step 3.1: Create Angular App
 ```bash
 cd /Users/bakulbrindachakravarty/Desktop/Migration
-ng new candidate-portal --routing --style=scss --standalone
-cd candidate-portal
+ng new frontend --routing --style=scss --standalone
+cd frontend
 npm install date-fns
 ```
 
@@ -341,17 +363,17 @@ Run scripts in `database/` folder in order (01 through 05). See `database/README
 
 | Need to understand... | Read this file |
 |----------------------|----------------|
-| Login flow | `COPY3 copy/Auth/LoginModel.cs` lines 67-565 |
-| Password encryption (legacy) | `COPY3 copy/Common/IMEncryptDecrypt.cs` |
-| Session properties | `COPY3 copy/Common/UserSession.cs` |
-| Auth SP call | `COPY3 copy/DAL/LoginDCL.cs` lines 32-48 |
-| Controller actions | `COPY3 copy/Controllers/CandidatesController.cs` lines 25-78 |
-| Data transformation | `COPY3 copy/Models/CandidateModel.cs` lines 140-314 |
-| SP execution (Live Data) | `COPY3 copy/DAL/CandidateDCL.cs` lines 106-292 |
-| Frontend AJAX + rendering | `COPY3 copy/Scripts/livedatafilter-1.2.js` (embedded in LiveData.cshtml) |
-| UI structure | `COPY3 copy/Views/Candidates/LiveData.cshtml` |
-| Colors | `COPY3 copy/Styles/scss/color.scss` |
-| Table styles | `COPY3 copy/Styles/scss/table.scss` |
-| Layout styles | `COPY3 copy/Styles/scss/common-structure.scss` |
-| Entity models | `COPY3 copy/EDCL/*.cs` |
-| DB context | `COPY3 copy/EDCL/SEOVellyEntities.Context.cs` |
+| Login flow | `legacy/Auth/LoginModel.cs` lines 67-565 |
+| Password encryption (legacy) | `legacy/Common/IMEncryptDecrypt.cs` |
+| Session properties | `legacy/Common/UserSession.cs` |
+| Auth SP call | `legacy/DAL/LoginDCL.cs` lines 32-48 |
+| Controller actions | `legacy/Controllers/CandidatesController.cs` lines 25-78 |
+| Data transformation | `legacy/Models/CandidateModel.cs` lines 140-314 |
+| SP execution (Live Data) | `legacy/DAL/CandidateDCL.cs` lines 106-292 |
+| Frontend AJAX + rendering | `legacy/Scripts/livedatafilter-1.2.js` (embedded in LiveData.cshtml) |
+| UI structure | `legacy/Views/Candidates/LiveData.cshtml` |
+| Colors | `legacy/Styles/scss/color.scss` |
+| Table styles | `legacy/Styles/scss/table.scss` |
+| Layout styles | `legacy/Styles/scss/common-structure.scss` |
+| Entity models | `legacy/EDCL/*.cs` |
+| DB context | `legacy/EDCL/SEOVellyEntities.Context.cs` |

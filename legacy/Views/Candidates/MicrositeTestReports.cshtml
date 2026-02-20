@@ -1,0 +1,979 @@
+﻿@model iMocha.Web.Models.MicrositeModel.MicrositeTestReportsDetailsModel.MicrositeTestReportsDetailsTabDataWrapperModel
+@using iMocha.Common
+@using iMocha.Web.Models.UserPermission
+@{
+    ViewBag.Title = "Test Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #ASFiltersOverlay {
+        position: absolute;
+        width: 100%;
+        background: #ececec;
+        opacity: 0.5;
+        height: 100%;
+        top: 0;
+    }
+</style>
+<div id="mainDiv"></div>
+
+@Html.Partial("~/Views/MyInterviews/_BulkInterviewPopup.cshtml")
+
+<section class="push-body" style="padding: 0;">
+    <div class="widget pb-0">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget mb-0 breadcrumb-widget">
+                        <div class="container-fluid">
+                            <div class="row">
+
+                                <div class="col-md-12 mb-1 p-0">
+                                    <ul class="breadcrumb-list">
+                                        <li>
+                                            <a href="/Candidates/LiveData">Candidates</a>
+                                        </li>
+                                        <li><a href="/Candidates/MicrositeCandidateDetails">Microsite Registrations</a></li>
+                                        <li class="content-none"><a class="active">Test Reports</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="primary-tabs">
+                        <li><a class="editTestTabs" id="CandidateDetails" href="/Candidates/MicrositeCandidateDetails">Candidate Details</a></li>
+                        <li><a id="TestInvite" class="editTestTabs" href="/Candidates/MicrositeTestInvitations" data-toggle="tooltip" data-placement="top">Test Invitations</a></li>
+                        <li><a id="" class="active editTestTabs" href="/Candidates/MicrositeTestReports">Test Reports</a></li>
+                        <li><a id="" class="editTestTabs" href="/Candidates/MicrositeInterviews">Interviews</a></li>
+
+                        <li><a id="" class="editTestTabs" href="/LOI">LOI</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input id="hdn-highest-total-score" type="hidden" />
+    <section class="" style="padding: 0;">
+        <div class="parent-wrapper">
+            <div class="container-fluid p-0">
+                <div class="col-md-12 mb-0-5 mt-0-5 pl-10px">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-5 col-12">
+                            <div class="search-with-input-icon">
+                                <input class="select-common" id="searchValue" placeholder="Candidate name or Email address">
+                                <span id="searchBoxMsg" style="font-size:11px"></span>
+                                <a class="btn btn-primary-imocha" id="searchBoxBtn"><i class="icon-im-search"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-sm-7 col-12">
+                            <div class="pull-right pagination-short">
+
+                                <form action="" class="pull-left">
+                                    <div class="pull-left mt-5px">
+                                        <input type="hidden" value="" id="" name="">
+                                        <input type="hidden" value="" id="" name="">
+
+                                        @*<a class="cursor-pointer mr-1" data-placement="top" title="" id="candidateStatusChangeButton" onclick="" data-original-title="Candidate Status" data-toggle="modal"><i class="im-icon icon-im-candidate-status"></i></a>*@
+
+                                        <a id="schedule-bulk-interview" class="btn btn-secondary-imocha ml-1 mr-1 pull-right cursor-pointer" onclick="openBulkInterviewPopup()">Schedule Interviews</a>
+
+                                        <!--commenting for future use when we work on ril-second phase-->
+                                        @*<a class="cursor-pointer" data-toggle="dropdown" data-hover="dropdown">
+                                                <span data-placement="top" data-toggle="tooltip" data-original-title="Download As Excel">
+                                                    <i class="im-icon icon-im-download"></i>
+                                                </span>
+                                            </a>
+                                            <div class="dropdown-content" id="">
+                                                <a id="" class="cursor-pointer">
+                                                    <span>Test Level</span>
+                                                </a>
+                                                <a id="" class="cursor-pointer">
+                                                    <span>Section Level</span>
+                                                </a>
+                                            </div>
+                                            <a class="cursor-pointer" data-toggle="tooltip" data-placement="top" title="" id="" data-original-title="Allow Reattempt"><b><i class="im-icon icon-im-reattempt"></i></b></a>
+                                            <a class="mr-1 cursor-pointer" data-toggle="tooltip" data-placement="top" title="" id="" onclick="" data-original-title="Share Reports"><i class="im-icon icon-im-share-report"></i></a>*@
+                                        <!--commenting for future use when we work on ril-second phase-->
+                                    </div>
+                                </form>
+
+                                <span class="mr-1 pull-left mt-5px" id="paginationData">0-0 of 0</span>
+                                <div class="pull-left">
+                                    <button class="pag-pre active cursor-pointer" id="movePreviousPage" disabled="disabled"><i class="icon-im-arrow-left"></i></button>
+                                    <button class="pag-next cursor-pointer" id="moveNextPage" disabled="disabled"><i class="icon-im-arrow-right"></i></button>
+                                </div>
+
+                                <div class="pull-left" style="margin-left:305px;" id="filterToggle">
+                                    <a class="pt-0-5 float-left">
+                                        <i class="icon-im-filter font-size-20 user-select"></i>
+                                        <span class="listing-filter-active-aqua" style="top: -2px;right: 0px;"></span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-wrapper">
+                    <div class="auto-width-wrapper table-res-custom-flex">
+                        <div class="widget p-0 mb-0">
+
+
+                            @*--------------Grid View--------------*@
+
+
+                            <table class="full-width reusable-table table-d-block" style="display: block; overflow: auto; max-height: calc(100vh - 209px);" id="micrositeGridData">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%">
+                                            <input id="selectAllGridRecordForChangingCandidateStatus" type="checkbox" name="RecordSelectionForChangingCandidateStatus" onclick="SelectOrUnselectAllRecordForChangingCandidateStatus()" class="select-all-reports">
+                                        </th>
+                                        <th style="min-width: 150px;">
+                                            CANDIDATE NAME
+                                            & EMAIL
+                                        </th>
+                                        <th style="min-width: 150px;">Campus Name</th>
+                                        <th style="min-width:200px;">
+                                            BACHELOR
+                                            <p class="font-weight-600 font-size-12">COLLEGE</p>
+                                            <p class="font-weight-600 font-size-12">DISCIPLINE</p>
+                                        </th>
+                                        <th style="min-width: 150px;">TEST NAME</th>
+                                        <th style="min-width: 150px;">
+                                            TEST SCORE
+                                        </th>
+                                        <th style="min-width: 170px;">TEST STATUS</th>
+                                        <th style="min-width: 175px;">
+                                            TEST APPEARED ON
+                                        </th>
+                                        <th class="popover-fix" style="min-width: 100px;">
+
+                                            <a data-original-title="Window violations" tabindex="0" style="margin-right:5px;"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;'><img src='/Content/images/Proctoring/window-icon-red.png' height='20px;'> window violations above 1 min <br /><img src='/Content/images/Proctoring/window-icon-yellow.png' height='20px;'> window violations up to 1 min<br /><img src='/Content/images/Proctoring/window-icon-green.png' height='20px;'> window violations up to 10 sec </div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/window-icon-grey.png" style="height:20px;" />
+                                            </a>
+                                            <a data-original-title="Image violations" tabindex="0" style="margin-right:5px;"
+                                               data-content="<div style='font-weight:normal;z-index:3 !important;'><img src='/Content/images/Proctoring/flag-red.png' height='20px;'> 5+ consecutive image violations warnings <br /><img src='/Content/images/Proctoring/flag-yellow.png' height='20px;'> 3 to 5 consecutive image violation warnings<br /><img src='/Content/images/Proctoring/flag-green.png' height='20px;'> 0 to 2 consecutive image violation warnings</div>"
+                                               data-placement="bottom"
+                                               data-trigger="hover"
+                                               class="popovers">
+                                                <img src="../Content/images/Proctoring/flag-grey.png" style="height:20px;" />
+                                            </a>
+
+                                        </th>
+                                        <th style="min-width:150px;">CANDIDATE STATUS</th>
+                                        <th style="min-width:136px;">ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+
+                    @*--------------Filter Starts--------------*@
+                    <div class="fix-width-wrapper-320 d-filter mr-10px" id="filterwidth">
+                        <div class="widget mb-0 p-15px">
+                            <div class="filter-block pr-10px" style="height: calc(100vh - 270px);">
+
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <select id="campusNameRightPanelFilter" class="select-common cursor-pointer">
+                                            <option value="-1" selected="">Campus Name</option>
+                                            @foreach (var campus in Model.CollegeFilterData)
+                                            {
+                                                <option value="@campus.Item2">@campus.Item3</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-12 mb-1">
+                                        <span><b>Bachelor Degree</b></span>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <select id="bachelorCampus" class="select-common cursor-pointer">
+                                            <option value="-1" selected="">Bachelor College</option>
+                                            @foreach (var campus in Model.CollegeFilterData)
+                                            {
+                                                <option value="@campus.Item2">@campus.Item3</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 mt-1">
+                                        <select id="bachelorDiscipline" class="select-common select2-dropdown cursor-pointer">
+                                            <option value="-1" selected="">Bachelor Discipline</option>
+                                            @foreach (var discipline in Model.DisciplineFilterData)
+                                            {
+                                                <option value="@discipline.Item2">@discipline.Item3</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <hr />
+                                <div class="row">
+                                    <div class="col-md-12 mb-1">
+                                        <span><b>Candidate status</b></span>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <select id="candidateStatus" class="select-common cursor-pointer">
+                                            <option value="-1" selected="">Candidate Status</option>
+                                            @foreach (var candidatestatus in Model.MicrositeCandidateStatuses)
+                                            {
+                                                <option value="@candidatestatus.Key">@candidatestatus.Value</option>
+                                            }
+
+                                            @*@foreach (var obj in UserSession.CandidateStatus)
+                                                {
+                                                    <option value="@obj.CandidateStatusId">@obj.CandidateStatus</option>
+                                                }*@
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <hr />
+                                <div class="row">
+
+                                    <div class="col-md-12 mb-1">
+                                        <select id="testName" class="select-common select2-dropdown cursor-pointer">
+                                            <option value="-1" selected="">Test Name</option>
+                                            @foreach (var discipline in Model.TestsInfo)
+                                            {
+                                                <option value="@discipline.Item1">@discipline.Item2</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 mb-1">
+                                        <select id="testStatus" class="select-common cursor-pointer">
+                                            <option value="-1">Test Status (All)</option>
+                                            <option value="0">Completed</option>
+                                            <option value="1">Test Left</option>
+                                            <option value="2">Terminated</option>
+                                            <option value="3">Suspended</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-12 mb-1">
+                                        <span>
+                                            <b>Test Score</b>
+                                            <a onclick="resetSlider('testScore')" class="pull-right cursor-pointer">Clear</a>
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-12 mb-1-5">
+                                        <div class="d-flex mt-0 justify-content-center">
+
+                                            @*<input class="range-slider percent" id='percent' type="text" />*@
+                                            <input id="testScorePercent" type="text" onchange="sliderTextChange('testScore')" onclick="sliderTextChange('testScore')" />
+                                        </div>
+                                        <div class="d-flex">
+                                            <div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div>
+                                            <div class="p-0 slider-range-text" id="testScore_end_percent" style="color: rgb(60, 60, 60);">0%</div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <div id="sectionScoreBlock">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row justify-content-center">
+                                <button class="btn btn-primary-imocha" id="applyFilter">Apply</button>
+                                <button class="btn btn-secondary-imocha ml-1" data-toggle="modal" data-target="#resetModal" id="clearFilter">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+<div class="modal" id="resetModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4 class="modal-title">Clear All Filters</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12 text-center mt-1 mb-1">
+                    <h4>Do you want to clear all filters?</h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <button class="btn btn-primary-imocha" id="confirmResetFilters">Yes</button>
+                    <button class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal">No</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--<div class="modal" id="candidatestatusModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Candidate Status</h4>
+                <div>
+                    <span id="msgCandidateStatus"></span>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 mb-1" id="CandidateStatus">
+                        Do want to <b>Shortlist</b> selected candidates for an interview?
+
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-10 text-center">
+
+                        <div id="StatusConfirmation" style="display:none;">
+                            <label>This will update status for all selected reports</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row justify-content-right">
+                    <div class="col-md-10"></div>
+                    <input type="button" class="btn btn-primary-imocha" id="changedCandidateStatus" value="Yes">
+                    <input type="button" class="btn btn-secondary-imocha ml-1 mr-1" data-dismiss="modal" id="CandidateStatusCancel" value="No">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>-->
+
+<script src="~/Scripts/app/filtertoggle.js"></script>
+<script>
+    var page = 1;
+    var start = 0;
+    var totalLength = 0;
+    var selectedRecordForInvitation_List = "";
+    var selectedTestIdForCancelInvitation = "";
+    var _candidateStatusArr = JSON.parse('@Html.Raw(Json.Encode(UserSession.CandidateStatus))');
+
+    var selectedCandidates = [];
+
+    $('#lnkDashboard > a').removeClass('active');
+    $('#lnkCandidates > a').addClass('active');
+    $('#lnkMyTests > a').removeClass('active');
+    $('#lnkMochaLive > a').removeClass('active');
+    $('#lnkReadyToUseTest > a').removeClass('active');
+    $('#lnkMyQuestions > a').removeClass('active');
+    $('#lnkAnalytics > a').removeClass('active');
+    $(function () {
+
+        $("body").tooltip({ selector: '.tooltips' });
+
+        $("#bachelorDiscipline").select2({
+        });
+        $("#testName").select2({});
+        $("#testName").change(function () {
+            if ($("#testName").val() == -1) {
+
+                $('#sectionScoreBlock').html('');
+
+            }
+            else {
+
+                var testid = $("#testName").val();
+                $.ajax({
+                    method: 'POST',
+                    url: "/Candidates/GetTestSectionNameDetails",
+                    data: { testId: testid},
+                    success: function (data) {
+                        $('#sectionScoreBlock').html('');
+                        $('#sectionScoreBlock').append('<div class="row"><div class="col-md-12 mb-1"><span><b>Section Score</b><a onclick="resetSliderForSectionScore()" class="pull-right cursor-pointer">Clear</a></span></div></div><div id="sectionsScoreFilter">');
+                        $.each(data, function (i, v) {
+
+                            $('#sectionScoreBlock').append('<div class="row"><div class="col-md-12 mb-1"><label class="full-width"><input name="SectionScoreBySectionId" type="checkbox" data-sectionid="' + v.SectionId+'" id="" class="checkbox-section mt-0" value="" onclick=""><span id="" class="section-name-block">' + v.SectionName + '</span></label></div><div class="col-md-12 mb-1-5"><div class="d-flex mt-0 justify-content-center"><input class="sectionScoreAll_Percent" id="sectionScorePercent_' + v.SectionId + '" type="text" onchange="sliderTextChangeForSectionScore(\'' + v.SectionId + '\')" onclick="sliderTextChangeForSectionScore(\'' + v.SectionId + '\')" /></div><div class="d-flex sectionScoreAll"><div class="p-0 mr-auto slider-range-text" style="color: rgb(60, 60, 60);">0%</div><div class="sectionScoreAll_end_percent" p-0 slider-range-text" id="' + v.SectionId +'_end_percent" style="color: rgb(60, 60, 60);">0%</div></div></div></div>');
+                            $('#sectionScorePercent_' + v.SectionId).slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+
+                        });
+                        $('#sectionScoreBlock').append('</div>');
+                    },
+                    error: function (data) {
+                        toastr.remove();
+                        toastr.info('Some error occured!');
+                    }
+                });
+            }
+
+
+
+        });
+
+        $("#testScorePercent").slider({ id: "slider12a", min: 0, max: 100, value: 0, tooltip: 'hide' });
+        $('#movePreviousPage').on("click", function () {
+            if (page == 1) {
+                return;
+            }
+            page = page - 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 10) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadTestReportsData(0);
+
+        });
+        $('#moveNextPage').on("click", function () {
+
+            if ((totalLength - start) <= 50) {
+                return;
+            }
+            page = page + 1;
+            start = (page - 1) * 50;
+            if ((totalLength - start) <= 50) {
+                $('#moveNextPage').addClass('disabled');
+                $('#moveNextPage').removeClass('active');
+            } else {
+                $('#moveNextPage').removeClass('disabled');
+                $('#moveNextPage').addClass('active');
+            }
+            if (page == 1) {
+                $('#movePreviousPage').addClass('disabled');
+                $('#movePreviousPage').removeClass('active');
+            } else {
+                $('#movePreviousPage').removeClass('disabled');
+                $('#movePreviousPage').addClass('active');
+            }
+            LoadTestReportsData(0);
+
+        });
+        $("#confirmResetFilters").click(function () {
+
+            $("#searchValue").val('');
+            $("#campusNameRightPanelFilter").val('-1');
+            $("#bachelorCampus").val('-1');
+            $("#bachelorDiscipline").val(-1);
+            $('#bachelorDiscipline').trigger('change');
+
+            $("#testName").val('-1');
+            $("#testStatus").val('-1');
+            $('#testName').trigger('change');
+            $("#candidateStatus").val('-1');
+            resetSlider('testScore');
+
+            page = 1;
+            start = 0;
+            LoadTestReportsData(0);
+            $(this).attr("data-dismiss", "modal");
+
+        });
+        $('#searchValue').keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                page = 1;
+                start = 0;
+                LoadTestReportsData(0);
+                return false;
+            }
+            if (String.fromCharCode(event.keyCode).match(/^[a-zA-Z0-9@@.]/g)) return true;
+            var unicode = event.charCode ? event.charCode : event.keyCode;
+            var searchvaluelength = $('#searchValue').val().length;
+            var searchvalue = $('#searchValue').val();
+            if (searchvaluelength == 0) {
+                if ((unicode == 8) || (unicode == 9)) {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+            else if (searchvaluelength > 0) {
+                if (searchvalue[searchvaluelength - 1] == ' ') {
+                    if ((unicode == 8) || (unicode == 9)) {
+                        return true;
+                    }
+                    else {
+                        return false;
+                    }
+                }
+            }
+
+        });
+        $("#searchBoxBtn").click(function () {
+            page = 1;
+            start = 0;
+            LoadTestReportsData(0);
+
+        });
+        $('#applyFilter').on("click", function () {
+            page = 1;
+            start = 0;
+            LoadTestReportsData(0);
+        });
+
+        FillCandidateStatus();
+        LoadTestReportsData(0);
+    });
+    function LoadTestReportsData(ToasterMessageFlag) {
+        if (ToasterMessageFlag == 0) {
+            toastr.remove();
+            toastr.info('Loading...');
+        }
+
+        var campusName = $("#campusNameRightPanelFilter").val();
+        var bachelorCampus = $("#bachelorCampus").val();
+        var bachelorDiscipline = $("#bachelorDiscipline").val();
+        var candidateStatusId = $("#candidateStatus option:selected").val();
+        var testId = $("#testName").val();
+        var testStatus = $("#testStatus option:selected").text();
+        var testScore = $("#testScorePercent").val();
+
+        var highestScore = $('#hdn-highest-total-score').val();
+        var maxScore = testScore != 0 ? ((testScore * highestScore) / 100).toFixed(2) : 0.00;
+        var sectionIdList = "";
+        var sectionScoreList = "";
+
+        var totalselectedsections = $($("input:checkbox[name=SectionScoreBySectionId]:checked")).length;
+        if (totalselectedsections > 0) {
+
+            var loopcounter = 1;
+            $($("input:checkbox[name=SectionScoreBySectionId]:checked")).each(function () {
+                if (loopcounter == totalselectedsections) {
+                    sectionIdList = sectionIdList + $(this).attr("data-sectionId");
+                    sectionScoreList = sectionScoreList + $("#sectionScorePercent_" + $(this).attr("data-sectionId")).val();
+                }
+                else {
+                    sectionIdList = sectionIdList + $(this).attr("data-sectionId") + ",";
+                    sectionScoreList = sectionScoreList + $("#sectionScorePercent_" + $(this).attr("data-sectionId")).val() + ",";
+                }
+                loopcounter++;
+            });
+
+        }
+        var testReportsDetailsByFilterModel = {};
+        testReportsDetailsByFilterModel.PageSize = 50;
+        testReportsDetailsByFilterModel.OffSet = start;
+        testReportsDetailsByFilterModel.SearchValue = $("#searchValue").val();
+        var MicrositeFilterData = [
+            {
+                id: 1,
+                CampusName: campusName,
+                BachelorCampus: bachelorCampus,
+                BachelorDiscipline: bachelorDiscipline,
+                CandidateStatusId: candidateStatusId,
+                TestId: testId,
+                TestStatus: testStatus,
+                TestScoreInPercent: maxScore,
+                SectionScoreList: sectionScoreList,
+                SectionIdList: sectionIdList
+            }];
+        testReportsDetailsByFilterModel.MicrositeTestReportsDetails = MicrositeFilterData;
+
+        $.ajax({
+            type: "POST",
+            url: "/Candidates/GetMicrositeTestReportsDetails",
+            data: JSON.stringify(testReportsDetailsByFilterModel),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+
+            success: function (data) {
+                var rowcount = 0;
+                var griddata = '';
+                $('#micrositeGridData tbody').html('');
+                if (data.TotalRecords > 0) {
+                    totalLength = data.TotalRecords;
+
+                    $('#hdn-highest-total-score').val(data.HighestTotalScore);
+
+                    data.MicrositeTestReportsDetails.forEach(function (val) {
+
+                        rowcount = rowcount + 1;
+                        var rowdata = '<tr>';
+                        var selectSingleRowToModifyCandidateStatus = "";
+                        if (val.CandidateStatusId == 6) {
+                            selectSingleRowToModifyCandidateStatus = '<td><input name="RecordSelectionForChangingCandidateStatus" data-inv-id=' + val.TestInvitationId + ' data-label-emailid=' + val.CandidateEmail + ' data-candidateName=' + val.CandidateName + ' data-label-testId=' + val.TestId + ' data-label-testName=' + val.TestName + ' data-micrositeListId=' + val.MicrositeListId + ' id="singleRecordSelectionForChangingCandidateStatus-' + val.MicrositeListId + '" type="checkbox" class="select-report" onclick="SelectOrUnselectRecordForChangingCandidateStatus(this)"></td>';
+                        }
+                        else {
+                            selectSingleRowToModifyCandidateStatus = '<td><input disabled name="RecordSelectionForChangingCandidateStatus" data-inv-id=' + val.TestInvitationId + ' data-label-emailid=' + val.CandidateEmail + ' data-candidateName=' + val.CandidateName + ' data-label-testId=' + val.TestId + ' data-label-testName=' + val.TestName + ' data-micrositeListId=' + val.MicrositeListId + ' id="singleRecordSelectionForChangingCandidateStatus-' + val.MicrositeListId + '" type="checkbox" class="select-report"></td>';
+                        }
+
+                        var candidatenameAndEmail = '<td><h5 class="font-weight-600 mb-5px grid-candidate-name">' + val.CandidateName + '</h5 ><p><small class="grid-candidate-email word-break-break-word">' + val.CandidateEmail + '</small></p></td>';
+                        var campusName = '<td><span class="ff-PoppinsRegular">' + val.CampusName + '</span></td>';
+                        var bachelorCampusAndDiscipline = '<td><p>' + val.BachelorCampus + '</p><p>' + val.BachelorDiscipline + '</p></td>';
+                        var testName = '<td class="">' + val.TestName + '</td>';
+                        var testScore = '';
+                        //if (val.TestStatus == "Completed") {
+                        //    var candScore = val.ActualScore > val.TotalScore ? val.TotalScore.toFixed(0) : val.ActualScore.toFixed(0);
+                        //    var candPerc = val.TestScoreInPercent.toFixed(0) > 100 ? 100 : val.TestScoreInPercent.toFixed(0);
+                        //    candPerc = candPerc < 0 ? 0 : candPerc;
+                        //    //var Score = '<td><span class="grid-score-absolute">' + candScore + '/' + val.TotalScore.toFixed(0) + '</span><span class="grid-score-per">' + ' (' + candPerc + '%)</span> </br><span data-toggle="tooltip" data-placement="top"  title="' + val.PerformanceCategories.PerformanceCategory + ' (' + val.PerformanceCategories.MinPercentage + '% - ' + val.PerformanceCategories.MaxPercentage + '%)" style="color:#' + val.PerformanceCategories.Color + ';font-weight:600;">' + val.PerformanceCategories.PerformanceCategory + '</span></td>';
+                        //    testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + candScore + '/' + val.TotalScore.toFixed(0) + '</span><span class="grid-score-per"> (' + candPerc + '%)</span></h5><span data-toggle="tooltip" data-placement="top" title="" style="color:#f86771;" data-original-title="' + val.PerformanceCategories.PerformanceCategory + ' (' + val.PerformanceCategories.MinPercentage + '% - ' + val.PerformanceCategories.MaxPercentage + '%)">' + val.PerformanceCategories.PerformanceCategory+'</span></td>';//need to work on it
+
+                        //}
+                        //else {
+                        //    //var Score = '<td>-</td>';
+                        //    testScore = '<td>-</td>';
+                        //}
+
+                        if (val.ReportStatus == '8') {
+                            if (val.TotalScore != 0) {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TotalScore + '</span><span class="grid-score-per">' + '(' + val.TestScoreInPercent.toFixed(0) + '%) </span></h5><span data-toggle="tooltip" data-placement="top"  title="' + val.PerformanceCategories.PerformanceCategory + ' (' + val.PerformanceCategories.MinPercentage + '% - ' + val.PerformanceCategories.MaxPercentage + '%)" style="color:#' + val.PerformanceCategories.Color + ';font-weight:600;">' + val.PerformanceCategories.PerformanceCategory + '</span></td>';
+                            }
+                            else if (val.TestStatus == 'Suspended') {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TotalScore + '</span><span class="grid-score-per">' + ' (' + val.TestScoreInPercent.toFixed(0) + '%) </span></h5><span data-toggle="tooltip" data-placement="top"  title="' + val.PerformanceCategories.PerformanceCategory + ' (' + val.PerformanceCategories.MinPercentage + '% - ' + val.PerformanceCategories.MaxPercentage + '%)" style="color:#' + val.PerformanceCategories.Color + ';font-weight:600;">' + val.PerformanceCategories.PerformanceCategory + '</span></td>';
+                            }
+                            else {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute  d-revert" style="font-weight:600;">' + "Unscored" + '</span></h5></td>';
+                            }
+                        }
+                        else {
+                            if (val.TotalScore != 0) {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TotalScore + '</span><span class="grid-score-per">' + ' (' + val.TestScoreInPercent.toFixed(0) + '%)</span></h5></td>';
+                            }
+
+                            else if (val.TestStatus == 'Suspended') {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + val.CandidateScore + '/' + val.TotalScore + '</span><span class="grid-score-per">' + ' (' + val.TestScoreInPercent.toFixed(0) + '%)</span></h5></td>';
+                            }
+                            else {
+                                testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute  d-revert" style="font-weight:600;">' + "Unscored" + '</span></h5></td>';
+                            }
+                        }
+
+                        //if (val.ActualScore == -1 && val.TotalScore == -1) {
+                        //    testScore = '<td>-</td>';
+                        //}
+                        //else {
+                        //    testScore = '<td><h5 class="font-weight-600 mb-0"><span class="grid-score-absolute">' + val.ActualScore + '/' + val.TotalScore + '</span><span class="grid-score-per"> (' + val.TestScoreInPercent + '%)</span></h5><span data-toggle="tooltip" data-placement="top" title="" style="color:#f86771;" data-original-title="Beginner (0% - 1%)">Beginner</span></td>';//need to work on it
+                        //}
+
+                        var testStatusWithDateTime = '<td><span class="ff-PoppinsMedium">' + val.TestStatus + ' </span>';
+                        if (val.TestStatus.toUpperCase() == "COMPLETED" || val.TestStatus.toUpperCase() == "TERMINATED") {
+                            var completedOnDateArr = val.CompletedOnString.split(' ');
+                            testStatusWithDateTime += '<span style="font-size: 11px;">on</span> <br/><span class="ff-PoppinsMedium" style = "color:#425661;">' + completedOnDateArr[0] + '</span><span style="font-size: 11px;">, ' + completedOnDateArr[1] + ' ' + completedOnDateArr[2] + '</span>';
+                        }
+                        testStatusWithDateTime += '</td>';
+
+                        var appearedOnDateArr = val.TestAppearedOnString.split(' ');
+                        var testAppearedOn = '<td><h5 class="font-weight-600 mb-5px grid-date-time">' + appearedOnDateArr[0] + '</h5><p class="font-size-12">' + appearedOnDateArr[1] + ' ' + appearedOnDateArr[2] + '</p></td>';
+
+                        var advancedTestRelatedData = '';
+                        if (val.ReportStatus == '8') {
+
+                            var violation = '';
+                            if (val.WindowViolation > 0 && val.WindowViolation <= 2) {
+                                if (val.TimeViolation > 0 && val.TimeViolation <= 10) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 10 sec, within tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></i> </span>';
+                                }
+                                if (val.TimeViolation >= 11 && val.TimeViolation <= 60) {
+
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 1 min, within tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                                if (val.TimeViolation > 60) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation above 1 min, beyond tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                            }
+
+                            if (val.WindowViolation >= 3 && val.WindowViolation <= 5) {
+                                if (val.TimeViolation >= 0 && val.TimeViolation <= 10) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 10 sec, within tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                                if (val.TimeViolation >= 11 && val.TimeViolation <= 60) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 1 min, within tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                                if (val.TimeViolation > 60) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation above 1 min, beyond tolerable limit" ';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                            }
+
+                            if (val.WindowViolation >= 6) {
+                                if (val.TimeViolation >= 0 && val.TimeViolation <= 10) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 10 sec, within tolerable limit" ';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                                if (val.TimeViolation >= 11 && val.TimeViolation <= 60) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation up to 1 min, within tolerable limit" ';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                                if (val.TimeViolation > 60) {
+                                    violation += '<span ';
+                                    violation += 'data-original-title="Compliance" ';
+                                    violation += 'data-content="<b>' + val.WindowViolation + '</b>  Window violation above 1 min, beyond tolerable limit"';
+                                    violation += 'data-placement="top" ';
+                                    violation += 'data-trigger="hover" ';
+                                    violation += 'class="popovers"><img src="../Content/images/Proctoring/window-icon-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                                }
+                            }
+
+                            var IPFlagColor = !val.ImageProctoringColorFlag ? "Green" : val.ImageProctoringColorFlag;
+                            var proctoring = '';
+
+                            if ((val.ImageProctoring == 1) && (IPFlagColor.toLowerCase() == "green")) {
+                                proctoring += '<span '
+                                proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                                proctoring += 'data-placement="top" ';
+                                proctoring += 'data-trigger="hover" ';
+                                proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-green.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (IPFlagColor.toLowerCase() == "yellow") {
+                                proctoring += '<span '
+                                proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, within tolerable limit"';
+                                proctoring += 'data-placement="top" ';
+                                proctoring += 'data-trigger="hover" ';
+                                proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-yellow.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+                            if (IPFlagColor.toLowerCase() == "red") {
+                                proctoring += '<span '
+                                proctoring += 'data-content="<b>' + val.ViolatedProctoringImages + '</b> Image violations, beyond tolerable limit"';
+                                proctoring += 'data-placement="top" ';
+                                proctoring += 'data-trigger="hover" ';
+                                proctoring += 'class="popovers"><img src="../Content/images/Proctoring/flag-red.png" style="margin-right:4px;" height="20px;" width="20px;"/></span>';
+                            }
+
+                            advancedTestRelatedData = '<td style="text-align:left">' + violation + ' ' + proctoring + '</td>';
+                        }
+                        else {
+                            advancedTestRelatedData = '<td>&nbsp</td>';
+                        }
+
+                        switch(val.ReportStatus){
+                                case '6':
+                                    report = '<a class=\"noRprtBtn\">In Progress</a>';
+                                    break;
+                                case '8':
+                                    if('@UserPermissionSessionModel.VIEW_REPORT'=='True'){
+                                        report = '<a onclick=\"IsVerify(event, ' + val.TestInvitationId + ')\" href=\"/Report/Candidate/' + val.TestInvitationId + '\" target=\"_blank\" class=\"live-data-clickable-color rprtHr\"><i class=\"im-icon fa fa-bar-chart-o\" data-toggle=\"tooltip\" data-placement=\"top\"></i>View Report</a>';
+
+                                    }else{
+                                        report = '<span data-toggle="tooltip" data-placement="top"  title="You do not have access to view reports" ><i class=\"im-icon fa fa-bar-chart-o\"></i>View Report</span>';
+                                    }
+                                    break;
+                                default:
+                                    report = '<a class=\"noRprtBtn\">No Report</a>'
+                            }
+                        var action = '<td> ' + report + ' </td>';
+
+                        //var candidateSatusName = _candidateStatusArr.find(x => x.CandidateStatusId == val.CandidateStatusId).CandidateStatus;
+
+                        //var candidateStatus = '<td><p data-testinvitationid=' + val.TestInvitationId + ' data-candidatestatusid=' + val.CandidateStatusId + '> ' + candidateSatusName + ' </p></td>';
+                        var candidateStatus = '<td><p data-micrositeListId=' + val.MicrositeListId + ' data-candidatestatusid=' + val.CandidateStatusId + '> ' + val.CandidateStatus + ' </p></td>';
+
+                        rowdata += selectSingleRowToModifyCandidateStatus + candidatenameAndEmail + campusName + bachelorCampusAndDiscipline + testName + testScore + testStatusWithDateTime + testAppearedOn + advancedTestRelatedData + candidateStatus + action;
+                        rowdata += '</tr>';
+                        griddata = griddata + rowdata;
+                    });
+                    $('#micrositeGridData tbody').append(griddata);
+                }
+                $('#paginationData').html((start + 1) + '-' + (start + rowcount) + ' of ' + data.TotalRecords);
+                if (rowcount == 0) {
+                    $("#micrositeGridData tbody").append('<tr><td colspan="11" align="center">No Records</td></tr>');
+                    $('#paginationData').html(0 + '-' + 0 + ' of ' + 0 + '');
+                    $('#movePreviousPage').attr('disabled', 'disabled');
+                    $('#movePreviousPage').removeClass('active');
+                    $('#moveNextPage').attr('disabled', 'disabled');
+                    $('#moveNextPage').removeClass('active');
+
+                } else {
+
+                    if (page == 1) {
+                        $('#movePreviousPage').attr('disabled', 'disabled');
+                        $('#movePreviousPage').removeClass('active');
+                    } else {
+                        $('#movePreviousPage').removeAttr('disabled');
+                        $('#movePreviousPage').addClass('active');
+                    }
+                    if ((totalLength - start) <= 50) {
+
+                        $('#moveNextPage').attr('disabled', 'disabled');
+                        $('#moveNextPage').removeClass('active');
+                    } else {
+                        $('#moveNextPage').removeAttr('disabled');
+                        $('#moveNextPage').addClass('active');
+                    }
+                }
+                if (ToasterMessageFlag == 0) {
+                    toastr.remove();
+                    toastr.info('Loaded');
+                }
+
+                $('[data-toggle="popover"]').popover({ trigger: 'hover' });
+                $('.popovers').popover({
+                    html: true
+                });
+
+            },
+            error: function (data) {
+                toastr.remove();
+                toastr.info('Some error occured!');
+            }
+        });
+    }
+    function resetSlider(gradeTextVal) {
+        $("#" + gradeTextVal + "_end_percent").text("0%");
+        $("#" + gradeTextVal + "Percent").slider('refresh');
+    }
+    function sliderTextChange(gradeTextVal) {
+        $("#" + gradeTextVal + "_end_percent").text($("#" + gradeTextVal + "Percent").val() + "%");
+    }
+    function resetSliderForSectionScore() {
+
+        $(".sectionScoreAll_end_percent").text("0%");
+
+        $(".sectionScoreAll_Percent").slider('refresh');
+    }
+    function sliderTextChangeForSectionScore(SectionId) {
+
+        $("#" + SectionId + "_end_percent").text($("#sectionScorePercent_" + SectionId).val() + "%");
+    }
+    function FillCandidateStatus() {
+        //var selectStr = '';
+        //$.each(_candidateStatusArr, function (i, valCS) {
+        //    selectStr += '<input type="radio" name="candidateStatusRecord" style="margin-bottom: 7px; cursor:pointer;" data-text="' + valCS.CandidateStatus + '" value="' + valCS.CandidateStatusId + '"> ' + valCS.CandidateStatus + '<br>';
+        //});
+        //$("#CandidateStatus").html('');
+        //$("#CandidateStatus").append(selectStr);
+    }
+    function SelectOrUnselectAllRecordForChangingCandidateStatus() {
+
+        var isChecked = $("#selectAllGridRecordForChangingCandidateStatus").is(':checked');
+
+        if (isChecked) {
+            $($("input:checkbox[name=RecordSelectionForChangingCandidateStatus]:enabled:not(:checked)")).each(function () {
+                selectedRecordForInvitation_List = selectedRecordForInvitation_List + $(this).attr('data-micrositeListId') + ",";
+                selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation + $(this).attr('data-label-testId') + ',';
+
+                var candidateData = {};
+                candidateData.selectedCandidatesName = $(this).attr('data-candidateName');
+                candidateData.selectedCandidatesEmail = $(this).attr('data-label-emailid');
+                candidateData.RemoteInterviewId = 0;
+                candidateData.TestInvitationId = $(this).attr('data-inv-id');
+                candidateData.IsBreak = 0;
+                candidateData.Status = 1;
+                selectedCandidates.push(candidateData);
+                $(this).prop('checked', true);
+            });
+        }
+        else {
+            $("input:checkbox[name=RecordSelectionForChangingCandidateStatus]").prop('checked', false);
+            selectedRecordForInvitation_List = "";
+            selectedTestIdForCancelInvitation = "";
+            selectedCandidates = [];
+        }
+
+        if (selectedCandidates.length > 0)
+            $('#schedule-bulk-interview').removeClass('btn-secondary-imocha').addClass('btn-primary-imocha');
+        else
+            $('#schedule-bulk-interview').removeClass('btn-primary-imocha').addClass('btn-secondary-imocha');
+
+    }
+    function SelectOrUnselectRecordForChangingCandidateStatus(domElement) {
+
+        var micrositeListId = $(domElement).attr('data-micrositeListId');
+        var testId = $(domElement).attr('data-label-testId');
+        var candidateName = $(domElement).attr('data-candidateName');
+        var candidateEmail = $(domElement).attr('data-label-emailid');
+        var testInvitationId = $(domElement).attr('data-inv-id');
+        var isChecked = $('#singleRecordSelectionForChangingCandidateStatus-' + micrositeListId).is(':checked');
+        if (isChecked) {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List + micrositeListId + ",";
+            selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation + testId + ',';
+
+            var candidateData = {};
+            candidateData.selectedCandidatesName = candidateName;
+            candidateData.selectedCandidatesEmail = candidateEmail;
+            candidateData.RemoteInterviewId = 0;
+            candidateData.TestInvitationId = testInvitationId;
+            candidateData.IsBreak = 0;
+            candidateData.Status = 1;
+            selectedCandidates.push(candidateData);
+
+        }
+        else {
+            selectedRecordForInvitation_List = selectedRecordForInvitation_List.replace(micrositeListId + ",", "");
+            selectedTestIdForCancelInvitation = selectedTestIdForCancelInvitation.replace(testId + ',', "");
+
+            selectedCandidates = $.grep(selectedCandidates, function (value) {
+                return value.selectedCandidatesEmail != candidateEmail;
+            });
+        }
+
+        if (selectedCandidates.length > 0)
+            $('#schedule-bulk-interview').removeClass('btn-secondary-imocha').addClass('btn-primary-imocha');
+        else
+            $('#schedule-bulk-interview').removeClass('btn-primary-imocha').addClass('btn-secondary-imocha');
+
+    }
+</script>
